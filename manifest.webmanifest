@@ -1,0 +1,91 @@
+{
+  "id": "./",
+  "version": "17.0.0.25",
+  "name": "OrnOps \u00d7 WeatherOps \u2014 Field Suite",
+  "short_name": "Field Suite",
+  "description": "Suite launcher for OrnOps Nest Watch, WeatherOps Project Atmosphere and Horizon XR.",
+  "lang": "en-AU",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#081214",
+  "theme_color": "#081214",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./ornops/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./ornops/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./ornops/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./ornops/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "OrnOps observations",
+      "short_name": "OrnOps",
+      "description": "Open the OrnOps observation register",
+      "url": "./ornops/index.html#observations",
+      "icons": [
+        {
+          "src": "./ornops/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "WeatherOps radar",
+      "short_name": "WeatherOps",
+      "description": "Open WeatherOps Radar Intelligence",
+      "url": "./weatherops/index.html#radar",
+      "icons": [
+        {
+          "src": "./weatherops/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Horizon XR",
+      "short_name": "Horizon XR",
+      "description": "Open the Horizon XR operations centre",
+      "url": "./vr/index.html",
+      "icons": [
+        {
+          "src": "./ornops/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

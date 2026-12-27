@@ -1,20 +1,91 @@
 {
+  "id": "./",
+  "version": "17.0.0.25",
   "name": "WeatherOps Tester Lab",
-  "short_name": "WeatherOps Tester Lab",
+  "short_name": "WeatherOps",
   "description": "WeatherOps v1.3 \u2014 Offline-first meteorological command centre, radar, NASA GIBS satellite, Skew-T profile, cloud dynamics lab with procedural soundscape, and sky log.",
-  "start_url": "./index.html",
+  "lang": "en-AU",
+  "dir": "ltr",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#081214",
   "theme_color": "#081214",
+  "categories": [
+    "weather",
+    "education",
+    "utilities"
+  ],
   "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
-  "version": "17.0.0.24"
+  "shortcuts": [
+    {
+      "name": "Radar",
+      "short_name": "Radar",
+      "description": "Open Radar Intelligence",
+      "url": "./index.html#radar",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Forecast",
+      "short_name": "Forecast",
+      "description": "Open the Forecast Centre",
+      "url": "./index.html#forecast",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Severe weather",
+      "short_name": "Severe",
+      "description": "Open official warning access",
+      "url": "./index.html#severe",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }
