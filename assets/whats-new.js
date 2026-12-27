@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.0.0.22';
+  const CURRENT_VERSION = '17.0.0.23';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.0.0.23',date:'Dec 28, 2026',title:'Deep bug hunt & interface repair',items:[
+      'Whole-hub bug check: every page, nav route and control exercised at desktop and phone widths — no startup or click errors found.',
+      'Featured nest clips now show a clear note instead of a broken player when the clip file is not in the build.',
+      'Version markers aligned to v17.0.0.23. No observation data changed; Dusk and Kestrel records untouched.'
+    ]},
     {ver:'17.0.0.22',date:'Dec 28, 2026',title:'Engineering audit',items:[
       'Phase 1 engineering audit: launcher, OrnOps, WeatherOps and Horizon XR boot-tested at desktop and phone widths with no startup errors or horizontal overflow.',
       'Missing favicon on the launcher and Horizon XR fixed; version markers aligned across both apps.',

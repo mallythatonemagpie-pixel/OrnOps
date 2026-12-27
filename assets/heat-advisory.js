@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.0.0.22 — Pre-Heat Advisory (>=32°C) & 24h Inline SVG Sparklines */
+/* OrnOps x WeatherOps v17.0.0.23 — Pre-Heat Advisory (>=32°C) & 24h Inline SVG Sparklines */
 (function(){
   'use strict';
   const WX_KEY = 'suite_buninyong_forecast_v17019';
