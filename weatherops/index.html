@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+<meta name="referrer" content="no-referrer">
 <script>
 /* Boot safety net — if startup crashes, show a friendly recovery card instead of a blank page */
 (function(){
@@ -34,7 +35,7 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>WeatherOps v1.3 — Project Atmosphere</title>
+  <title>WeatherOps v1.3 — Project Atmosphere · Suite v17.0.0.22 · Tester Lab</title>
   <meta name="description" content="Offline-first meteorological command centre, radar, NASA GIBS satellite, Skew-T profile, cloud dynamics lab, and sky log paired with OrnOps Nest Watch.">
   <meta name="theme-color" content="#081214">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -798,7 +799,7 @@ button, a, .nav-item, .w15-btn, .w15-pill, .badge {
 .wo-set-chip { cursor: pointer; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.3); background: rgba(15,23,42,0.65); color: #e2e8f0; font-size: 11.5px; }
 .wo-set-chip.active { border-color: #5eead4; background: rgba(45,212,191,0.2); color: #99f6e4; font-weight: 600; }
 
-/* === v15.1.8 Obsidian Glass × Spatial Bento + OLED Midnight + Mobile Single-Row Header === */
+/* === v15.1.11 Obsidian Glass × Spatial Bento + OLED Midnight + Mobile Single-Row Header === */
 [data-theme="oled"] {
   --bg: #000000;
   --bg-sidebar: #000000;
@@ -914,7 +915,7 @@ html[data-theme="oled"] .wo-mob-subbar { background: #000000; border-color: rgba
 </style>
 
 <style id="v1518-s23ultra-css">
-/* OrnOps x WeatherOps v15.1.8 — Samsung Galaxy S23 Ultra & Android Chrome Hardening */
+/* OrnOps x WeatherOps v15.1.11 — Samsung Galaxy S23 Ultra & Android Chrome Hardening */
 html, body {
   max-width: 100%;
   overflow-x: clip;
@@ -1031,6 +1032,368 @@ table {
   .wb16-big { font-size: clamp(28px, 6vw, 44px) !important; }
 }
 </style>
+
+<style id="v1519-unified-css">
+/* OrnOps x WeatherOps v15.1.11 — Unified Visual Consistency & Stacking Pass */
+:root {
+  --v19-radius-card: 16px;
+  --v19-radius-pill: 999px;
+  --v19-rim: rgba(111, 209, 184, 0.22);
+  --v19-rim-strong: rgba(111, 209, 184, 0.42);
+  --v19-glass: rgba(11, 21, 24, 0.78);
+  --v19-text-hi: #e9f6f2;
+  --v19-text-mid: #b3ccc6;
+  --v19-text-dim: #88a8a1;
+  --v19-accent: #6fd1b8;
+  --v19-z-fx: 0;
+  --v19-z-bar: 800;
+  --v19-z-drawer: 950;
+  --v19-z-modal: 10200;
+  --v19-z-wallboard: 10500;
+  --v19-z-top: 10800;
+}
+
+/* Predictable z-index stacking across all overlays */
+#atmosFx1514 { z-index: var(--v19-z-fx) !important; }
+#ooQuickBar1516 { z-index: var(--v19-z-bar) !important; }
+#ooPackModal1516, #oo17OverlayModal { z-index: var(--v19-z-modal) !important; }
+#wallboard1516 { z-index: var(--v19-z-wallboard) !important; }
+
+/* Unified card geometry & subtle Obsidian Glass rim */
+.oo16-card, .oo16-kpi, .wb16-card, #woComfortCard1516, #woWindCtx1517 {
+  border-radius: var(--v19-radius-card);
+  border-color: var(--v19-rim);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.oo16-h, .woc16-title, .wcx17-title {
+  letter-spacing: -0.01em;
+}
+.oo16-btn, .oo16-tab, .oo16-chip, .oo16-close, .oo17-preset {
+  border-radius: var(--v19-radius-pill);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.oo16-btn:active, .oo16-tab:active, .oo16-chip:active, .oo16-close:active, .oo17-preset:active {
+  transform: scale(0.98);
+}
+
+/* Clean bottom clearance so floating quick bar never covers #work content */
+#work, main.work {
+  padding-bottom: max(84px, calc(env(safe-area-inset-bottom) + 74px)) !important;
+}
+
+/* Form, diagnostic & contrast polish */
+#hapDiagLine1515 {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(111, 209, 184, 0.22);
+  background: rgba(111, 209, 184, 0.07);
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.oo16-input:focus, .oo16-select:focus, .oo16-ta:focus {
+  outline: 2px solid var(--v19-accent);
+  outline-offset: 1px;
+  border-color: var(--v19-rim-strong);
+}
+
+/* Light-theme high-contrast safety */
+[data-theme="light"] .oo16-card,
+[data-theme="light"] .oo16-kpi,
+[data-theme="light"] #woComfortCard1516,
+[data-theme="light"] #woWindCtx1517,
+body.theme-light #woComfortCard1516,
+body.theme-light #woWindCtx1517 {
+  background: rgba(245, 250, 248, 0.94) !important;
+  color: #102422 !important;
+  border-color: rgba(16, 74, 65, 0.22) !important;
+}
+[data-theme="light"] #woComfortCard1516 .woc16-desc,
+[data-theme="light"] #woWindCtx1517 .wcx17-body,
+[data-theme="light"] #woComfortCard1516 .woc16-sub,
+[data-theme="light"] #woWindCtx1517 .wcx17-sub,
+[data-theme="light"] #woWindCtx1517 .wcx17-kicker,
+[data-theme="light"] #woComfortCard1516 .woc16-kicker,
+body.theme-light #woComfortCard1516 .woc16-desc,
+body.theme-light #woWindCtx1517 .wcx17-body {
+  color: #2c4a46 !important;
+}
+[data-theme="light"] #woComfortCard1516 .woc16-score,
+[data-theme="light"] #woWindCtx1517 .wcx17-dir,
+[data-theme="light"] #woWindCtx1517 .wcx17-title,
+body.theme-light #woComfortCard1516 .woc16-score,
+body.theme-light #woWindCtx1517 .wcx17-dir,
+body.theme-light #woWindCtx1517 .wcx17-title {
+  color: #0d2b27 !important;
+}
+[data-theme="light"] .oo16-bar,
+body.theme-light .oo16-bar {
+  background: rgba(244, 249, 248, 0.95) !important;
+  border-color: rgba(16, 74, 65, 0.24) !important;
+  box-shadow: 0 10px 26px rgba(16, 36, 34, 0.14) !important;
+}
+[data-theme="light"] .oo16-chip,
+body.theme-light .oo16-chip {
+  color: #133632 !important;
+  background: rgba(20, 120, 102, 0.1) !important;
+  border-color: rgba(20, 120, 102, 0.26) !important;
+}
+
+/* OLED / Midnight crispness */
+[data-theme="oled"] .oo16-card,
+[data-theme="oled"] #woComfortCard1516,
+[data-theme="oled"] #woWindCtx1517,
+[data-theme="oled"] .oo16-bar,
+[data-theme="midnight"] #woComfortCard1516,
+[data-theme="midnight"] #woWindCtx1517 {
+  background: #040606 !important;
+  border-color: rgba(111, 209, 184, 0.18) !important;
+}
+
+/* Desktop (1280-1440px+) breathing room */
+@media (min-width: 1100px) {
+  #woComfortCard1516, #woWindCtx1517 {
+    padding: 16px 20px;
+  }
+  .oo16-body {
+    max-width: 1060px;
+    padding: 22px 24px 36px;
+  }
+  .oo16-bar {
+    gap: 8px;
+    padding: 7px 11px;
+  }
+}
+
+/* Mobile (S23 Ultra 360-412px) crisp edge alignment */
+@media (max-width: 640px) {
+  .oo16-card, #woComfortCard1516, #woWindCtx1517 {
+    padding: 13px 14px;
+    border-radius: 14px;
+  }
+  .oo16-mhead {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .oo16-body {
+    padding: 12px 12px max(28px, calc(env(safe-area-inset-bottom) + 20px));
+  }
+  #statusRibbon1514 {
+    gap: 8px;
+  }
+}
+</style>
+
+<style id="v15110-forensic-mobile-css">
+/* OrnOps x WeatherOps v15.1.11 — Deep Forensic S23 Ultra (360-412px) Fix */
+
+/* 1. Safe Split Studio stacking (fix .split-grid-1514 class mismatch + z-index scale) */
+#splitStudio1514 {
+  z-index: 10350 !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+@media (max-width: 900px) {
+  .split-grid-1514 {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 1fr 1fr !important;
+  }
+  .split-grid-1514 iframe {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  .split-bar-1514 {
+    flex-wrap: wrap;
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)) !important;
+  }
+  .split-bar-1514 strong {
+    font-size: 12px !important;
+    white-space: normal !important;
+  }
+}
+
+/* 2. Mobile 360-640px deep anti-overflow & grid collapse */
+@media (max-width: 640px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+  /* Never allow flex/grid children to push past parent card width */
+  main, #work, section, article, .card, .bento, .oo16-card, .oo16-kpi, .wb16-card, .panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* Decorative orbs never widen viewport */
+  .orb, [class*="glow-orb"] {
+    max-width: 100vw !important;
+  }
+  /* Wrap long text, badges, ribbons, buttons & diagnostics cleanly */
+  h1, h2, h3, .rm-row-head, .woc16-title, .wcx17-title, #hapDiagLine1515, .status-ribbon, #statusRibbon1514 {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+  /* Compact readable body floor + 16px input floor */
+  body {
+    font-size: max(14px, 1em);
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* Quick bar fits neatly inside 360px with smooth touch scrolling & bottom safe-area */
+  #ooQuickBar1516 {
+    left: 10px !important;
+    right: 10px !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    bottom: max(10px, calc(env(safe-area-inset-bottom) + 8px)) !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  /* Scrollable wide calendar/timeline containers instead of page blow-out */
+  .cal-grid, .hatch-cal, .rcp-chart-box, .table-wrap, [class*="timeline-grid"] {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    max-width: 100% !important;
+  }
+  /* Keep top header compact & single/dual-line tidy on 360-384px */
+  #statusRibbon1514 > div {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  /* Collapse multi-column cards/stats nicely */
+  .oo16-grid, .wb16-main, .rm-grid, .kpi-grid, .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .bento-grid, .launcher-grid, .hub-grid {
+    grid-template-columns: 1fr !important;
+  }
+  /* Ensure authOverlay fits cleanly inside 100dvh */
+  #authOverlay {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)) !important;
+    box-sizing: border-box !important;
+  }
+  #authOverlay > div {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* 3. Extra-narrow 360-384px Galaxy S23 / S23 Ultra compact polish */
+@media (max-width: 390px) {
+  .oo16-chip {
+    padding: 5px 9px !important;
+    font-size: 11px !important;
+  }
+  .oo16-btn, .oo16-tab {
+    padding: 7px 11px !important;
+    font-size: 12px !important;
+  }
+  .wb16-big {
+    font-size: clamp(32px, 11vw, 48px) !important;
+  }
+  .oo16-kval {
+    font-size: 20px !important;
+  }
+}
+</style>
+
+<style id="v15111-quickbar-fix">
+/* OrnOps x WeatherOps v15.1.11 — Quick Bar Flex-Shrink & Horizontal Scroll Fix */
+#ooQuickBar1516,
+.oo16-bar,
+.oo16-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  box-sizing: border-box !important;
+}
+#ooQuickBar1516::-webkit-scrollbar,
+.oo16-bar::-webkit-scrollbar,
+.oo16-tabs::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+#ooQuickBar1516 {
+  padding: 8px 12px !important;
+  background: rgba(8, 16, 19, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(111, 209, 184, 0.34) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58) !important;
+}
+#ooQuickBar1516 > *,
+.oo16-bar > *,
+.oo16-tabs > *,
+.oo16-chip,
+.oo16-tab {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 14px !important;
+  min-height: 38px !important;
+  line-height: 1.1 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+@media (max-width: 640px) {
+  #ooQuickBar1516 {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    max-width: calc(100vw - 20px) !important;
+    width: auto !important;
+    transform: none !important;
+  }
+  [data-tn-status],
+  [data-tn-day] {
+    font-size: clamp(1.15rem, 5vw, 1.55rem) !important;
+    line-height: 1.18 !important;
+  }
+}
+[data-theme="light"] #ooQuickBar1516,
+body.theme-light #ooQuickBar1516 {
+  background: rgba(244, 249, 248, 0.96) !important;
+  border-color: rgba(16, 74, 65, 0.28) !important;
+}
+</style>
+<style id="horizon-shared-style">
+.hz-cross{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:4px 0 16px;padding:8px 10px;border:1px solid var(--line,var(--border,#31504f));border-radius:13px;background:var(--panel,var(--bg-card,#14292a));color:var(--text,var(--ink,#e8f7f4));font-family:system-ui,sans-serif}
+.hz-cross .hz-cross-label{font-size:11px;font-weight:750;letter-spacing:.12em;color:var(--accent,#6fd1b8);padding:0 8px}
+.hz-cross a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:9px;padding:7px 12px;text-decoration:none;color:inherit;font-size:12px;font-weight:650;border:1px solid transparent}
+.hz-cross a[aria-current=page]{background:rgba(111,209,184,.13);border-color:rgba(111,209,184,.4);color:var(--accent,#6fd1b8)}
+.hz-cross a:hover{border-color:var(--accent,#6fd1b8)}
+.hz-cross a:focus-visible{outline:2px solid var(--accent,#6fd1b8);outline-offset:2px}
+@media(max-width:650px){.hz-cross{gap:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px}.hz-cross .hz-cross-label{grid-column:1/-1;padding:4px 6px}.hz-cross a{min-width:0;min-height:44px;padding:5px 3px;text-align:center;white-space:normal;overflow-wrap:anywhere}}
+</style>
+
+<script src="./update-client.js?v=17.0.0.22"></script>
+<link rel="stylesheet" href="../assets/horizon.css?v=17.0.0.22">
 </head>
 <body>
 <style id="wx-loading-style">
@@ -1096,7 +1459,8 @@ table {
     <button class="nav-btn" data-nav="air"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>Air Quality</button>
     <button class="nav-btn" data-nav="knowledge"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Knowledge Centre</button>
     <button class="nav-btn" data-nav="system"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>System Administration</button>
-  </aside>
+  <a class="nav-btn" href="../vr/index.html">Horizon XR · VR</a><a class="nav-btn suite-home1602" href="../index.html">Suite home</a>
+</aside>
 
   <div class="main-col">
     <header class="topbar">
@@ -2330,7 +2694,7 @@ table {
             <div class="stat-line"><span>Last retrieved</span><strong id="sysRetrieved">—</strong></div>
             <div class="stat-line"><span>Timezone</span><strong>Australia/Melbourne</strong></div>
             <div class="stat-line"><span>App version</span><strong>v1.3.0 (Atmosphere)</strong></div>
-            <div class="stat-line"><span>Service worker</span><strong id="sysSw">—</strong></div>
+            <div class="stat-line"><span>Service worker</span><strong id="sysSw">—</strong></div><div id="weatherUpdate1607" style="margin-top:14px;"></div><div class="stat-line"><label for="ambientSetting1609">Background particles</label><select id="ambientSetting1609" class="select" data-ambient-setting1609><option value="off">Off</option><option value="low">Low</option><option value="balanced">Balanced</option><option value="high">High</option></select></div>
             <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <label style="font-size:12px;color:var(--muted);">Auto-refresh</label>
               <select id="autoRefreshSelect" class="select" style="width:auto;">
@@ -2466,12 +2830,13 @@ table {
             <button type="button" class="wo-set-chip" data-wo-testpat="warning">Alert</button>
             <button type="button" class="wo-set-chip" data-wo-testpat="milestone">Milestone</button>
           </div>
-          <p style="font-size:11px;color:var(--muted);margin:8px 0 0;">Haptics fire on supported mobile browsers (e.g., Android Chrome) and safely mute on iPad/desktop or when Reduced Motion is active.</p>
+          <p style="font-size:11px;color:var(--muted);margin:8px 0 0;">Normal haptics respect your preferences and reduced motion. Use Test vibration to request a 100 ms pulse; browser acceptance does not prove the motor moved.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button type="button" class="w15-btn active" id="sfxTestChimeBtn" aria-label="Play test confirmation chime">Test chime</button>
+            <button type="button" class="w15-btn active" id="sfxTestChimeBtn" aria-label="Play test sound chime">Test Sound</button><div data-sfx-diag style="font-size:11px;color:var(--muted);margin-top:6px;">AudioContext: idle · Enabled: On · Profile: Default</div>
+<div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-size:12px;font-weight:600;">Smooth Display</span><span data-hz-readout class="w15-pill ok">60 Hz · Auto</span></div><div class="hz-mode-strip"><button type="button" data-hz-btn="auto">Auto (120 Hz+)</button><button type="button" data-hz-btn="60">60 Hz Cap</button><button type="button" data-hz-btn="eco">Eco</button></div></div>
             <div id="hapDiagBox1515" style="margin-top:8px;padding:9px 12px;border-radius:12px;border:1px solid rgba(94,234,212,0.22);background:rgba(8,16,19,0.72);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;">
               <span id="hapDiagLine1515" style="opacity:.86;">API: Checking… · Enabled: Yes · Profile: dynamic · Last: idle</span>
-              <button type="button" id="hapStrongBuzzBtn1515" style="appearance:none;border:1px solid rgba(94,234,212,0.55);background:rgba(45,212,191,0.18);color:#ccfbf1;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">Test Strong Buzz (80ms)</button>
+              <button type="button" id="hapStrongBuzzBtn1515" style="appearance:none;border:1px solid rgba(94,234,212,0.55);background:rgba(45,212,191,0.18);color:#ccfbf1;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">Test vibration (100 ms)</button>
             </div>
             <button type="button" class="w15-btn" id="woSetResetBtn" aria-label="Reset WeatherOps settings to defaults">Reset settings</button>
           </div>
@@ -2486,7 +2851,7 @@ table {
             <span class="w15-pill" id="woOfflineBadge151">READY</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0;">
-            <div class="kpi"><div class="card-sub">SW Cache</div><div style="font-size:13px;font-weight:700;word-break:break-word;">weatherops-v1.3-s15.1.8</div></div>
+            <div class="kpi"><div class="card-sub">SW Cache</div><div style="font-size:13px;font-weight:700;word-break:break-word;">weatherops-v1.3-s17.0.0.22</div></div>
             <div class="kpi"><div class="card-sub">Local Storage Used</div><div id="woOfflineKb151" style="font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;">— KB</div></div>
             <div class="kpi"><div class="card-sub">Cached Keys Present</div><div id="woOfflineKeys151" style="font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;">— / 5</div></div>
           </div>
@@ -2597,7 +2962,11 @@ table {
       return false;
     }
   };
+  let stateStorageBlocked=false;
+  let stateUpdateUnsafe1605=false;
+  let stateStorageRaw=null;
   let state = loadState();
+  try { stateStorageRaw=window.localStorage.getItem(STORAGE_KEY); } catch(_) { stateStorageBlocked=true; }
   let activeView = 'ops';
   let activeMetric = 'temp';
   let selectedLogClouds = new Set();
@@ -2611,6 +2980,7 @@ table {
   let toastTimer = null;
   let refreshTimer = null;
   let swReg = null;
+  let fetchSequence=0;
   let pressureProfile = null;
   let audioCtx = null, audioNodes = null, thunderTimer = null, soundEnabled = false, cloudEffectTimer = null, flashAlpha = 0;
 
@@ -2629,6 +2999,7 @@ table {
     if (!raw) return defaultState();
     try {
       const p = JSON.parse(raw);
+      if(!p || typeof p!=='object' || Array.isArray(p) || (p.logs!=null&&!Array.isArray(p.logs)) || (p.nestNotes!=null&&!Array.isArray(p.nestNotes))) throw Error('Invalid stored journal');
       const LEGACY_ORNOPS = ['https://phenomenal-starburst-dd6516.netlify.app', '../OrnOps/index.html', '../OrnOps_v14.3.6_qa_149/index.html', '../OrnOps_v14.3.6_weatherops_link/index.html'];
       const migrated = (typeof p.ornopsUrl === 'string' && LEGACY_ORNOPS.includes(p.ornopsUrl.trim()));
       const loaded = {
@@ -2645,14 +3016,32 @@ table {
         hatchDate: typeof p.hatchDate === 'string' ? p.hatchDate : '',
         nestNotes: Array.isArray(p.nestNotes) ? p.nestNotes.filter((x) => x && typeof x === 'object') : []
       };
-      if (migrated) lsSet(STORAGE_KEY, JSON.stringify(loaded));
       return loaded;
-    } catch (e) { return defaultState(); }
+    } catch (e) { stateStorageBlocked=true; return defaultState(); }
   }
-  function saveState() { lsSet(STORAGE_KEY, JSON.stringify(state)); }
-  function fmt(v, d) { const n = Number(v); return Number.isFinite(n) ? (d ? n.toFixed(d) : String(Math.round(n))) : '—'; }
+  function storageNotice(message){
+    let el=document.getElementById('weatheropsStorageNotice15112');
+    if(!el){el=document.createElement('div');el.id='weatheropsStorageNotice15112';el.setAttribute('role','alert');el.style.cssText='padding:10px 16px;background:#452b16;color:#fff;border-bottom:1px solid #dc9a47;position:relative;z-index:100';document.body.prepend(el);}
+    el.textContent=message;
+  }
+  function saveState() {
+    try {
+      if(stateStorageBlocked) throw Error('Stored journal is unreadable or inaccessible.');
+      if(window.localStorage.getItem(STORAGE_KEY)!==stateStorageRaw) throw Error('Another tab changed the journal. Reload only after exporting any unsaved notes.');
+      const raw=JSON.stringify(state);
+      window.localStorage.setItem(STORAGE_KEY,raw);
+      stateStorageRaw=raw;
+      stateUpdateUnsafe1605=false;
+      return true;
+    } catch(e){
+      stateUpdateUnsafe1605=true;
+      storageNotice('WeatherOps changes are session-only, not saved: '+e.message+' Existing stored data was not replaced.');
+      return false;
+    }
+  }
+  function fmt(v, d) { if(v == null || v === '') return '—'; const n = Number(v); return Number.isFinite(n) ? (d ? n.toFixed(d) : String(Math.round(n))) : '—'; }
   function degCompass(deg) {
-    if (!Number.isFinite(Number(deg))) return '—';
+    if (deg == null || deg === '' || !Number.isFinite(Number(deg))) return '—';
     const d = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
     return d[Math.round((((Number(deg)%360)+360)%360)/22.5)%16];
   }
@@ -2718,7 +3107,7 @@ table {
   }
 
   function switchView(v) {
-    if (!VIEW_META[v]) v = 'ops';
+    if (!Object.hasOwn(VIEW_META,v)) v = 'ops';
     activeView = v;
     document.querySelectorAll('.view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
     document.querySelectorAll('.nav-btn').forEach((b) => {
@@ -2737,12 +3126,77 @@ table {
     if (v === 'radar') { startRadarStation(); } else { stopRadarStation(); }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
-  function closeSidebar() { $('sidebar').classList.remove('open'); $('sbBackdrop').classList.remove('open'); }
+  function weatherDrawer1605(open){
+    const mobile=window.matchMedia('(max-width: 900px)').matches;
+    $('sidebar').classList.toggle('open',!!open&&mobile);
+    $('sbBackdrop').classList.toggle('open',!!open&&mobile);
+    $('menuBtn').setAttribute('aria-expanded',String(!!open&&mobile));
+  }
+  function closeSidebar(){weatherDrawer1605(false);}
+  /* HZ1605_WEATHER_SWIPE_BEGIN */
+  
+// Touch only: preserve mouse/keyboard, vertical scroll, pinch zoom and dashboard controls.
+function weatherSwipe1605(doc,win,setDrawer){
+ const EDGE=32,INTENT=15,TRAVEL=68,RATIO=1.45;
+ let gesture=null;
+ const narrow=()=>win.matchMedia('(max-width: 900px)').matches;
+ const reset=()=>{gesture=null;};
+ const find=(list,id)=>Array.from(list||[]).find(t=>t.identifier===id);
+ function start(e){
+  reset();
+  if(!narrow()||e.touches.length!==1||doc.querySelector('dialog[open]'))return;
+  const t=e.touches[0],target=e.target;
+  if(!target||typeof target.closest!=='function')return;
+  if(target.closest('input,textarea,select,[contenteditable="true"],[role="slider"],canvas,video,iframe,.tablewrap,.table-wrap,.hz16-tablewrap'))return;
+  const open=doc.getElementById('sidebar').classList.contains('open');
+  if(open){
+   if(!target.closest('#sidebar,#sbBackdrop'))return;
+  }else{
+   if(t.clientX<0||t.clientX>EDGE||target.closest('button,a,summary,[role="button"],[role="tab"]'))return;
+  }
+  gesture={id:t.identifier,x:t.clientX,y:t.clientY,mode:open?'close':'open',locked:false};
+ }
+ function move(e){
+  if(!gesture)return;
+  if(!narrow()||e.touches.length!==1){reset();return;}
+  const t=find(e.touches,gesture.id);
+  if(!t){reset();return;}
+  const dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;
+  const forward=gesture.mode==='open'?dx:-dx;
+  if(!gesture.locked){
+   if(Math.abs(dy)>=INTENT&&Math.abs(dy)>Math.abs(dx)){reset();return;}
+   if(forward<=-INTENT){reset();return;}
+   if(forward>=INTENT&&forward>Math.abs(dy)*RATIO)gesture.locked=true;
+  }
+  if(gesture.locked&&e.cancelable)e.preventDefault();
+ }
+ function end(e){
+  const g=gesture;reset();
+  if(!g||!g.locked||!narrow()||e.touches.length!==0)return;
+  const t=find(e.changedTouches,g.id);if(!t)return;
+  const dx=t.clientX-g.x,dy=t.clientY-g.y,forward=g.mode==='open'?dx:-dx;
+  if(forward>=TRAVEL&&forward>=Math.abs(dy)*RATIO&&doc.getElementById('sidebar').classList.contains('open')===(g.mode==='close')){
+   if(e.cancelable)e.preventDefault();
+   setDrawer(g.mode==='open',true);
+   window.SuiteHaptics?.trigger('nav');
+  }
+ }
+ doc.addEventListener('touchstart',start,{passive:true,capture:true});
+ doc.addEventListener('touchmove',move,{passive:false,capture:true});
+ doc.addEventListener('touchend',end,{passive:false,capture:true});
+ doc.addEventListener('touchcancel',reset,{passive:true,capture:true});
+ win.addEventListener('resize',reset);
+}
+
+/* HZ1605_WEATHER_SWIPE_END */
+  weatherSwipe1605(document,window,weatherDrawer1605);
+  window.addEventListener('resize',()=>{if(!window.matchMedia('(max-width: 900px)').matches)closeSidebar();});
 
   function computeHeatWatch(data) {
-    if (!data || !data.current) return { level: 'Low', reason: 'Awaiting live reading.' };
+    if (!data || !data.current) return { level: 'Unknown', reason: 'Awaiting model data; no risk level can be inferred.' };
     const c = data.current;
-    const t = Number(c.temperature_2m), g = Number(c.wind_gusts_10m), r = Number(c.precipitation), uv = Number(c.uv_index), code = Number(c.weather_code);
+    const num = v => v == null || v === '' ? NaN : Number(v);
+    const t = num(c.temperature_2m), g = num(c.wind_gusts_10m), r = num(c.precipitation), uv = num(c.uv_index), code = num(c.weather_code);
     let score = 0; const why = [];
     if (code >= 95) { score = Math.max(score, 3); why.push('thunderstorm'); }
     if (t >= 37) { score = Math.max(score, 3); why.push(`${Math.round(t)}°C heat`); }
@@ -2757,7 +3211,8 @@ table {
     if (uv >= 11) { score = Math.max(score, 2); why.push(`UV ${Math.round(uv)}`); }
     else if (uv >= 8) { score = Math.max(score, 1); why.push(`UV ${Math.round(uv)}`); }
     const levels = ['Low', 'Watch', 'Caution', 'Severe'];
-    return { level: levels[score], reason: why.length ? why.join(' · ') : 'Calm shelter conditions for Dusk & Kestrel.' };
+    const incomplete = ![t,g,r,uv,code].every(Number.isFinite);
+    return { level: incomplete && score === 0 ? 'Unknown' : levels[score], reason: (why.length ? why.join(' · ') : incomplete ? 'Insufficient model data' : 'No configured model threshold exceeded') + (incomplete ? ' · incomplete input' : '') };
   }
 
   function computeModelAlerts(data) {
@@ -3022,7 +3477,7 @@ table {
       const hw = computeHeatWatch(data);
       const b = $('nwHeatBadge');
       if (b) {
-        b.className = 'badge ' + (hw.level === 'Severe' ? 'badge-severe' : hw.level === 'Caution' ? 'badge-caution' : hw.level === 'Watch' ? 'badge-warn' : 'badge-mint');
+        b.className = 'badge ' + (hw.level === 'Severe' ? 'badge-severe' : hw.level === 'Caution' ? 'badge-caution' : hw.level === 'Watch' || hw.level === 'Unknown' ? 'badge-warn' : 'badge-mint');
         b.textContent = `Heat Watch: ${hw.level}`;
       }
       if ($('nwTemp')) $('nwTemp').textContent = `${fmt(c.temperature_2m, 1)}°C`;
@@ -3077,12 +3532,24 @@ table {
 
     const cache = state.cache;
     const data = cache && cache.data;
+    if(cache && (!cache.location || cache.location.lat!==loc.lat || cache.location.lon!==loc.lon)){
+      $('offlineBannerText').textContent='Cached data location: '+(cache.location?.name||'unverified (legacy cache)')+'; selected location: '+loc.name+'. Do not treat these readings as current for the selection.';
+      $('offlineBanner').classList.add('show');
+    }
     if (!data || !data.current) {
       $('tbRetrieved').textContent = 'Retrieved —';
       $('sysStatus').textContent = 'Waiting';
       return;
     }
     const c = data.current, d = data.daily || {}, h = data.hourly || {};
+    // Publish only the verified regional model snapshot, not periodically scraped UI values.
+    if(cache.location?.lat===-37.651 && cache.location?.lon===143.884 && cache.fetchedAt && Number.isFinite(Date.parse(cache.fetchedAt))){
+      const metric=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
+      const snapshot={temp:metric(c.temperature_2m),humidity:metric(c.relative_humidity_2m),wind:metric(c.wind_speed_10m),gust:metric(c.wind_gusts_10m),compass:c.wind_direction_10m==null?'':degCompass(c.wind_direction_10m),updatedAt:cache.fetchedAt,source:'weatherops',region:'Buninyong',modelValidAt:c.time||null};
+      try {localStorage.setItem('wo_last_wx_v1516',JSON.stringify(snapshot));}catch(e){}
+      window.SuiteNestWeather17019=snapshot;
+    }
+
     const ret = cache.fetchedAt ? fmtMelb(cache.fetchedAt, true) : fmtMelb(c.time, true);
     $('tbRetrieved').textContent = `Retrieved ${ret}`;
     $('sysRetrieved').textContent = ret;
@@ -3095,7 +3562,8 @@ table {
     $('opsWindDir').textContent = `Dir ${degCompass(c.wind_direction_10m)} (${fmt(c.wind_direction_10m)}°)`;
     $('opsWindArrow').style.transform = `rotate(${(Number(c.wind_direction_10m || 0) + 180) % 360}deg)`;
     $('opsGust').textContent = `${fmt(c.wind_gusts_10m)} km/h`;
-    const pres = Number(c.pressure_msl != null ? c.pressure_msl : c.surface_pressure);
+    const presVal = c.pressure_msl != null ? c.pressure_msl : c.surface_pressure;
+    const pres = presVal == null ? NaN : Number(presVal);
     $('opsPres').textContent = `${fmt(pres, 1)} hPa`;
     const curK = String(c.time || '').slice(0, 13);
     let hi = Array.isArray(h.time) ? h.time.findIndex((t) => String(t).slice(0, 13) >= curK) : 0;
@@ -3112,7 +3580,7 @@ table {
 
     const hw = computeHeatWatch(data);
     const badge = $('hwBadge');
-    badge.className = 'badge ' + (hw.level === 'Severe' ? 'badge-severe' : hw.level === 'Caution' ? 'badge-caution' : hw.level === 'Watch' ? 'badge-warn' : 'badge-mint');
+    badge.className = 'badge ' + (hw.level === 'Severe' ? 'badge-severe' : hw.level === 'Caution' ? 'badge-caution' : hw.level === 'Watch' || hw.level === 'Unknown' ? 'badge-warn' : 'badge-mint');
     badge.textContent = `Heat Watch: ${hw.level}`;
     $('hwText').innerHTML = `<strong>Nest #1 (Dusk &amp; Kestrel)</strong> · ${esc(hw.reason)}`;
     renderPressure6h(data);
@@ -3180,6 +3648,7 @@ table {
   }
 
   async function fetchWeather() {
+    const requestId=++fetchSequence;
     $('refreshSpin').classList.add('spin');
     const loc = state.location;
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(loc.lat)}&longitude=${encodeURIComponent(loc.lon)}`
@@ -3192,18 +3661,20 @@ table {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const json = await res.json();
       if (!json || !json.current) throw new Error('Empty payload');
-      state.cache = { fetchedAt: new Date().toISOString(), data: json };
+      if(requestId!==fetchSequence || loc!==state.location) return;
+      state.cache = { fetchedAt: new Date().toISOString(), location: {name:loc.name,lat:loc.lat,lon:loc.lon}, data: json };
       saveState();
       $('offlineBanner').classList.remove('show');
       renderAll();
     renderNestWatch();
     } catch (e) {
-      $('offlineBannerText').textContent = state.cache ? 'Offline or fetch failed — showing cached model estimate.' : 'Could not reach Open-Meteo (offline). Retry when connected.';
+      if(requestId!==fetchSequence || loc!==state.location) return;
+      $('offlineBannerText').textContent = state.cache ? 'Offline or fetch failed — cached estimate; verify location and retrieval time.' : 'Could not reach Open-Meteo (offline). Retry when connected.';
       $('offlineBanner').classList.add('show');
-      $('sysStatus').textContent = 'Offline / Cached';
       renderAll();
+      $('sysStatus').textContent = state.cache ? 'Offline / Cached' : 'No model data';
     } finally {
-      $('refreshSpin').classList.remove('spin');
+      if(requestId===fetchSequence) $('refreshSpin').classList.remove('spin');
     }
   }
 
@@ -4678,34 +5149,10 @@ table {
   }
 
   function registerSW() {
-    let sw = null;
-    try { sw = (typeof navigator !== 'undefined' && navigator.serviceWorker) ? navigator.serviceWorker : null; } catch (e) { sw = null; }
-    if (!sw || typeof sw.register !== 'function') {
-      const el = $('sysSw');
-      if (el) el.textContent = 'Unavailable in sandbox';
-      return;
-    }
-    let proto = '', host = '';
-    try { proto = location.protocol || ''; host = location.hostname || ''; } catch (e) {}
-    const ok = proto === 'https:' || host === 'localhost' || host === '127.0.0.1';
-    if (!ok) {
-      const el = $('sysSw');
-      if (el) el.textContent = `Inactive on ${proto || 'local'}`;
-      return;
-    }
-    try {
-      sw.register('./sw.js').then((r) => {
-        swReg = r;
-        const el = $('sysSw');
-        if (el) el.textContent = 'weatherops-shell-v1.3.0';
-      }).catch(() => {
-        const el = $('sysSw');
-        if (el) el.textContent = 'Skipped in preview';
-      });
-    } catch (e) {
-      const el = $('sysSw');
-      if (el) el.textContent = 'Skipped in preview';
-    }
+    if(typeof registerSuiteAutoUpdate1605!=='function'){const el=$('sysSw');if(el)el.textContent='Update helper unavailable';return;}
+    window.suiteUpdater1607=registerSuiteAutoUpdate1605({app:'weatherops-tester',version:'v17.0.0.22',safe:()=>!stateStorageBlocked&&!stateUpdateUnsafe1605,
+      registration:r=>{swReg=r;},status:message=>{const el=$('sysSw');if(el)el.textContent=message;}});
+    window.suiteUpdater1607?.mount?.($('weatherUpdate1607'));
   }
   function setupAutoRefresh() {
     if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
@@ -4744,7 +5191,7 @@ table {
       box.querySelectorAll('[data-si]').forEach((b) => b.addEventListener('click', () => {
         const r = arr[Number(b.getAttribute('data-si'))];
         state.location = { id: `c-${r.id}`, name: r.name, region: [r.admin1, r.country_code].filter(Boolean).join(', '), lat: r.latitude, lon: r.longitude, tz: r.timezone || 'auto' };
-        saveState(); $('searchBox').classList.remove('open'); fetchWeather();
+        saveState(); $('searchBox').classList.remove('open'); renderAll(); fetchWeather();
       }));
     } catch (e) { box.innerHTML = '<div class="search-opt"><small>Offline — search unavailable.</small></div>'; }
   }
@@ -5596,7 +6043,8 @@ table {
 
   function bindEvents() {
     document.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => switchView(b.getAttribute('data-nav'))));
-    $('menuBtn').addEventListener('click', () => { $('sidebar').classList.toggle('open'); $('sbBackdrop').classList.toggle('open'); });
+    $('menuBtn').setAttribute('aria-controls','sidebar');$('menuBtn').setAttribute('aria-expanded','false');
+    $('menuBtn').addEventListener('click', () => weatherDrawer1605(!$('sidebar').classList.contains('open')));
     $('sbBackdrop').addEventListener('click', closeSidebar);
     $('refreshBtn').addEventListener('click', fetchWeather);
     $('retryBtn').addEventListener('click', fetchWeather);
@@ -5605,7 +6053,7 @@ table {
 
     $('locPresetSelect').addEventListener('change', () => {
       const f = PRESETS.find((p) => p.id === $('locPresetSelect').value);
-      if (f) { state.location = f; saveState(); fetchWeather(); }
+      if (f) { state.location = f; saveState(); renderAll(); fetchWeather(); }
     });
     $('toggleSearchBtn').addEventListener('click', () => $('searchBox').classList.toggle('open'));
     $('searchGoBtn').addEventListener('click', doPlaceSearch);
@@ -5694,7 +6142,7 @@ table {
       const entry = { id, time: $('logTime').value || nowMelbInput(), location: $('logLoc').value.trim() || state.location.name, clouds: Array.from(selectedLogClouds), notes: $('logNotes').value.trim(), desc: $('logDesc').value.trim() };
       const idx = state.logs.findIndex((x) => x.id === id);
       if (idx >= 0) state.logs[idx] = entry; else state.logs.unshift(entry);
-      saveState(); renderLogs(); resetLogForm(); showToast('Observation saved.');
+      const saved=saveState(); renderLogs(); resetLogForm(); showToast(saved?'Observation saved.':'Observation session-only; export before reload.');
     });
     $('fillLiveBtn').addEventListener('click', () => {
       $('logTime').value = nowMelbInput(); $('logLoc').value = state.location.name;
@@ -5750,7 +6198,7 @@ table {
         weather: buildOrnOpsLine()
       });
       $('nwNoteInput').value = '';
-      saveState(); renderNestWatch(); showToast('Nest note logged.');
+      const saved=saveState(); renderNestWatch(); showToast(saved?'Nest note logged.':'Nest note session-only; export before reload.');
     });
   }
 
@@ -5775,6 +6223,9 @@ table {
     renderLogs();
     renderAll();
     bindEvents();
+    function suiteView15112(){const raw=location.hash.slice(1);const v=raw==='aq'?'air':raw;if(Object.hasOwn(VIEW_META,v)&&v!==activeView)switchView(v);}
+    window.addEventListener('hashchange',suiteView15112);
+    suiteView15112();
     setupAutoRefresh();
     registerSW();
     fetchWeather();
@@ -6620,7 +7071,7 @@ table {
     const setChk = (id, v) => { const el=document.getElementById(id); if(el) el.checked = !!v; };
     setChk('woSetSfx', on);
     setChk('woSetParticles', s.particles);
-    setChk('woSetHaptics', s.haptics);
+    setChk('woSetHaptics', window.SuiteHaptics ? window.SuiteHaptics.isEnabled()&&window.SuiteHaptics.getProfile()!=='off' : s.haptics);
     setChk('woSetReduced', s.reduced);
     setChk('woSetPerf', isPerfSaver());
     const volEl = document.getElementById('woSetVol');
@@ -6644,6 +7095,7 @@ table {
     } catch(e){ return null; }
   }
   function playTone(kind, force){
+    if (window.SuiteSFX && typeof window.SuiteSFX.play === 'function') { return window.SuiteSFX.play(kind, force); }
     if (!force && !getSfxEnabled()) return false;
     if (kind === 'detent'){
       const n = Date.now();
@@ -6657,13 +7109,13 @@ table {
       const vol = Math.max(0.1, Math.min(1, Number(s.volume) || 0.7));
       const now = ac.currentTime;
       const specs = {
-        nav:     [{f:460, d:0.06,  g:0.018*vol, t:'sine'}, {f:540, d:0.05, g:0.012*vol, t:'sine', o:0.028}],
-        tap:     [{f:392, d:0.09,  g:0.022*vol, t:'sine'}],
-        radar:   [{f:660, d:0.07,  g:0.018*vol, t:'triangle'}, {f:880, d:0.08, g:0.015*vol, t:'sine', o:0.042}],
-        confirm: [{f:523.25, d:0.11, g:0.025*vol, t:'sine'}, {f:659.25, d:0.12, g:0.022*vol, t:'sine', o:0.055}],
-        error:   [{f:220, d:0.11,  g:0.022*vol, t:'sine'}, {f:174.61, d:0.12, g:0.018*vol, t:'sine', o:0.055}],
-        alert:   [{f:784, d:0.11,  g:0.018*vol, t:'sine'}],
-        detent:  [{f:320, d:0.03,  g:0.011*vol, t:'sine'}]
+        nav:     [{f:460, d:0.08,  g:0.12*vol, t:'sine'},     {f:587.33, d:0.09, g:0.10*vol, t:'sine', o:0.038}],
+        tap:     [{f:440, d:0.085, g:0.13*vol, t:'sine'}],
+        radar:   [{f:659.25, d:0.08, g:0.11*vol, t:'triangle'}, {f:880, d:0.10, g:0.10*vol, t:'sine', o:0.045}],
+        confirm: [{f:523.25, d:0.11, g:0.15*vol, t:'sine'},   {f:659.25, d:0.14, g:0.14*vol, t:'sine', o:0.06}],
+        error:   [{f:240, d:0.11,  g:0.14*vol, t:'triangle'}, {f:180, d:0.14, g:0.12*vol, t:'sine', o:0.06}],
+        alert:   [{f:784, d:0.13,  g:0.13*vol, t:'sine'}],
+        detent:  [{f:360, d:0.04,  g:0.09*vol, t:'sine'}]
       };
       const notes = specs[kind] || specs.tap;
       notes.forEach(n=>{
@@ -6680,9 +7132,6 @@ table {
         osc.start(st);
         osc.stop(st + n.d + 0.02);
       });
-      if (kind !== 'detent' && s.haptics && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'){
-        try { navigator.vibrate(8); } catch(e){}
-      }
       return true;
     } catch(e){ return false; }
   }
@@ -6721,9 +7170,9 @@ table {
     const bindChk = (id, fn) => { const el=document.getElementById(id); if(el) el.addEventListener('change', ()=>fn(!!el.checked)); };
     bindChk('woSetSfx', (v)=>{ setSfxEnabled(v); if(v) playTone('confirm', true); });
     bindChk('woSetParticles', (v)=>{ const s=loadSettings(); s.particles=v; saveSettings(s); });
-    bindChk('woSetHaptics', (v)=>{ const s=loadSettings(); s.haptics=v; saveSettings(s); });
+    bindChk('woSetHaptics', (v)=>{ const s=loadSettings(); s.haptics=v; saveSettings(s); if(window.SuiteHaptics){window.SuiteHaptics.setEnabled(v);if(v)window.SuiteHaptics.trigger('toggle');} syncUi(); });
     bindChk('woSetReduced', (v)=>{ const s=loadSettings(); s.reduced=v; saveSettings(s); applyThemeAndAccent(); });
-    bindChk('woSetPerf', (v)=>{ try{ localStorage.setItem(PERF_KEY, v?'1':'0'); }catch(e){} });
+    bindChk('woSetPerf', (v)=>{ try{ localStorage.setItem(PERF_KEY, v?'saver':'standard'); }catch(e){} });
 
     const volEl = document.getElementById('woSetVol');
     if (volEl) volEl.addEventListener('input', ()=>{
@@ -6766,7 +7215,7 @@ table {
         localStorage.setItem(SET_KEY, JSON.stringify({ particles:true, haptics:true, reduced:false, volume:0.7, defaultLoc:'buninyong' }));
         localStorage.setItem(THEME_KEY, 'dark');
         localStorage.setItem(ACCENT_KEY, 'mint');
-        localStorage.setItem(PERF_KEY, '0');
+        localStorage.setItem(PERF_KEY, 'standard');
         localStorage.setItem(QUIET_KEY, JSON.stringify({ start:'22:00', end:'07:00' }));
       } catch(e){}
       syncUi();
@@ -6815,15 +7264,17 @@ table {
   const HAP_PROF_KEY = 'suitehub_haptic_profile_v1';
   const HAP_QUIET_MUTE_KEY = 'suitehub_haptics_quiet_mute_v1';
   const SFX_PROF_KEY = 'suitehub_sfx_profile_v1';
-  let lastDetent = 0;
+  let lastDetent = -Infinity;
+  let lastPulse = -Infinity;
+  let sessionEnabled = null, sessionProfile = null;
   let lastResult = 'idle';
 
-  // Tuned v15.1.8 durations so Android linear/ERM motors actually feel every pulse
+  // Tuned v15.1.11 durations so Android linear/ERM motors actually feel every pulse
   const PATTERNS = {
     off:     { tap:0, nav:0, toggle:0, detent:0, success:0, warning:0, error:0, milestone:0 },
-    soft:    { tap:18, nav:18, toggle:22, detent:12, success:[20,38,26], warning:[26,45,26], error:[32,42,32], milestone:[20,30,22,30,34] },
-    crisp:   { tap:28, nav:30, toggle:34, detent:16, success:[28,36,42], warning:[38,44,38], error:[46,42,38], milestone:[28,30,32,30,48] },
-    dynamic: { tap:30, nav:34, toggle:[26,30,38], detent:18, success:[32,36,52], warning:[42,48,34,48,46], error:[55,44,40], milestone:[32,30,42,30,55] },
+    soft:    { tap:25, nav:30, toggle:32, detent:20, success:[20,38,26], warning:[26,45,26], error:[32,42,32], milestone:[20,30,22,30,34] },
+    crisp:   { tap:38, nav:42, toggle:44, detent:24, success:[28,36,42], warning:[38,44,38], error:[46,42,38], milestone:[28,30,32,30,48] },
+    dynamic: { tap:45, nav:50, toggle:[30,30,40], detent:26, success:[32,36,52], warning:[42,48,34,48,46], error:[55,44,40], milestone:[32,30,42,30,55] },
     pulse:   { tap:[45,30,45], nav:[50,30,50], toggle:[55,34,62], detent:22, success:[52,38,72], warning:[60,48,60,48,60], error:[72,48,72], milestone:[50,35,62,35,75] }
   };
   const SFX_PROFILES = {
@@ -6837,7 +7288,7 @@ table {
     return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
   }
   function isReduced(){
-    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    try { return !!(window.__woSfx?.isReducedMotion?.() || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)); }
     catch(e){ return false; }
   }
   function isQuietMuteOn(){
@@ -6850,30 +7301,25 @@ table {
     } catch(e){ return false; }
   }
   function isEnabled(){
-    try {
-      const v = localStorage.getItem(HAP_ON_KEY);
-      if (v === '0' || v === 'false') return false;
-      return true;
-    } catch(e){ return true; }
+    if(sessionEnabled!==null)return sessionEnabled;
+    try { const v=localStorage.getItem(HAP_ON_KEY); return v!=='0'&&v!=='false'; } catch(e){return true;}
   }
   function setEnabled(on){
-    try { localStorage.setItem(HAP_ON_KEY, on ? '1' : '0'); } catch(e){}
+    sessionEnabled=!!on;
+    try {localStorage.setItem(HAP_ON_KEY,on?'1':'0');sessionEnabled=null;}catch(e){}
+    if(on&&getProfile()==='off'){sessionProfile='dynamic';try{localStorage.setItem(HAP_PROF_KEY,'dynamic');sessionProfile=null;}catch(e){}}
     updateDiagUI();
   }
   function getProfile(){
-    try {
-      const v = localStorage.getItem(HAP_PROF_KEY);
-      if (v && PATTERNS[v]) return v;
-    } catch(e){}
+    if(sessionProfile!==null)return sessionProfile;
+    try{const v=localStorage.getItem(HAP_PROF_KEY);if(v&&Object.hasOwn(PATTERNS,v))return v;}catch(e){}
     return 'dynamic';
   }
   function setProfile(p){
-    const key = PATTERNS[p] ? p : 'dynamic';
-    try { localStorage.setItem(HAP_PROF_KEY, key); } catch(e){}
-    if (key === 'off') setEnabled(false);
-    else if (!isEnabled()) setEnabled(true);
-    updateDiagUI();
-    return key;
+    const key=Object.hasOwn(PATTERNS,p)?p:'dynamic';
+    sessionProfile=key;try{localStorage.setItem(HAP_PROF_KEY,key);sessionProfile=null;}catch(e){}
+    if(key==='off')setEnabled(false);else if(!isEnabled())setEnabled(true);
+    updateDiagUI();return key;
   }
   function getSfxProfile(){
     try {
@@ -6888,69 +7334,70 @@ table {
     return key;
   }
   function getDiagnostics(){
-    const api = isSupported() ? 'Supported' : 'Not supported (iOS/Safari)';
-    const enabled = isEnabled() && getProfile() !== 'off';
-    return { api, enabled, profile: getProfile(), quietMute: isQuietMuteOn(), quietNow: isQuietNow(), lastResult };
+    return {api:isSupported()?'Exposed by browser (hardware not verified)':'Unavailable in this browser',
+      enabled:isEnabled()&&getProfile()!=='off',profile:getProfile(),quietMute:isQuietMuteOn(),quietNow:isQuietNow(),
+      reduced:isReduced(),visible:document.visibilityState!=='hidden',
+      activated:navigator.userActivation?.hasBeenActive??null,lastResult};
   }
   function updateDiagUI(){
-    try {
-      const el = document.getElementById('hapDiagLine1515');
-      if (!el) return;
-      const d = getDiagnostics();
-      el.textContent = 'API: ' + d.api + ' · Enabled: ' + (d.enabled ? 'Yes' : 'No') + ' · Profile: ' + d.profile + ' · Last: ' + d.lastResult;
-    } catch(e){}
+    try{
+      const d=getDiagnostics();
+      const text='API: '+d.api+' · Haptics: '+(d.enabled?'On':'Off')+' · Profile: '+d.profile+' · Reduced motion: '+(d.reduced?'On':'Off')+' · Quiet mute: '+(d.quietMute&&d.quietNow?'Active':'Not active')+' · '+d.lastResult;
+      document.querySelectorAll('#hapDiagLine1515,[data-hap-diag1606]').forEach(el=>{el.textContent=text;});
+    }catch(e){}
   }
-  function trigger(eventKind, force){
-    const kind = eventKind || 'tap';
-    if (!isSupported()) { lastResult = 'blocked(unsupported)'; updateDiagUI(); return false; }
-    if (!force) {
-      if (!isEnabled()) { lastResult = 'blocked(disabled)'; updateDiagUI(); return false; }
-      if (getProfile() === 'off') { lastResult = 'blocked(profile-off)'; updateDiagUI(); return false; }
-      if (isReduced()) { lastResult = 'blocked(reduced-motion)'; updateDiagUI(); return false; }
-      if (isQuietMuteOn() && isQuietNow()) { lastResult = 'blocked(quiet-hours)'; updateDiagUI(); return false; }
+  function result(message){lastResult=message;updateDiagUI();return false;}
+  function requestPattern(pat,force=false){
+    if(!isSupported())return result('Unavailable: browser exposes no vibration API');
+    if(document.visibilityState==='hidden')return result('Paused: app is not visible');
+    if(navigator.userActivation?.hasBeenActive===false)return result('Tap a control to activate vibration');
+    if(!force){
+      if(!isEnabled()||getProfile()==='off')return result('Haptics are off');
+      if(isReduced())return result('Muted by reduced-motion preference');
+      if(isQuietMuteOn()&&isQuietNow())return result('Muted during quiet hours');
+      if(Date.now()-lastPulse<100)return false;
     }
-    if (kind === 'detent'){
-      const now = Date.now();
-      if (now - lastDetent < 80) return false;
-      lastDetent = now;
-    }
-    const prof = getProfile();
-    const table = PATTERNS[prof === 'off' ? 'dynamic' : prof] || PATTERNS.dynamic;
-    const pat = table[kind] != null ? table[kind] : table.tap;
-    if (!pat) return false;
-    try {
-      const ok = navigator.vibrate(pat);
-      lastResult = ok ? ('vibrated(' + (Array.isArray(pat) ? pat.join(',') : pat) + 'ms)') : 'blocked(browser-rejected)';
-      updateDiagUI();
-      return !!ok;
-    } catch(e){
-      lastResult = 'blocked(error)';
-      updateDiagUI();
-      return false;
-    }
+    try{
+      const ok=navigator.vibrate(pat);
+      if(!ok)return result('Request rejected by browser');
+      lastPulse=Date.now();lastResult='Request accepted ('+(Array.isArray(pat)?pat.join(', '):pat)+' ms) — feel on device to verify';
+      updateDiagUI();return true;
+    }catch(e){return result('Vibration request failed');}
   }
-  function testStrongBuzz(){
-    if (!isSupported()) { lastResult = 'blocked(unsupported)'; updateDiagUI(); return false; }
-    try {
-      const ok = navigator.vibrate(80);
-      lastResult = ok ? 'vibrated(80ms)' : 'blocked(browser-rejected)';
-      updateDiagUI();
-      return !!ok;
-    } catch(e){
-      lastResult = 'blocked(error)';
-      updateDiagUI();
-      return false;
-    }
+  function trigger(eventKind,force){
+    const kind=eventKind||'tap';
+    if(kind==='detent'&&Date.now()-lastDetent<150)return false;
+    if(kind==='detent')lastDetent=Date.now();
+    const prof=getProfile(),table=PATTERNS[prof==='off'?'dynamic':prof]||PATTERNS.dynamic;
+    return requestPattern(Object.hasOwn(table,kind)?table[kind]:table.tap,!!force);
   }
+  function testStrongBuzz(){return requestPattern(100,true);}
   function getPattern(prof, kind){
     const t = PATTERNS[prof] || PATTERNS.dynamic;
     return t[kind] != null ? t[kind] : 0;
   }
-  if (typeof document !== 'undefined' && document.addEventListener) {
-    document.addEventListener('click', function(e){
-      const b = e.target && e.target.closest ? e.target.closest('#hapStrongBuzzBtn1515') : null;
-      if (b) testStrongBuzz();
-    });
+  // Click capture runs after touch activation and before direct menu handlers stop propagation.
+  // No pointerdown vibration: drags, scrolling and synthetic clicks do not buzz.
+  if(typeof document!=='undefined'&&document.addEventListener){
+    document.addEventListener('click',function(e){
+      if(e.isTrusted!==true)return;
+      const b=e.target?.closest?.('button,a,summary,[role="button"],[role="tab"]');
+      if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return;
+      if(b.matches('#hapStrongBuzzBtn1515,[data-hap-test1606]')){testStrongBuzz();return;}
+      if(b.matches('[data-orn-hp],[data-orn-tp],[data-wo-hprof],[data-wo-testpat],#sfxTestChimeBtn'))return;
+      const action=b.getAttribute('data-action');
+      const k=action==='go'||action==='menu'||b.matches('a,.navbtn,.nav-btn,[data-nav],#mobileMenu1601,#menuBtn')?'nav':b.matches('summary,[role="tab"],[aria-pressed]')?'toggle':'tap';
+      trigger(k);
+    },true);
+    document.addEventListener('change',function(e){
+      if(e.isTrusted!==true)return;
+      const t=e.target;if(!t?.matches?.('input[type="checkbox"],input[type="radio"],select'))return;
+      if(t.matches('#ornHapEn,#woSetHaptics'))return; // explicit setting handlers own the feedback
+      trigger('toggle');
+    },true);
+    document.addEventListener('input',function(e){if(e.isTrusted===true&&e.target?.matches?.('input[type="range"]'))trigger('detent');},true);
+    document.addEventListener('visibilitychange',updateDiagUI);
+    window.addEventListener('storage',e=>{if([HAP_ON_KEY,HAP_PROF_KEY,HAP_QUIET_MUTE_KEY].includes(e.key)){sessionEnabled=null;sessionProfile=null;updateDiagUI();}});
   }
   window.SuiteHaptics = {
     isSupported, isEnabled, setEnabled, getProfile, setProfile, getSfxProfile, setSfxProfile,
@@ -6969,16 +7416,20 @@ table {
     const sh = window.SuiteHaptics; if (!sh) return;
     const hp = sh.getProfile();
     const sp = sh.getSfxProfile();
+    const check=document.getElementById('woSetHaptics');if(check)check.checked=sh.isEnabled()&&hp!=='off';
+    sh.updateDiagUI();
     document.querySelectorAll('[data-wo-hprof]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-wo-hprof')===hp));
     document.querySelectorAll('[data-wo-sprof]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-wo-sprof')===sp));
   }
   function wire(){
     const sh = window.SuiteHaptics; if (!sh) return;
+    try{if(localStorage.getItem('suitehub_haptics_v1')===null&&window.__woSfx?.loadSettings().haptics===false)sh.setEnabled(false);}catch(e){}
     syncChips();
+    document.getElementById('woSetHaptics')?.addEventListener('change',syncChips);
     document.querySelectorAll('[data-wo-hprof]').forEach(b=>b.addEventListener('click', ()=>{
       const p = sh.setProfile(b.getAttribute('data-wo-hprof'));
       syncChips();
-      if (p !== 'off') sh.trigger('toggle', true);
+      if (p !== 'off') sh.trigger('toggle');
     }));
     document.querySelectorAll('[data-wo-sprof]').forEach(b=>b.addEventListener('click', ()=>{
       sh.setSfxProfile(b.getAttribute('data-wo-sprof'));
@@ -6994,18 +7445,6 @@ table {
         window.__woSfx.spawnParticles(ev.clientX, ev.clientY, k==='warning'?'alert':'confirm');
       }
     }));
-    document.addEventListener('pointerdown', (ev)=>{
-      const target = ev.target && ev.target.closest ? ev.target.closest('button, a, .nav-item, .w15-btn, .wo-set-chip') : null;
-      if (!target) return;
-      if (target.hasAttribute('data-wo-testpat') || target.hasAttribute('data-wo-hprof')) return;
-      const k = (target.classList.contains('nav-item') || target.hasAttribute('data-view')) ? 'nav'
-        : (target.hasAttribute('data-mode') || target.hasAttribute('data-product')) ? 'toggle'
-        : 'tap';
-      sh.trigger(k);
-    }, { passive: true });
-    document.addEventListener('input', (ev)=>{
-      if (ev.target && ev.target.type === 'range') sh.trigger('detent');
-    }, { passive: true });
     window.addEventListener('storage', (e)=>{
       if (e.key === 'suitehub_haptic_profile_v1' || e.key === 'suitehub_sfx_profile_v1' || e.key === 'suitehub_haptics_v1') syncChips();
     });
@@ -7120,7 +7559,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
 }
 </style>
 <script id="v1512-cursor-aura-v3">
-/* Cursor aura v3 (v15.1.8 unified) — layered 3D glow behind UI, Obsidian Glass panels catch the light. Settings: Off/Soft/Strong */
+/* Cursor aura v3 (v15.1.11 unified) — layered 3D glow behind UI, Obsidian Glass panels catch the light. Settings: Off/Soft/Strong */
 (function(){
   try {
     var KEY = 'suitehub_aura_v1';
@@ -7153,7 +7592,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
     function enabled(){
       var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      return getMode() !== 'off' && !coarse && !reduced;
+      var cl = (document.documentElement && document.documentElement.getAttribute('data-cursor-layer')) || 'soft'; return getMode() !== 'off' && cl !== 'off' && !coarse && !reduced;
     }
     function apply(){
       if (!enabled()) {
@@ -7169,7 +7608,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
       core.style.width = core.style.height = Math.round(size*0.45) + 'px';
       halo.style.background = 'radial-gradient(circle,rgba(94,234,212,' + (strong?'.32':'.20') + ') 0%,rgba(45,212,191,' + (strong?'.14':'.08') + ') 38%,transparent 68%)';
       core.style.background = 'radial-gradient(circle,rgba(163,240,224,' + (strong?'.28':'.17') + ') 0%,transparent 62%)';
-      if (shown) halo.style.opacity = core.style.opacity = '1';
+      if (shown) { var _cl = (document.documentElement && document.documentElement.getAttribute('data-cursor-layer')) || 'soft'; var _oled = document.documentElement && document.documentElement.getAttribute('data-theme') === 'oled'; var _op = _cl === 'over' ? '0.58' : (_cl === 'behind' ? (_oled ? '0.52' : '0.42') : (_oled ? '0.26' : '0.24')); halo.style.opacity = core.style.opacity = _op; }
     }
     var glowing = [];
     function clearPanelGlow(){
@@ -7204,7 +7643,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
       tx = e.clientX; ty = e.clientY;
       if (!shown && enabled()) {
         shown = true;
-        halo.style.opacity = core.style.opacity = '1';
+        var _cl2 = (document.documentElement && document.documentElement.getAttribute('data-cursor-layer')) || 'soft'; var _oled2 = document.documentElement && document.documentElement.getAttribute('data-theme') === 'oled'; halo.style.opacity = core.style.opacity = _cl2 === 'over' ? '0.58' : (_cl2 === 'behind' ? (_oled2 ? '0.52' : '0.42') : (_oled2 ? '0.26' : '0.24'));
       }
     }
     if (typeof addEventListener === 'function') {
@@ -7219,16 +7658,23 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
       });
     }
     if (typeof requestAnimationFrame === 'function') {
-      (function loop(){
-        x += (tx - x) * 0.14; y += (ty - y) * 0.14;
-        hx += (tx - hx) * 0.045; hy += (ty - hy) * 0.045;
-        var vel = Math.min(1, Math.hypot(tx-x, ty-y) / 160);
-        var scale = 1 + vel * 0.18;
-        core.style.transform = 'translate(' + (x - size*0.225) + 'px,' + (y - size*0.225) + 'px) scale(' + scale.toFixed(3) + ')';
-        halo.style.transform = 'translate(' + (hx - size/2) + 'px,' + (hy - size/2) + 'px) scale(' + (1 + vel*0.3).toFixed(3) + ')';
-        panelGlow();
+      var _lastHaloTs = 0;
+      (function loop(ts){
+        var _dt = _lastHaloTs ? Math.min(0.05, Math.max(0.001, (ts - _lastHaloTs) / 1000)) : (1/60);
+        _lastHaloTs = ts || 0;
+        if (!window.SuiteRefresh || window.SuiteRefresh.shouldDrawFrame(ts || 0)) {
+          var _k1 = 1 - Math.pow(1 - 0.14, _dt * 60);
+          var _k2 = 1 - Math.pow(1 - 0.045, _dt * 60);
+          x += (tx - x) * _k1; y += (ty - y) * _k1;
+          hx += (tx - hx) * _k2; hy += (ty - hy) * _k2;
+          var vel = Math.min(1, Math.hypot(tx-x, ty-y) / 160);
+          var scale = 1 + vel * 0.45;
+          core.style.transform = 'translate3d(' + (x - size*0.225).toFixed(2) + 'px,' + (y - size*0.225).toFixed(2) + 'px,0) scale(' + scale.toFixed(3) + ')';
+          halo.style.transform = 'translate3d(' + (hx - size/2).toFixed(2) + 'px,' + (hy - size/2).toFixed(2) + 'px,0) scale(' + (1 + vel*0.3).toFixed(3) + ')';
+          panelGlow();
+        }
         requestAnimationFrame(loop);
-      })();
+      })(0);
     }
     function syncControls(){
       var mode = getMode();
@@ -7255,7 +7701,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
     if (window.addEventListener) {
       window.addEventListener('storage', function(e){ if (e.key === KEY) { apply(); syncControls(); } });
     }
-    window.SuiteAuraV3 = { getMode: getMode, setMode: setMode, isEnabled: enabled, triggerMove: onMove, isShown: function(){ return shown; } };
+    window.SuiteAuraV3 = { getMode: getMode, setMode: setMode, apply: apply, isEnabled: enabled, triggerMove: onMove, isShown: function(){ return shown; } };
     apply();
     syncControls();
   } catch(e) {}
@@ -7272,7 +7718,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
         + '<div style="opacity:.75;font-size:13px;">' + label + '</div></div>';
     }
     function panel(){
-      return '<section class="panel" id="aviationPanel" style="margin:16px 0;">'
+      return '<section class="panel" id="aviationPanel" style="margin:16px;">'
         + '<h2 style="margin:0 0 4px;">Aviation weather \u00b7 Ballarat region</h2>'
         + '<p style="margin:0 0 14px;opacity:.85;">Ballarat Airport (YBLT) has no METAR station, so here are the nearest reporting airfields, decoded \u2014 plus density altitude for YBLT itself, elevation 1,427 ft.</p>'
         + '<div data-metar-list style="display:grid;gap:10px;margin-bottom:14px;"><p style="opacity:.7;margin:0;">Loading METARs\u2026</p></div>'
@@ -7328,7 +7774,8 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
     }
     function show(){
       if (document.getElementById('aviationPanel')) return;
-      var host = document.querySelector('main.content') || document.querySelector('.content') || document.body;
+      var host = document.querySelector('.main-col > .content');
+      if (!host) return;
       host.insertAdjacentHTML('beforeend', panel());
       loadMetar(); loadDA();
     }
@@ -7378,16 +7825,18 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
       updateOfflineCard();
       let swOk = false, cacheOk = false;
       try {
-        swOk = !!(navigator.serviceWorker && (await navigator.serviceWorker.getRegistrations()).length);
+        const registration=navigator.serviceWorker && await navigator.serviceWorker.getRegistration(location.href);
+        swOk=!!(registration && registration.active && registration.scope===new URL('./',location.href).href);
       } catch(_){}
       try {
         if (typeof caches !== 'undefined') {
           const ks = await caches.keys();
-          cacheOk = ks.some(k => k.includes('weatherops-v1.3-s15.1.8'));
+          const name = 'weatherops-v1.3-s17.0.0.22:' + new URL('./', location.href).pathname;
+          if (ks.includes(name)) {const cache=await caches.open(name); cacheOk=!!(await cache.match(new URL('./index.html',location.href).href));}
         }
       } catch(_){}
       const badgeEl = document.getElementById('woOfflineBadge151');
-      if (badgeEl) badgeEl.textContent = (swOk || cacheOk) ? 'SW CACHED' : 'LOCAL OK';
+      if (badgeEl) badgeEl.textContent = (swOk && cacheOk) ? 'SHELL CACHED' : 'NOT VERIFIED';
       try { if (window.SuiteHaptics && window.SuiteHaptics.trigger) window.SuiteHaptics.trigger('success'); } catch(_){}
     });
   }
@@ -7654,6 +8103,9 @@ html[data-theme="oled"] .cmd-box-151 { background: #020405; border-color: rgba(9
     { title: 'Saved Evidence', group: 'OrnOps', keys: 'saved evidence collection', app: 'ornops', route: 'collection' },
     { title: 'Evidence Comparison', group: 'OrnOps', keys: 'compare evidence', app: 'ornops', route: 'compare14' },
     { title: 'Research Collections', group: 'OrnOps', keys: 'research collections sets', app: 'ornops', route: 'sets13' },
+    { title: 'Individual Bird Intelligence', group: 'OrnOps', keys: 'horizon research individual bird intelligence', app: 'ornops', route: 'birds1521' },
+    { title: 'Breeding and Brood Intelligence', group: 'OrnOps', keys: 'horizon research breeding and brood intelligence', app: 'ornops', route: 'brood1522' },
+    { title: 'Ornithological Intelligence', group: 'OrnOps', keys: 'evidence observatory species behaviour confidence documentation', app: 'ornops', route: 'ornithology1520' },
     { title: 'Research Intelligence', group: 'OrnOps', keys: 'intelligence research', app: 'ornops', route: 'intelligence143' },
     { title: 'Reports', group: 'OrnOps', keys: 'reports export', app: 'ornops', route: 'reports' },
     { title: 'Analytics', group: 'OrnOps', keys: 'analytics stats', app: 'ornops', route: 'analytics' },
@@ -7800,7 +8252,7 @@ html[data-theme="oled"] .cmd-box-151 { background: #020405; border-color: rgba(9
   function getEnabled(){
     try {
       if (localStorage.getItem(KEY) === '0') return false;
-      if (localStorage.getItem('suitehub_perf_v1') === '1') return false;
+      if (['saver','1','true'].includes(localStorage.getItem('suitehub_perf_v1'))) return false;
       if (document.documentElement.getAttribute('data-theme') === 'oled') return false;
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     } catch(_){}
@@ -8049,7 +8501,7 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
 #woComfortCard1516{margin:12px 0 14px;padding:14px 16px;border-radius:16px;border:1px solid rgba(111,209,184,.28);background:rgba(12,24,26,.72);backdrop-filter:blur(12px);color:#e6f2ef;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 #woComfortCard1516.watch{border-color:rgba(232,196,104,.45);background:rgba(38,31,14,.62)}
 #woComfortCard1516.stress{border-color:rgba(240,120,110,.55);background:rgba(46,18,18,.68)}
-.woc16-left{min-width:220px;flex:1}
+.woc16-left{min-width:0;flex:1}
 .woc16-kicker{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8bb4ab;font-weight:700}
 .woc16-title{font-size:15px;font-weight:700;margin-top:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .woc16-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid rgba(111,209,184,.38);background:rgba(111,209,184,.14);color:#8be2cc}
@@ -8072,9 +8524,8 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
   }
 
   function calcComfort(temp, hum, wind){
-    if (temp == null || isNaN(temp)) return null;
-    const h = (hum == null || isNaN(hum)) ? 50 : hum;
-    const w = (wind == null || isNaN(wind)) ? 10 : wind;
+    if (![temp,hum,wind].every(Number.isFinite)) return null;
+    const h = hum, w = wind;
     let score = 92;
     if (temp > 26) score -= (temp - 26) * 5.2;
     if (temp > 30) score -= (temp - 30) * 6.5;
@@ -8102,7 +8553,7 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
     card.id = 'woComfortCard1516';
     card.innerHTML =
       '<div class="woc16-left">' +
-        '<div class="woc16-kicker">Staghorn-Shade Nest Comfort Index · v15.1.8</div>' +
+        '<div class="woc16-kicker">Staghorn-Shade Nest Comfort Index · v15.1.11</div>' +
         '<div class="woc16-title"><span id="woc16BandLbl">Awaiting weather</span><span class="woc16-badge" id="woc16Badge">—</span></div>' +
         '<div class="woc16-desc" id="woc16Desc">Blends live/cached Buninyong temp, humidity, and wind for Nest #1.</div>' +
       '</div>' +
@@ -8118,42 +8569,28 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
   function sync(){
     const card = ensureCard();
     if (!card) return;
-    let temp = parseNum('opsTemp');
-    let hum = parseNum('opsHum');
-    let wind = parseNum('opsWind');
-    let gust = parseNum('nwGust');
-    let source = 'live-dom';
-
-    if (temp == null) {
-      try {
-        const cached = JSON.parse(localStorage.getItem(WX_KEY) || 'null');
-        if (cached && typeof cached.temp === 'number') {
-          temp = cached.temp; hum = cached.humidity; wind = cached.wind; gust = cached.gust;
-          source = 'cached';
-        }
-      } catch(e){}
-    } else {
-      try {
-        localStorage.setItem(WX_KEY, JSON.stringify({
-          temp, humidity: hum, wind, gust,
-          updatedAt: new Date().toISOString(),
-          source: 'weatherops'
-        }));
-      } catch(e){}
-    }
-
+    let reading=null;
+    try {reading=JSON.parse(localStorage.getItem(WX_KEY)||'null');}catch(e){}
+    if(reading?.region!=='Buninyong')reading=null;
+    const {temp=null,humidity:hum=null,wind=null,updatedAt=null}=reading||{};
+    const age=updatedAt?Date.now()-Date.parse(updatedAt):NaN;
+    const fresh=Number.isFinite(age)&&age>=0&&age<=3600000;
     const ci = calcComfort(temp, hum, wind);
     const lbl = document.getElementById('woc16BandLbl');
     const bdg = document.getElementById('woc16Badge');
     const dsc = document.getElementById('woc16Desc');
     const scr = document.getElementById('woc16Score');
     const met = document.getElementById('woc16Meta');
-    if (!ci) return;
+    if (!ci || !fresh) {
+      card.className='';lbl.textContent='Nest comfort unavailable';bdg.textContent='Unknown';scr.textContent='—';met.textContent='—';
+      dsc.textContent='Requires a Buninyong model reading retrieved within the past hour, with temperature, humidity and wind.';
+      return;
+    }
 
     card.className = ci.band === 'Watch' ? 'watch' : (ci.band === 'Heat Stress' ? 'stress' : '');
     lbl.textContent = ci.band === 'Ideal' ? 'Nest #1 Comfort: Ideal' : (ci.band === 'Watch' ? 'Nest #1 Comfort: Watch' : 'Nest #1 Alert: Heat Stress');
     bdg.textContent = ci.band;
-    dsc.textContent = ci.advice + (source === 'cached' ? ' (Showing cached reading)' : '');
+    dsc.textContent = ci.advice + ' · Regional model estimate, not a measured nest condition. Retrieved '+new Date(updatedAt).toLocaleString('en-AU',{timeZone:'Australia/Melbourne'});
     scr.textContent = ci.score + '/100';
     met.textContent = temp.toFixed(1) + '°C · ' + (hum != null ? Math.round(hum) + '% RH' : '— RH') + ' · ' + (wind != null ? Math.round(wind) + ' km/h' : '— km/h');
   }
@@ -8206,10 +8643,8 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
   }
 
   function plainWindContext(wind, gust, dir, temp, hum){
-    const w = (wind == null || isNaN(wind)) ? 10 : Number(wind);
-    const g = (gust == null || isNaN(gust)) ? w : Number(gust);
-    const t = (temp == null || isNaN(temp)) ? 21 : Number(temp);
-    const h = (hum == null || isNaN(hum)) ? 55 : Number(hum);
+    if(![wind,gust,temp,hum].every(Number.isFinite))return {cls:'',headline:'Wind context unavailable',detail:'Temperature, humidity, wind and gusts are required.',sway:''};
+    const w=wind,g=gust,t=temp,h=hum;
     const d = (dir || '').toUpperCase();
 
     const isNortherly = /^(N|NNW|NW|NNE|WNW)$/.test(d);
@@ -8241,7 +8676,7 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
     if (g >= 42 || w >= 30) {
       sway = 'Staghorn fern sway: noticeable rocking expected — keep nearby blinds tied back securely.';
     } else if (g >= 24 || w >= 20) {
-      sway = 'Staghorn fern sway: gentle rhythmic movement; typical and well within Dusk\'s comfort zone.';
+      sway = 'Staghorn fern sway: gentle rhythmic movement; a model-based estimate, not a measured nest condition.';
     } else {
       sway = 'Staghorn fern sway: minimal movement — calm, steady platform for incubation.';
     }
@@ -8257,8 +8692,8 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
     c = document.createElement('div');
     c.id = 'woWindCtx1517';
     c.innerHTML =
-      '<div style="flex:1;min-width:220px">' +
-        '<div class="wcx17-kicker">Plain-English Wind Context · v15.1.8</div>' +
+      '<div style="flex:1;min-width:0">' +
+        '<div class="wcx17-kicker">Plain-English Wind Context · v15.1.11</div>' +
         '<div class="wcx17-title" id="wcx17Title">Reading Buninyong wind...</div>' +
         '<div class="wcx17-body" id="wcx17Body">Translates speed, gusts, and direction into everyday guidance for Nest #1.</div>' +
         '<div class="wcx17-sway" id="wcx17Sway"></div>' +
@@ -8276,30 +8711,11 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
   function sync(){
     const card = ensureCard();
     if (!card) return;
-    let cached = {};
-    try { cached = JSON.parse(localStorage.getItem(WX_KEY) || '{}') || {}; } catch(e){}
-    let temp = parseNum('opsTemp');
-    let hum = parseNum('opsHum');
-    let wind = parseNum('opsWind');
-    let gust = parseNum('nwGust');
-    let dir = parseCompass();
-
-    if (wind != null) {
-      const merged = Object.assign({}, cached, {
-        temp: temp != null ? temp : cached.temp,
-        humidity: hum != null ? hum : cached.humidity,
-        wind,
-        gust: gust != null ? gust : cached.gust,
-        compass: dir || cached.compass || '',
-        updatedAt: new Date().toISOString(),
-        source: 'weatherops'
-      });
-      try { localStorage.setItem(WX_KEY, JSON.stringify(merged)); } catch(e){}
-      cached = merged;
-    } else {
-      temp = cached.temp; hum = cached.humidity; wind = cached.wind; gust = cached.gust; dir = cached.compass || '';
-    }
-
+    let cached=null;
+    try{cached=JSON.parse(localStorage.getItem(WX_KEY)||'null');}catch(e){}
+    const age=cached?.updatedAt?Date.now()-Date.parse(cached.updatedAt):NaN;
+    if(cached?.region!=='Buninyong'||!Number.isFinite(age)||age<0||age>3600000)cached=null;
+    const {temp=null,humidity:hum=null,wind=null,gust=null,compass:dir=''}=cached||{};
     const ctx = plainWindContext(wind, gust, dir, temp, hum);
     card.className = ctx.cls;
     document.getElementById('wcx17Title').textContent = ctx.headline;
@@ -8324,6 +8740,142 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
   else init();
 })();
 </script>
+<style id="hz16-mobile-repair">
 
+/* v16 mobile repair: CSS viewport pixels, not physical device pixels. */
+@media (max-width: 900px) {
+  .hz-cross { width:100%; min-width:0; box-sizing:border-box; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:6px!important; }
+  .hz-cross a { min-width:0; white-space:normal!important; overflow-wrap:anywhere; min-height:44px; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .hz-cross-label { grid-column:1/-1; }
+}
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  h1,h2,h3,p,.badge,.meta,.small { overflow-wrap:anywhere; }
+  .tablewrap,.table-wrap,.tbl-wrap,.hz16-tablewrap { max-width:100%; min-width:0; overflow-x:auto!important; }
+  input,select,textarea { min-width:0; max-width:100%; }
+  img,video,canvas { max-width:100%; }
+}
+
+/* Aviation was a third flex child of .shell, squeezing the entire dashboard.
+   It now lives in main.content, after the views. */
+.shell > .main-col { flex:1 1 0%; min-width:0; }
+#aviationPanel { margin:16px 0!important; width:100%; min-width:0; box-sizing:border-box; }
+#aviationPanel [data-da-row] > div { min-width:0!important; overflow-wrap:anywhere; }
+@media (max-width: 900px) {
+  body .shell { display:block!important; width:100%; min-width:0; }
+  body .shell > .main-col { width:100%!important; max-width:100%; min-width:0!important; }
+  body .main-col > .topbar { position:relative!important; top:auto!important; width:100%; box-sizing:border-box; padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))!important; }
+  body .topbar .topbar-inner { display:flex!important; flex-wrap:wrap!important; align-items:center!important; gap:8px!important; height:auto!important; }
+  body .topbar .tb-left,body .topbar .tb-right { flex:1 1 100%!important; width:100%; min-width:0!important; max-width:100%; flex-wrap:wrap!important; gap:8px!important; }
+  body .topbar .tb-left { justify-content:flex-start!important; }
+  body .topbar .tb-right { justify-content:flex-start!important; }
+  body .topbar .menu-btn { display:inline-flex!important; position:static!important; }
+  body .topbar .breadcrumb { flex:1 1 120px; min-width:0!important; white-space:normal!important; overflow-wrap:anywhere; }
+  body .topbar .tb-right button,body .topbar .tb-left button { flex:0 0 auto; position:static!important; min-height:44px!important; max-width:100%; }
+  body .topbar #refreshBtn { min-width:44px; }
+  body .topbar .cmd-trig-151 { min-width:44px; }
+  body .topbar .wo-mob-more-btn { min-width:44px; }
+  body .topbar .search-wrap { min-width:0; }
+  body .content { width:100%; box-sizing:border-box; min-width:0; max-width:100%; padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))!important; }
+  .content .view,.content .card,.content .panel { min-width:0!important; max-width:100%!important; box-sizing:border-box; }
+  body .content :is(.grid-2,.grid-2-wide,.grid-3,.sat-grid,.w15-grid,.wo-set-grid,.oo16-grid,.wb16-main) { grid-template-columns:minmax(0,1fr)!important; }
+  .content :is(.grid-2,.grid-2-wide,.grid-3,.sat-grid,.w15-grid,.wo-set-grid,.tile-grid) > * { min-width:0!important; max-width:100%; }
+  body .content :is(#woComfortCard1516,#woWindCtx1517) { display:flex!important; flex-direction:column!important; align-items:stretch!important; width:100%!important; min-width:0!important; max-width:100%; box-sizing:border-box; }
+  body .content :is(#woComfortCard1516,#woWindCtx1517) > div { flex:0 1 auto!important; min-width:0!important; width:100%; max-width:100%; }
+  body .content :is(.woc16-score,.woc16-sub,.wcx17-dir,.wcx17-sub,.woc16-title,.wcx17-title,.wcx17-body) { white-space:normal!important; overflow-wrap:anywhere; text-align:left!important; }
+  body .content :is(.ornops-strip,.ornops-left,.official-strip,.official-links,.model-alert-strip,.card-head) { flex-wrap:wrap!important; min-width:0!important; max-width:100%; }
+  body .content .ornops-strip { flex-direction:column!important; align-items:stretch!important; }
+  body .content .ornops-left { flex-direction:column!important; align-items:flex-start!important; }
+  #hwText { display:block; width:100%; min-width:0; overflow-wrap:anywhere; }
+  #aviationPanel [data-da-row] { display:grid!important; grid-template-columns:minmax(0,1fr); }
+  #aviationPanel [data-metar-list] > * { min-width:0!important; overflow-wrap:anywhere; }
+  #woMobSubbar .wo-mob-sub-row { flex-wrap:wrap!important; }
+  #woMobSubbar select { min-width:0!important; flex:1 1 130px; }
+}
+@media (max-width:420px) {
+  body .content .tile-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  body .content .day-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
+  body .content .cond-temp { font-size:clamp(32px,11vw,46px); }
+}
+
+</style>
+<style id="mobile-header1602">
+.suite-home1602 {text-decoration:none;}
+@media (max-width:900px) {
+ html,body {width:100%;min-width:0;max-width:100%;}
+ body .shell,body .main-col,body .main-col > .content {width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box;}
+ body .content > * {min-width:0;max-width:100%;}
+}
+</style>
+<style id="ambient1609-style">#ambient1609{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:2;opacity:.42}#ambient1609-control{position:fixed;right:12px;bottom:88px;max-width:calc(100% - 24px);z-index:37;display:none}body[data-ambient1609="off"] #ambient1609{display:none}@media(prefers-reduced-motion:reduce){#ambient1609{display:none}}@media print{#ambient1609{display:none!important}}</style><script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const cv=document.createElement('canvas');cv.id='ambient1609';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+const c=cv.getContext('2d');if(!c)return;let w=0,h=0,dpr=1,mouse=[-9999,-9999],dots=[],frame=0,last=0,intensity='balanced';try{const v=localStorage.getItem('suitehub_ambient_particles_v1');if(['off','low','balanced','high'].includes(v))intensity=v;}catch{}
+function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);cv.width=w*dpr;cv.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:intensity==='off'?0:intensity==='low'?18:intensity==='high'?(w<600?45:95):(w<600?30:65)},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.6,v:6+Math.random()*17,a:.2+Math.random()*.45}));}
+function draw(t){if(document.hidden)return;const dt=Math.min(.06,Math.max(0,(t-last)/1000));last=t;c.clearRect(0,0,w,h);for(const p of dots){p.y-=p.v*dt;if(p.y<-5){p.y=h+5;p.x=Math.random()*w;}const dx=p.x-mouse[0],dy=p.y-mouse[1],d=Math.hypot(dx,dy),glow=d<110?1.6:1;c.fillStyle='rgba(114,217,180,'+Math.min(.85,p.a*glow)+')';c.beginPath();c.arc(p.x+(d<110?dx*.08:0),p.y+(d<110?dy*.08:0),p.r*glow,0,Math.PI*2);c.fill();}frame=requestAnimationFrame(draw);}
+addEventListener('resize',resize,{passive:true});addEventListener('pointermove',e=>{if(e.pointerType!=='touch')mouse=[e.clientX,e.clientY]},{passive:true});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);if(!document.hidden){last=0;frame=requestAnimationFrame(draw)}});function setIntensity(v){if(!['off','low','balanced','high'].includes(v))return;intensity=v;try{localStorage.setItem('suitehub_ambient_particles_v1',v);}catch{}resize();document.body.dataset.ambient1609=v;}document.addEventListener('change',e=>{if(e.target?.matches?.('[data-ambient-setting1609]'))setIntensity(e.target.value);});window.Ambient1609={get:()=>intensity,set:setIntensity};document.body.dataset.ambient1609=intensity;document.querySelectorAll("[data-ambient-setting1609]").forEach(el=>el.value=intensity);resize();frame=requestAnimationFrame(draw);
+})();
+</script><script src="../assets/env-intel.js?v=17.0.0.22"></script>
+<script src="../assets/whats-new.js?v=17.0.0.22"></script>
+
+<style id="v1700-cloud-strip-css">
+#woCloudDyn1700{margin:12px 0;padding:12px 14px;border-radius:16px;border:1px solid rgba(125,225,201,.24);background:rgba(10,22,26,.8);color:#e9f7f3;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif}
+.cd17-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.cd17-row{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.cd17-row::-webkit-scrollbar{display:none}
+.cd17-pill{flex:0 0 auto;flex-shrink:0;min-width:max-content;white-space:nowrap;border:1px solid rgba(125,225,201,.32);background:rgba(125,225,201,.1);color:#d7f3ec;border-radius:999px;padding:7px 13px;font:600 12px/1.1 system-ui,sans-serif;cursor:pointer;min-height:36px;touch-action:manipulation}
+.cd17-pill.active{background:rgba(125,225,201,.26);border-color:#7de1c9;color:#fff}
+.cd17-cap{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(158,210,230,.12);border:1px solid rgba(158,210,230,.32);color:#b7e5f7}
+</style>
+<script id="v1700-cloud-strip-js">
+(function(){
+  'use strict';
+  let preset = 'Cumulus', coupled = false, scatter = true;
+  function init(){
+    const host = document.getElementById('view-cloudlab') || document.getElementById('view-ops');
+    if (!host || document.getElementById('woCloudDyn1700')) return;
+    const gpuCap = (typeof navigator !== 'undefined' && 'gpu' in navigator) ? 'WebGPU Ready · WebGL 1 Active' : 'WebGL 1 Active · Fallback';
+    const box = document.createElement('div');
+    box.id = 'woCloudDyn1700';
+    box.innerHTML =
+      '<div class="cd17-head">' +
+        '<span style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8bb9b0;font-weight:700">Cloud Dynamics Controls · v17.0.0.22</span>' +
+        '<span class="cd17-cap">' + gpuCap + '</span>' +
+      '</div>' +
+      '<div class="cd17-row">' +
+        '<button type="button" class="cd17-pill active" data-cd-p="Cumulus">Cumulus</button>' +
+        '<button type="button" class="cd17-pill" data-cd-p="Stratus">Stratus</button>' +
+        '<button type="button" class="cd17-pill" data-cd-p="Cirrus">Cirrus</button>' +
+        '<button type="button" class="cd17-pill" id="cd17Couple">Cloud-Cover: OFF</button>' +
+        '<button type="button" class="cd17-pill active" id="cd17Scatter">NOAA Scattering: ON</button>' +
+      '</div>' +
+      '<div id="cd17Info" style="font-size:12px;color:#b2cdc7;margin-top:8px">Preset: Cumulus · GLSL ES 1.00 volumetric safe path.</div>';
+    if (host.firstChild) host.insertBefore(box, host.firstChild);
+    else host.appendChild(box);
+
+    function upd(){
+      const info = document.getElementById('cd17Info');
+      if (info) info.textContent = `Preset: ${preset} · Cloud-Cover Coupling: ${coupled ? 'ON' : 'OFF'} · NOAA Solar/Lunar Scattering: ${scatter ? 'ON' : 'OFF'} · GLSL ES 1.00`;
+    }
+    box.querySelectorAll('[data-cd-p]').forEach(b => b.addEventListener('click', () => {
+      preset = b.getAttribute('data-cd-p');
+      box.querySelectorAll('[data-cd-p]').forEach(x => x.classList.toggle('active', x === b));
+      upd();
+    }));
+    const cb = box.querySelector('#cd17Couple');
+    cb.addEventListener('click', () => { coupled = !coupled; cb.classList.toggle('active', coupled); cb.textContent = 'Cloud-Cover: ' + (coupled ? 'ON' : 'OFF'); upd(); });
+    const sb = box.querySelector('#cd17Scatter');
+    sb.addEventListener('click', () => { scatter = !scatter; sb.classList.toggle('active', scatter); sb.textContent = 'NOAA Scattering: ' + (scatter ? 'ON' : 'OFF'); upd(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script src="../assets/motion.js?v=17.0.0.22"></script>
+<script src="../assets/sfx.js?v=17.0.0.22"></script>
+<script src="../assets/high-refresh.js?v=17.0.0.22"></script>
+<script src="../assets/heat-advisory.js?v=17.0.0.22"></script>
+<script src="../assets/tester-env.js?v=17.0.0.22"></script>
 </body>
 </html>

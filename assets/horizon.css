@@ -1,0 +1,168 @@
+/* Horizon design system: scoped to the new workspace. Existing instrument layouts remain intact. */
+#horizon{--hz-bg:#071416;--hz-surface:#102326;--hz-border:#29464a;--hz-ink:#f2faf7;--hz-muted:#a7c5c2;--hz-mint:#76e9c0;--hz-blue:#83c8ff;position:relative;color:var(--hz-ink);margin:14px 0 28px;border:1px solid var(--hz-border);border-radius:24px;background:radial-gradient(ellipse at top right,#153b37 0,transparent 42%),var(--hz-bg);overflow:hidden;font-family:system-ui,sans-serif;isolation:isolate}
+#horizon *{box-sizing:border-box}
+#horizon [hidden]{display:none!important}
+#horizon h1,#horizon h2,#horizon h3,#horizon p{margin:0}
+#horizon a{text-decoration:none;color:inherit}
+#horizon button,#horizon a{touch-action:manipulation}
+#horizon :is(a,button):focus-visible{outline:3px solid #9ee3ff;outline-offset:3px}
+#horizon .hz-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border-bottom:1px solid var(--hz-border);flex-wrap:wrap}
+#horizon .hz-brand{display:flex;align-items:center;gap:11px}
+#horizon .hz-symbol{width:43px;height:43px;display:grid;place-items:center;border:1px solid #478273;border-radius:13px;background:linear-gradient(145deg,#1d5447,#112a2d);font-weight:800;color:var(--hz-mint);font-size:19px;letter-spacing:-.1em}
+#horizon .hz-wordmark{font-size:14px;font-weight:800;letter-spacing:.11em}
+#horizon .hz-subtitle{font-size:12px;color:var(--hz-muted);margin-top:3px}
+#horizon .hz-controls{display:flex;gap:8px;flex-wrap:wrap}
+#horizon .hz-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#162e30;color:#e8f7f1;border:1px solid #365353;border-radius:10px;padding:10px 14px;font:600 13px/1.3 system-ui;min-height:44px;cursor:pointer}
+#horizon .hz-action.primary{background:#77e6bd;color:#092921;border-color:#77e6bd}
+#horizon .hz-action:hover{border-color:#90eacc}
+#horizon .hz-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:15px 24px 0;padding:5px;background:#0a191b;border:1px solid var(--hz-border);border-radius:14px}
+#horizon .hz-tab{min-width:0;border:0;border-radius:10px;min-height:44px;padding:8px 7px;color:var(--hz-muted);background:transparent;font:650 13px system-ui;cursor:pointer;white-space:normal}
+#horizon .hz-tab[aria-selected=true]{color:#a1f7d9;background:#1c4039;box-shadow:inset 0 0 0 1px #3f7164}
+#horizon .hz-panel{padding:22px 24px 24px;animation:hz-enter .24s ease-out}
+#horizon .hz-hero{min-height:270px;padding:30px;position:relative;display:flex;align-items:flex-end;overflow:hidden;border:1px solid #476851;border-radius:20px;background:#162a28 url('./dusk.webp') 76% 47% / cover no-repeat}
+#horizon .hz-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,16,17,.96) 0%,rgba(4,16,17,.77) 32%,rgba(4,16,17,.18) 75%),linear-gradient(0deg,#07171990,transparent 52%)}
+#horizon .hz-hero-copy{position:relative;z-index:1;max-width:470px}
+#horizon .hz-kicker{color:var(--hz-mint);text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:800;margin-bottom:10px}
+#horizon h1{font-size:clamp(32px,5vw,62px);line-height:.98;letter-spacing:-.055em;font-weight:750;color:#f1fff9}
+#horizon .hz-hero-copy p{color:#c7ded6;font-size:14px;line-height:1.6;margin:13px 0 18px}
+#horizon .hz-art-note{position:absolute;right:12px;bottom:10px;color:#f4fff8;background:#081816db;border-radius:7px;padding:5px 8px;font-size:10px}
+#horizon .hz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+#horizon .hz-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+#horizon .hz-card{position:relative;min-width:0;background:linear-gradient(145deg,#142b2e,#0d1f21);border:1px solid var(--hz-border);border-radius:17px;padding:18px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+#horizon .hz-card h2{font-size:23px;font-weight:700;letter-spacing:-.035em;color:var(--hz-ink)}
+#horizon .hz-card h3{font-size:16px;color:var(--hz-ink);font-weight:650}
+#horizon .hz-card p,#horizon .hz-note{font-size:12px;line-height:1.55;color:var(--hz-muted)}
+#horizon .hz-card .hz-action{align-self:flex-start;margin-top:auto}
+#horizon .hz-card .hz-metric{font-size:clamp(21px,4vw,32px);font-weight:750;letter-spacing:-.035em;line-height:1.15;overflow-wrap:anywhere;color:var(--hz-ink)}
+#horizon .hz-meta{font-size:11px;color:var(--hz-muted);font-weight:650;text-transform:uppercase;letter-spacing:.06em}
+#horizon .hz-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+#horizon .hz-section-head h2{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em;font-weight:700;color:var(--hz-ink)}
+#horizon .hz-image{width:100%;height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--hz-border);display:block}
+#horizon .hz-linklist{display:grid;gap:7px}
+#horizon .hz-linklist a{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#102629;border:1px solid #2e4c4f;border-radius:10px;min-height:44px;gap:12px;font-size:13px;color:#eaf9f4}
+#horizon .hz-linklist a:hover{border-color:#72b8a5;background:#1a3939}
+#horizon .hz-linklist a span:last-child{color:var(--hz-mint);font-size:17px}
+#horizon .hz-timeline{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+#horizon .hz-timeline li{flex:1 1 105px;border-top:3px solid #42736b;padding:9px 5px 0;font-size:12px;color:#c5dbd5}
+#horizon .hz-weather-art{height:128px;border-radius:12px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 22% 65%,#b9d4ed75,transparent 48%),radial-gradient(ellipse at 50% 24%,#8fbfff75,transparent 43%),radial-gradient(ellipse at 82% 66%,#5081a890,transparent 46%),linear-gradient(140deg,#19394b,#07151d)}
+#horizon .hz-weather-art::after{content:"Conceptual atmosphere";position:absolute;right:10px;bottom:10px;font-size:11px;color:#d8eaff}
+#horizon .hz-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 24px;border-top:1px solid var(--hz-border);color:var(--hz-muted);font-size:11px;flex-wrap:wrap}
+html[data-theme=oled] #horizon{--hz-bg:#000;--hz-surface:#080b0c;background:#000}
+html[data-theme=midnight] #horizon{--hz-bg:#081325;background:radial-gradient(ellipse at top right,#183751,transparent 50%),#081325}
+html[data-theme=contrast] #horizon{--hz-border:#7b9c9a;--hz-ink:white;--hz-muted:#e5f7f3;--hz-bg:#000;background:#000}
+@keyframes hz-enter{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}
+html[data-perf=saver] #horizon .hz-panel{animation:none}
+@media(prefers-reduced-motion:reduce){#horizon *,#horizon *:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){#horizon{border-radius:17px}#horizon .hz-top{padding:13px 14px;gap:10px}#horizon .hz-controls{width:100%}#horizon .hz-controls .hz-action{flex:1}#horizon .hz-tabs{margin:10px 12px 0}#horizon .hz-panel{padding:14px 12px}#horizon .hz-grid{gap:9px}#horizon .hz-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}#horizon .hz-card{padding:13px}#horizon .hz-hero{min-height:245px;padding:19px 15px;background-position:65% center}#horizon .hz-hero:before{background:linear-gradient(90deg,#071719ee,#07171988 65%,#07171922)}#horizon .hz-foot{padding:12px}}
+@media(max-width:420px){#horizon .hz-grid:not(.four){grid-template-columns:1fr}#horizon .hz-tab{font-size:12px;padding-inline:3px}#horizon .hz-hero-copy p{max-width:250px}#horizon .hz-art-note{font-size:9px}#horizon .hz-card h2{font-size:20px}}
+
+/* v16.1.0 Phase 1 Interface Refinement */
+#horizon .hz-card{border-color:rgba(125,225,201,.24);box-shadow:0 8px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04)}
+#horizon :focus-visible{outline:2px solid #7de1c9;outline-offset:2px}
+#horizon button,#horizon a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* v16.2.0 Phase 2 Cross-Device & Eco Mode */
+html.eco-mode-162 #atmosFx1514{display:none!important}
+@media(min-width:640px) and (max-width:1024px){#horizon .hz-grid.four{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1280px){#horizon main{max-width:1240px}}
+@media(max-width:412px){#horizon .hz-grid{grid-template-columns:1fr}}
+
+/* v17.0.0.1 Purposeful Motion Layer (Progressive Enhancement) */
+html.motion-ready .mo-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+html.motion-ready .mo-reveal.mo-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mo-arrow {
+  display: inline-block;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mo-has-arrow:hover .mo-arrow,
+  .mo-has-arrow:focus-visible .mo-arrow {
+    transform: translateX(3.5px);
+  }
+}
+button, a, .oo16-btn, .vr161-btn, .vr162-pill, .cd17-pill, .wn1621-ok, .ra17-btn {
+  transition: transform 165ms cubic-bezier(0.22, 1, 0.36, 1), opacity 165ms ease, background-color 165ms ease, border-color 165ms ease;
+}
+button:active, a:active, .oo16-btn:active, .vr161-btn:active, .vr162-pill:active, .cd17-pill:active, .wn1621-ok:active, .ra17-btn:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready .mo-reveal,
+  html.motion-ready .mo-reveal.mo-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .mo-arrow,
+  .mo-has-arrow:hover .mo-arrow,
+  .mo-has-arrow:focus-visible .mo-arrow,
+  button:active, a:active {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+html.eco-mode-162 .mo-reveal,
+html.eco-mode .mo-reveal,
+html[data-eco="1"] .mo-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+html.eco-mode-162 .mo-arrow,
+html.eco-mode .mo-arrow,
+html[data-eco="1"] .mo-arrow {
+  transform: none !important;
+  transition: none !important;
+}
+
+/* v17.0.0.4 — 120 Hz Smooth Display & Buttery Compositing (Scoped GPU hints) */
+html.hz-high-120 .hz-card,
+html.hz-high-120 .oo16-bar,
+html.hz-high-120 #ooQuickBar1516,
+html.hz-high-120 .vr162-station,
+html.hz-high-120 .w15-btn,
+html.hz-high-120 .nav-item {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+#cursorAura, .hz-reveal-ready.hz-in, .oo16-tabs, #ooQuickBar1516 {
+  will-change: transform, opacity;
+}
+#ooQuickBar1516, .oo16-tabs, .vr162-stations, #side, dialog {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+html.hz-eco *, html.hz-eco *::before, html.hz-eco *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+.hz-mode-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 6px;
+}
+.hz-mode-strip button {
+  border: 1px solid rgba(130, 203, 174, 0.28);
+  background: rgba(15, 28, 25, 0.65);
+  color: inherit;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hz-mode-strip button.active,
+.hz-mode-strip button[aria-pressed="true"] {
+  background: rgba(45, 212, 191, 0.22);
+  border-color: rgba(45, 212, 191, 0.65);
+  color: #7df3de;
+}

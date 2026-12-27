@@ -1,0 +1,315 @@
+/* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
+(function(){
+  'use strict';
+  const CURRENT_VERSION = '17.0.0.22';
+  const SEEN_KEY = 'suitehub_seen_ver_v1';
+
+  const RELEASES = [
+    {ver:'17.0.0.22',date:'Dec 28, 2026',title:'Engineering audit',items:[
+      'Phase 1 engineering audit: launcher, OrnOps, WeatherOps and Horizon XR boot-tested at desktop and phone widths with no startup errors or horizontal overflow.',
+      'Missing favicon on the launcher and Horizon XR fixed; version markers aligned across both apps.',
+      'No observation data changed. Dusk and Kestrel records untouched.'
+    ]},
+    {ver:'17.0.0.21',date:'Dec 28, 2026',title:'Reliability & field evidence',items:[
+      'Four-part release checks and versioned offline dependencies repaired for both apps.',
+      'Tester Lab now clarifies which actions are isolated and confirms before resetting logs.',
+      'Pair profiles distinguish estimated hatch windows from confirmed observations; missing weather values stay unknown.',
+      'Mobile tester controls and XR preview pause improved. Physical device testing remains pending.'
+    ]},
+                                        {
+      ver: '17.0.0.18',
+      date: 'Dec 28, 2026',
+      title: 'Inline Top-Bar Tester Lab Pill',
+      items: [
+        'Added an inline Tester Lab pill directly inside the OrnOps top header action bar right beside ↗ WeatherOps, Search Ctrl K, 2026–27 season, and + Log observation (zero overlap).',
+        'Switches cleanly between Tester Lab (Normal mode, default OFF on fresh load) and Tester · Active with a glowing amber dot when Tester Mode is enabled.',
+        'Popover anchors neatly below the top-bar pill on desktop and wraps smoothly on S23 Ultra (360–412px) while keeping all sidebar buttons and bottom-left safe-area badge fixes intact.'
+      ]
+    },
+    {
+      ver: '17.0.0.10',
+      date: 'Dec 28, 2026',
+      title: 'Normal Mode Default on Startup',
+      items: [
+        'Tester Lab now starts in Normal mode (data-tester-mode="off", TESTER · LAB pill hidden) by default on fresh load.',
+        'Open Tester Lab from the OrnOps sidebar (or window.SuiteTester.open()) and click Enter Tester Mode anytime to enable isolated tester_* sandbox storage and reveal the bottom-left zero-overlap pill.',
+        'Retains all v17.0.0.9 safe-area badge fixes, Dusk & Kestrel profiles, 2 GB uploads, 120 Hz smooth display, and unified SFX.'
+      ]
+    },
+    {
+      ver: '17.0.0.9',
+      date: 'Dec 28, 2026',
+      title: 'Zero-Overlap TESTER · LAB Badge Fix',
+      items: [
+        'Moved the TESTER · LAB pill out of the top-right header corner (where it overlapped + Log observation in OrnOps) into a compact bottom-left safe-area badge with pointer-events: none.',
+        'Automatically clears mobile bottom navigation bars on S23 Ultra (360–412px) while keeping Tester Lab controls accessible from the OrnOps sidebar button and window.SuiteTester.open().',
+        'Added Enter / Exit Tester Mode toggle inside the bottom-left Tester Lab panel (with ACTIVE / NORMAL status pill), showing or hiding the badge and syncing sidebar status cleanly.'
+      ]
+    },
+    {
+      ver: '17.0.0.8',
+      date: 'Dec 28, 2026',
+      title: 'Tester Lab Sidebar Option & Quick Shortcut',
+      items: [
+        'Added both Dusk & Kestrel (inline SVG bird icon) and Tester Lab (inline SVG flask icon) directly in the OrnOps sidebar footer beside Horizon XR · VR, WeatherOps, and Suite home.',
+        'Clicking Tester Lab opens the isolated Tester Lab panel (auto-closing the mobile drawer on S23 Ultra) with tester_* key count, Open Dusk & Kestrel Profiles shortcut, and Reset Tester Data.',
+        'Exposed window.SuiteTester.open() helper while keeping the subtle TESTER · LAB badge pill intact.'
+      ]
+    },
+    {
+      ver: '17.0.0.7',
+      date: 'Dec 28, 2026',
+      title: 'Tester Lab · Dusk & Kestrel Profiles',
+      items: [
+        'Isolated Tester Lab build with TESTER · LAB pill across all 4 pages, separate tester_* localStorage namespace, Reset Tester Data button, and distinct Tester Lab SW caches & manifests.',
+        'Added Dusk & Kestrel Pair Profiles (via #ooQuickBar1516 pill) with bespoke inline SVG silhouettes, real #archive activity, Incubation Day, Avg Return Time, Mate Feedings, Chick Feed Shifts, and Pair Moments.',
+        'Side-by-side 2-column bento on desktop/laptop (>=900px) and Dusk / Kestrel / Pair switcher tabs on S23 Ultra portrait (<900px).'
+      ]
+    },
+    {
+      ver: '17.0.0.6',
+      date: 'Dec 28, 2026',
+      title: 'Pre-Heat Advisory (>=32°C) & 24h Sparklines',
+      items: [
+        'Added automatic dismissible amber Heat Advisory banner in Suite Hub, OrnOps, and WeatherOps whenever Buninyong live/cached temperature or daily max reaches >= 32°C.',
+        'Added 1-tap Log Shade Check button inside OrnOps heat banner logging straight to ornops_disturbance_v1516 with SuiteSFX audio confirmation.',
+        'Added pure-SVG responsive 24-hour Temperature & Wind sparklines inside WeatherOps #ei162Card (zero external chart libraries).'
+      ]
+    },
+    {
+      ver: '17.0.0.5',
+      date: 'Dec 28, 2026',
+      title: 'Media Filter, Thumbnails & Local Clip Attach Fix',
+      items: [
+        'Fixed the Media filter in OrnOps so it accurately shows all photo, video, Nest camera, and attached-media records instead of only 2.',
+        'Replaced generic egg icons on media rows with real embedded photo thumbnails and crisp Obsidian Glass inline SVG video/photo badges plus Watch / View / Attach status pills.',
+        'Added graceful missing-clip handling on both record modals and Featured Nest Clips: shows expected ornops/media/ filename with a 1-tap Choose local file button (up to 2 GB, zero-copy streaming).'
+      ]
+    },
+    {
+      ver: '17.0.0.4',
+      date: 'Dec 28, 2026',
+      title: '120 Hz Smooth Display & Buttery Motion',
+      items: [
+        'Added shared assets/high-refresh.js detecting actual panel refresh rate (60 / 90 / 120 / 144 Hz+) with Auto, 60 Hz Cap, and Eco modes saved in suitehub_hz_mode_v1.',
+        'Normalized cursor halo & aura loops to elapsed delta-time (dt) with GPU translate3d() transforms so 120 Hz+ screens run buttery smooth at exact natural speed.',
+        'Scoped will-change strictly to active animated nodes, preserved native momentum scrolling on #ooQuickBar1516, drawers, and modals, and added live Hz readouts in Suite Hub, OrnOps, and WeatherOps.'
+      ]
+    },
+    {
+      ver: '17.0.0.3',
+      date: 'Dec 28, 2026',
+      title: 'Audible Unified Web Audio SFX',
+      items: [
+        'Added shared assets/sfx.js engine across Suite Hub, OrnOps, and WeatherOps with consistent localStorage keys (weatherops_sfx_v15, suitehub_sfx_quiet_mute_v1 defaulting OFF).',
+        'Fixed first-tap suspended AudioContext race by calling resume() synchronously and scheduling notes once active.',
+        'Boosted whisper-quiet oscillator gains (0.01–0.025) to crisp, comfortable 0.09–0.15 peaks with smooth attack/decay envelopes, plus a Test Sound button and live AudioContext diagnostic.'
+      ]
+    },
+    {
+      ver: '17.0.0.2',
+      date: 'Dec 28, 2026',
+      title: 'Larger Local Media Uploads (2 GB)',
+      items: [
+        'Raised local photo & video upload limit from 100 MB to 2 GB across every device (desktop, laptop, tablet, and phone) in OrnOps observation logs.',
+        'Streams clips directly via URL.createObjectURL with raw IndexedDB Blob storage (no localStorage or base64 bloat) and exact file size preview.',
+        'Graceful QuotaExceededError fallback: oversized clips play seamlessly for your current session instead of crashing or rejecting the file.'
+      ]
+    },
+    {
+      ver: '17.0.0.1',
+      date: 'Dec 28, 2026',
+      title: 'Purposeful Motion & Interaction Polish',
+      items: [
+        'Added progressive-enhancement motion layer (assets/motion.js + horizon.css) across Suite Hub, OrnOps, WeatherOps, and VR.',
+        'Gentle below-the-fold scroll entrances (350–440ms, IntersectionObserver play-once, 55ms capped stagger) keeping above-the-fold headlines & controls immediately visible.',
+        'Tactile button/press feedback (165ms) and subtle arrow nudges (3.5px) on desktop hover/focus-visible, fully bypassed under prefers-reduced-motion and Eco Mode.'
+      ]
+    },
+    {
+      ver: '17.0.0',
+      date: 'Dec 28, 2026',
+      title: 'Phase 3 — Cloud Dynamics & Research Analytics',
+      items: [
+        'WeatherOps Cloud Dynamics Control Strip (Cumulus / Stratus / Cirrus presets, live cloud-cover coupling, NOAA solar/lunar scattering, WebGPU capability pill) keeping GLSL ES 1.00 strictly safe.',
+        'OrnOps Research Analytics modal (Analytics chip): live disturbance stats, SVG trigger bar chart, 24-hour diel activity heatmap, Dusk vs Kestrel post-hatch feeding shift counter, and Print Field Monograph.',
+        'Strict 3-part SemVer versioning (17.0.0) across all SW caches, manifests, release.json, and update clients.'
+      ]
+    },
+    {
+      ver: '16.2.1',
+      date: 'Dec 28, 2026',
+      title: "What's New in This Update",
+      items: [
+        "Shared \"What's New\" release modal across Suite Hub, OrnOps, and WeatherOps (auto-shows once per version).",
+        "Collapsible history of recent milestones (v16.2.0, v16.1.0, v16.0.9.1, v15.1.11) stored locally with zero network calls.",
+        "S23 Ultra safe-area layout (100dvh, 44px Got it button, Light/Dark/Midnight/OLED high-contrast styling)."
+      ]
+    },
+    {
+      ver: '16.2.0',
+      date: 'Dec 28, 2026',
+      title: 'Phase 2 — Observatory & Environmental Intelligence',
+      items: [
+        'VR Observatory Station selector pills (Nest #1 Beacon, Canopy Wind, Sky & Solar, Night Watch) with offline NOAA sky tinting.',
+        'Environmental Intelligence Risk Engine (assets/env-intel.js) with VPD, FFDI proxy, and Heat/Wind/Fire/Nest Comfort pills.',
+        'Persisted Eco / Reduced-Motion toggle (suitehub_eco_v1) and cross-device responsive breakpoints.'
+      ]
+    },
+    {
+      ver: '16.1.0',
+      date: 'Dec 27, 2026',
+      title: 'Phase 1 — VR Telemetry & Spatial Audio',
+      items: [
+        'Floating Atmospheric Telemetry HUD, rotating SVG Horizon Compass, and dynamic Nest #1 Hatch Beacon inside vr/.',
+        'Opt-in procedural Web Audio API Spatial Audio Engine (vr/spatial-audio.js, StereoPannerNode, default OFF).'
+      ]
+    },
+    {
+      ver: '16.0.9.1',
+      date: 'Dec 27, 2026',
+      title: 'Slim Deploy & VR Safe-Area Polish',
+      items: [
+        'Added viewport-fit=cover, 100dvh, and safe-area insets to vr/index.html.',
+        'Removed archived qa/ directory from the deploy zip (214 -> 22 runtime files).'
+      ]
+    },
+    {
+      ver: '15.1.11',
+      date: 'Dec 27, 2026',
+      title: 'Quick Bar Flex-Shrink Fix',
+      items: [
+        'Fixed squished/overlapping pills in #ooQuickBar1516 on Galaxy S23 Ultra with flex: 0 0 auto and smooth horizontal touch scroll.',
+        'Tightened purple Nest KPI 2-up card sizing and aligned Day 7/12–14 labeling.'
+      ]
+    }
+  ];
+
+  function injectCSS(){
+    if (document.getElementById('wn1621-css')) return;
+    const st = document.createElement('style');
+    st.id = 'wn1621-css';
+    st.textContent = [
+      '#wn1621Backdrop{position:fixed;inset:0;z-index:10250;background:rgba(4,9,11,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-sizing:border-box}',
+      '#wn1621Backdrop.open{display:flex}',
+      '#wn1621Modal{width:100%;max-width:520px;max-height:min(86vh,86dvh);display:flex;flex-direction:column;border-radius:18px;border:1px solid rgba(125,225,201,.32);background:rgba(10,22,26,.96);color:#e9f7f3;box-shadow:0 22px 54px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05);font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}',
+      '.wn1621-head{padding:16px 18px 12px;border-bottom:1px solid rgba(125,225,201,.18);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}',
+      '.wn1621-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(125,225,201,.16);border:1px solid rgba(125,225,201,.38);color:#9bf0da;margin-bottom:6px}',
+      '.wn1621-title{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}',
+      '.wn1621-x{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#dff3ee;border-radius:999px;min-width:44px;min-height:44px;font:600 18px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}',
+      '.wn1621-body{padding:14px 18px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;font-size:13.5px;line-height:1.5;color:#cde4df}',
+      '.wn1621-body ul{margin:6px 0 12px 18px;padding:0}',
+      '.wn1621-body li{margin-bottom:6px}',
+      '.wn1621-det{margin-top:10px;border:1px solid rgba(125,225,201,.18);border-radius:12px;padding:8px 12px;background:rgba(6,15,18,.6)}',
+      '.wn1621-det summary{cursor:pointer;font-weight:700;font-size:13px;color:#b8ddd5;padding:4px 0;list-style:none}',
+      '.wn1621-prev{margin-top:8px;padding-top:8px;border-top:1px solid rgba(125,225,201,.12)}',
+      '.wn1621-prev strong{display:block;font-size:12.5px;color:#e7f6f2}',
+      '.wn1621-prev span{font-size:11px;color:#8bb4ab}',
+      '.wn1621-foot{padding:12px 18px;border-top:1px solid rgba(125,225,201,.16);display:flex;justify-content:flex-end;gap:8px}',
+      '.wn1621-ok{border:1px solid rgba(125,225,201,.55);background:rgba(125,225,201,.22);color:#fff;border-radius:999px;padding:0 22px;min-height:44px;font:700 14px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}',
+      '.wn1621-trig{border:1px solid rgba(125,225,201,.34);background:rgba(125,225,201,.11);color:#d8f3ec;border-radius:999px;padding:5px 11px;font:600 11.5px/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap;touch-action:manipulation}',
+      '[data-theme="oled"] #wn1621Modal,[data-theme="midnight"] #wn1621Modal{background:#040606}',
+      '[data-theme="light"] #wn1621Modal,body.theme-light #wn1621Modal{background:#f7fbfa;color:#102522;border-color:rgba(16,74,65,.24)}',
+      '[data-theme="light"] .wn1621-body,body.theme-light .wn1621-body{color:#274440}',
+      '[data-theme="light"] .wn1621-det,body.theme-light .wn1621-det{background:#edf5f3;border-color:rgba(16,74,65,.18)}',
+      '[data-theme="light"] .wn1621-prev strong,body.theme-light .wn1621-prev strong{color:#102522}',
+      '[data-theme="light"] .wn1621-ok,body.theme-light .wn1621-ok{background:#12685a;color:#fff;border-color:#12685a}',
+      '[data-theme="light"] .wn1621-x,body.theme-light .wn1621-x{color:#102522;border-color:rgba(16,74,65,.24);background:rgba(16,74,65,.06)}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function buildModal(){
+    let bd = document.getElementById('wn1621Backdrop');
+    if (bd) return bd;
+    const latest = RELEASES[0];
+    const prev = RELEASES.slice(1);
+    bd = document.createElement('div');
+    bd.id = 'wn1621Backdrop';
+    bd.setAttribute('role', 'dialog');
+    bd.setAttribute('aria-modal', 'true');
+    bd.setAttribute('aria-label', "What's New in v" + CURRENT_VERSION);
+    bd.innerHTML =
+      '<div id="wn1621Modal">' +
+        '<div class="wn1621-head">' +
+          '<div><span class="wn1621-badge">v' + latest.ver + ' · ' + latest.date + '</span>' +
+          '<h2 class="wn1621-title">' + latest.title + '</h2></div>' +
+          '<button type="button" class="wn1621-x" id="wn1621CloseX" aria-label="Close">×</button>' +
+        '</div>' +
+        '<div class="wn1621-body">' +
+          '<ul>' + latest.items.map(i => '<li>' + i + '</li>').join('') + '</ul>' +
+          '<details class="wn1621-det"><summary>Previous releases (' + prev.length + ')</summary>' +
+            prev.map(r =>
+              '<div class="wn1621-prev"><strong>v' + r.ver + ' — ' + r.title + '</strong><span>' + r.date + '</span>' +
+              '<ul>' + r.items.map(i => '<li>' + i + '</li>').join('') + '</ul></div>'
+            ).join('') +
+          '</details>' +
+        '</div>' +
+        '<div class="wn1621-foot"><button type="button" class="wn1621-ok" id="wn1621GotIt">Got it</button></div>' +
+      '</div>';
+    document.body.appendChild(bd);
+
+    function markSeenAndClose(){
+      try { localStorage.setItem(SEEN_KEY, CURRENT_VERSION); } catch(_){}
+      bd.classList.remove('open');
+    }
+    bd.querySelector('#wn1621GotIt').addEventListener('click', markSeenAndClose);
+    bd.querySelector('#wn1621CloseX').addEventListener('click', markSeenAndClose);
+    bd.addEventListener('click', (e) => { if (e.target === bd) markSeenAndClose(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bd.classList.contains('open')) markSeenAndClose(); });
+    return bd;
+  }
+
+  function open(){
+    injectCSS();
+    const bd = buildModal();
+    bd.classList.add('open');
+  }
+
+  function mountTrigger(){
+    // Suite Hub status ribbon
+    const rib = document.getElementById('statusRibbon1514');
+    if (rib && !document.getElementById('wn1621HubBtn')) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'wn1621HubBtn'; b.className = 'wn1621-trig';
+      b.textContent = "What's New";
+      b.addEventListener('click', open);
+      const wb = document.getElementById('wallboardBtn1516');
+      if (wb && wb.parentNode) wb.parentNode.insertBefore(b, wb);
+      else rib.appendChild(b);
+    }
+    // OrnOps quick bar (safe with flex: 0 0 auto from v15.1.11)
+    const qb = document.getElementById('ooQuickBar1516');
+    if (qb && !document.getElementById('wn1621OoBtn')) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'wn1621OoBtn'; b.className = 'oo16-chip';
+      b.textContent = "What's New";
+      b.addEventListener('click', open);
+      qb.appendChild(b);
+    }
+    // WeatherOps Environmental Intelligence header (zero mobile header crowding)
+    const eiHead = document.querySelector('#ei162Card .ei162-head');
+    if (eiHead && !document.getElementById('wn1621WoBtn')) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'wn1621WoBtn'; b.className = 'wn1621-trig';
+      b.textContent = "What's New";
+      b.addEventListener('click', open);
+      eiHead.appendChild(b);
+    }
+  }
+
+  function init(){
+    injectCSS();
+    mountTrigger();
+    setTimeout(mountTrigger, 1200);
+    let seen = null;
+    try { seen = localStorage.getItem(SEEN_KEY); } catch(_){}
+    if (seen !== CURRENT_VERSION) {
+      setTimeout(open, 450);
+    }
+  }
+
+  window.SuiteWhatsNew = { version: CURRENT_VERSION, open, releases: RELEASES };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

@@ -1,85 +1,53 @@
 'use strict';
-
-const CACHE_NAME = 'weatherops-v1.3-s15.1.8';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icon.svg'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .catch(() => undefined)
-  );
+// v17.0.0.22: cache only known packaged dependencies for this release.
+const SCOPE = new URL(self.registration.scope);
+// Only explicitly packaged dependencies are cached; never cache API or arbitrary private paths.
+const CACHE_BASE = "weatherops-tester-v17.0.0.22";
+const CACHE = CACHE_BASE + ':' + SCOPE.pathname;
+const ASSETS = ["index.html", "update-client.js", "manifest.webmanifest", "icon.svg", "../assets/env-intel.js?v=17.0.0.22", "../assets/heat-advisory.js?v=17.0.0.22", "../assets/high-refresh.js?v=17.0.0.22", "../assets/horizon.css?v=17.0.0.22", "../assets/dusk.webp", "../assets/motion.js?v=17.0.0.22", "../assets/sfx.js?v=17.0.0.22", "../assets/tester-env.js?v=17.0.0.22", "../assets/whats-new.js?v=17.0.0.22", "update-client.js?v=17.0.0.22"].map(name => new URL(name, SCOPE).href);
+const INDEX = new URL('index.html', SCOPE).href;
+const SHELL = new Set(ASSETS);
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(url=>new Request(url,{cache:"reload"})))));
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(
-        keys
-          .filter((key) => key.startsWith('weatherops-shell-') && key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key =>
+    key !== CACHE && (
+      (key.startsWith("weatherops-tester-v") || key.startsWith("weatherops-shell-") || key.startsWith('weatherops-v1.3-s')) &&
+      (key.endsWith(':' + SCOPE.pathname) || !key.includes(':'))
+    )
+  ).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
-
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting(); // legacy manual updater
+  if (event.data?.type === 'AUTO_ACTIVATE1605') {
+    event.waitUntil((async()=>{
+      const sender=event.source;
+      if(!sender?.id)return;
+      const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+      const scoped=clients.filter(client=>{try{const u=new URL(client.url);return u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname);}catch{return false;}});
+      if(scoped.length!==1||scoped[0].id!==sender.id){sender.postMessage({type:'AUTO_UPDATE_BLOCKED1605'});return;}
+      sender.postMessage({type:'AUTO_UPDATE_ACCEPTED1605'});
+      await self.skipWaiting();
+    })());
   }
 });
-
-self.addEventListener('fetch', (event) => {
+const unavailable = () => new Response('Offline — requested resource is not cached.', {status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}});
+self.addEventListener('fetch', event => {
   const req = event.request;
-  if (req.method !== 'GET') return;
-
-  // Bypass Range requests and explicit no-store requests
-  if (req.headers.has('range') || req.cache === 'no-store') return;
-
-  let url;
-  try {
-    url = new URL(req.url);
-  } catch (err) {
-    return;
-  }
-
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
-
-  // External origins (Open-Meteo, NASA GIBS, Windy, BOM): network pass-through
-  if (url.origin !== self.location.origin) return;
-
-  // Navigation requests: network-first with cached shell fallback
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then((resp) => {
-          if (resp && resp.ok) {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)).catch(() => undefined);
-          }
-          return resp;
-        })
-        .catch(() => caches.match('./index.html').then((cached) => cached || new Response('Offline', { status: 503, statusText: 'Offline' })))
-    );
-    return;
-  }
-
-  // Same-origin static assets: cache-first with network fallback
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((resp) => {
-        if (resp && resp.ok && resp.type === 'basic') {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => undefined);
-        }
-        return resp;
-      }).catch(() => cached || new Response('', { status: 504, statusText: 'Offline' }));
-    })
-  );
+  if (req.method !== 'GET' || req.cache === 'no-store' || req.headers.has('range')) return;
+  const url = new URL(req.url);
+  if (url.origin !== SCOPE.origin) return;
+  // Exact matching includes the query version; scoped clients can use shared packaged assets.
+  const key = url.href === SCOPE.href ? INDEX : url.href;
+  if (!SHELL.has(key)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = () => cache.match(key);
+    if (req.mode !== 'navigate') return (await cached()) || fetch(req).catch(unavailable);
+    try {
+      const response = await fetch(req,{cache:"reload"});
+      return response;
+    } catch (_) { return (await cached()) || unavailable(); }
+  })());
 });

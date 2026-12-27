@@ -1,0 +1,289 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Horizon XR · OrnOps × WeatherOps · Tester Lab</title><style>
+*{box-sizing:border-box}body{margin:0;background:#07131e;color:#e5f5f3;font:16px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(18px,4vw,48px)}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:#83dfd0}h1{font-size:clamp(36px,7vw,70px);margin:24px 0 4px;letter-spacing:-.06em}p{color:#a6bfc7;line-height:1.55}#preview{width:100%;height:auto;aspect-ratio:16/9;border:1px solid #355a69;border-radius:16px;background:#13232c;display:block}button{font:inherit;font-weight:700;background:#7de1c9;color:#07231f;border:0;border-radius:10px;padding:14px 22px;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}.secondary{background:#17343d;color:#c9edeb}#status{min-height:1.5em;color:#b9dfda}small{color:#a8b9c3}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+</style>
+<style id="v16091-vr-safearea">html,body{min-height:100vh;min-height:100dvh;overflow-x:clip}main{padding-top:max(18px,env(safe-area-inset-top));padding-right:max(18px,env(safe-area-inset-right));padding-bottom:max(24px,env(safe-area-inset-bottom));padding-left:max(18px,env(safe-area-inset-left))}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}</style><link rel="stylesheet" href="../assets/horizon.css?v=17.0.0.22">
+<link rel="icon" type="image/svg+xml" href="../ornops/icon.svg"></head><body><main><nav><a href="../index.html">Suite home</a><a href="../ornops/index.html">OrnOps</a><a href="../weatherops/index.html">WeatherOps</a></nav><h1>Horizon XR</h1><p>Immersive weather &amp; wildlife operations centre · Suite v17.0.0.22</p><canvas id="preview" width="1000" height="562" aria-label="Preview of the VR operations centre"></canvas><div class="row"><button id="enter" disabled>Enter immersive VR</button><button id="scene" class="secondary">Change simulation</button><button id="refresh" class="secondary">Refresh data</button><button id="pause17019" class="secondary" aria-pressed="false">Pause scenery</button><button id="fx1609" class="secondary">Toggle particles</button><button id="quality1609" class="secondary">Cycle graphics quality</button></div><p id="status" role="status">Checking WebXR and graphics support…</p><p>Use your Quest controllers to point and select; hand tracking is requested when supported. Look around to explore all four stations, atmospheric terrain, forest and floating particles. Quality and effect controls are available in the central station. The room is stationary with natural headset tracking, and animated scenery can be paused from the control station. Exit using the in-room control or headset system menu.</p><small>Weather data: Open-Meteo regional model, not official warnings. Atmospheric scenes are conceptual simulations, not live radar or observations. Notebook summaries are read-only and stay in this browser. No camera or location permission is requested.</small>
+<style id="v1610-vr-hud-css">
+.vr161-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.vr161-card{background:rgba(10,24,30,.78);border:1px solid rgba(125,225,201,.24);border-radius:16px;padding:14px 16px;backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04)}
+.vr161-lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8bb9b0;font-weight:700;margin-bottom:6px}
+.vr161-val{font-size:26px;font-weight:800;color:#e9faf6;line-height:1.1;font-variant-numeric:tabular-nums}
+.vr161-sub{font-size:12.5px;color:#9fc0ba;margin-top:5px;line-height:1.4}
+.vr161-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;margin-top:7px;border:1px solid rgba(125,225,201,.36);background:rgba(125,225,201,.14);color:#9bf0da}
+.vr161-pill.watch{border-color:rgba(232,196,104,.5);background:rgba(232,196,104,.16);color:#f3d27d}
+.vr161-pill.stress{border-color:rgba(240,120,110,.55);background:rgba(240,120,110,.18);color:#ffa49c}
+.vr161-compass{display:flex;align-items:center;gap:14px}
+.vr161-sl-row{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font-size:13px;color:#c9e6e0;margin:8px 0}
+.vr161-sl-row input{width:100%;accent-color:#7de1c9}
+.vr161-audio-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.vr161-btn{font:600 13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid rgba(125,225,201,.4);background:rgba(125,225,201,.16);color:#e9faf6;cursor:pointer;min-height:40px;touch-action:manipulation}
+.vr161-btn.muted{border-color:rgba(232,196,104,.45);background:rgba(232,196,104,.14);color:#f5d887}
+@media(max-width:520px){.vr161-grid{grid-template-columns:1fr}.vr161-sl-row{grid-template-columns:92px 1fr 36px;font-size:12.5px}}
+</style>
+<section class="vr161-grid" id="vrHud1610" aria-label="Atmospheric Telemetry HUD">
+  <div class="vr161-card">
+    <div class="vr161-lbl">Buninyong Telemetry</div>
+    <div class="vr161-val" id="vr161Temp">—°C</div>
+    <div class="vr161-sub" id="vr161Meta">Humidity — · Wind —</div>
+    <span class="vr161-pill" id="vr161Comfort">Comfort: —</span>
+  </div>
+  <div class="vr161-card">
+    <div class="vr161-lbl">Horizon Compass &amp; Wind Vector</div>
+    <div class="vr161-compass">
+      <svg viewBox="0 0 84 84" width="76" height="76" aria-hidden="true">
+        <circle cx="42" cy="42" r="37" fill="#07171c" stroke="rgba(125,225,201,.32)" stroke-width="1.5"/>
+        <text x="42" y="14" text-anchor="middle" fill="#8bb9b0" font-size="9" font-weight="700">N</text>
+        <text x="42" y="76" text-anchor="middle" fill="#6f9790" font-size="8">S</text>
+        <text x="72" y="45" text-anchor="middle" fill="#6f9790" font-size="8">E</text>
+        <text x="12" y="45" text-anchor="middle" fill="#6f9790" font-size="8">W</text>
+        <g id="vr161Needle" transform="rotate(180 42 42)">
+          <line x1="42" y1="42" x2="42" y2="16" stroke="#7de1c9" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="42,10 37,20 47,20" fill="#7de1c9"/>
+          <circle cx="42" cy="42" r="3.5" fill="#e9faf6"/>
+        </g>
+      </svg>
+      <div>
+        <div class="vr161-val" style="font-size:21px" id="vr161Wind">S — km/h</div>
+        <div class="vr161-sub" id="vr161Pan">Spatial pan: 0.00</div>
+      </div>
+    </div>
+  </div>
+  <div class="vr161-card">
+    <div class="vr161-lbl">Nest #1 Hatch Beacon</div>
+    <div class="vr161-val" id="vr161Day">Day 7</div>
+    <div class="vr161-sub" id="vr161Hatch">of 12–14 · Hatch Jan 1–3, 2027 · Dusk &amp; Kestrel</div>
+  </div>
+</section>
+<section class="vr161-card" id="vrAudio1610" aria-label="Spatial Audio Controls">
+  <div class="vr161-audio-head">
+    <div>
+      <div class="vr161-lbl" style="margin:0">Spatial Audio Engine · v17.0.0.22</div>
+      <div class="vr161-sub" id="vr161AudioStatus" style="margin-top:2px">OFF (no autoplay) · Pure procedural Web Audio</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="vr161-btn" id="vr161AudioToggle">Enable Audio</button>
+      <button type="button" class="vr161-btn muted" id="vr161MuteBtn">Mute</button>
+    </div>
+  </div>
+  <div class="vr161-sl-row"><span>Wind Breeze</span><input type="range" min="0" max="1" step="0.05" value="0.35" data-sa="wind"><span id="saVal-wind">35%</span></div>
+  <div class="vr161-sl-row"><span>Soft Rain</span><input type="range" min="0" max="1" step="0.05" value="0" data-sa="rain"><span id="saVal-rain">0%</span></div>
+  <div class="vr161-sl-row"><span>Crickets</span><input type="range" min="0" max="1" step="0.05" value="0.15" data-sa="crickets"><span id="saVal-crickets">15%</span></div>
+  <div class="vr161-sl-row"><span>Dawn Chime</span><input type="range" min="0" max="1" step="0.05" value="0" data-sa="dawn"><span id="saVal-dawn">0%</span></div>
+</section>
+<script src="spatial-audio.js?v=17.0.0.22"></script>
+<script id="v1610-vr-hud-js">
+(function(){
+  'use strict';
+  const WX_KEY = 'wo_last_wx_v1516';
+  const DIRS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+
+  function compassToDeg(c){
+    const idx = DIRS.indexOf(String(c || '').toUpperCase());
+    return idx >= 0 ? idx * 22.5 : 180;
+  }
+  function incDay(){
+    const fmt = new Intl.DateTimeFormat('en-CA', { timeZone:'Australia/Melbourne', year:'numeric', month:'2-digit', day:'2-digit' });
+    const m = {};
+    fmt.formatToParts(new Date()).forEach(p => { if (p.type !== 'literal') m[p.type] = Number(p.value); });
+    return Math.round((Date.UTC(m.year, m.month - 1, m.day) - Date.UTC(2026, 11, 20)) / 86400000);
+  }
+  function calcComfort(temp, hum, wind){
+    if (temp == null || isNaN(temp)) return null;
+    const h = (hum == null || isNaN(hum)) ? 50 : hum;
+    const w = (wind == null || isNaN(wind)) ? 10 : wind;
+    let s = 92;
+    if (temp > 26) s -= (temp - 26) * 5.2;
+    if (temp > 30) s -= (temp - 30) * 6.5;
+    if (temp < 14) s -= (14 - temp) * 3.0;
+    if (h < 30) s -= (30 - h) * 0.45;
+    if (temp >= 25 && h > 65) s -= (h - 65) * 0.55;
+    if (temp >= 24 && w >= 6 && w <= 22) s += 5;
+    if (w > 28) s -= (w - 28) * 1.1;
+    s = Math.max(0, Math.min(100, Math.round(s)));
+    return { score: s, band: s >= 75 ? 'Ideal' : (s >= 45 ? 'Watch' : 'Heat Stress') };
+  }
+  function renderWx(wx){
+    const d = incDay();
+    document.getElementById('vr161Day').textContent = 'Day ' + d;
+    const temp = wx && typeof wx.temp === 'number' ? wx.temp : null;
+    const hum = wx && wx.humidity != null ? Number(wx.humidity) : null;
+    const wind = wx && wx.wind != null ? Number(wx.wind) : null;
+    const compass = (wx && wx.compass) ? wx.compass : 'S';
+    const deg = (wx && typeof wx.dir === 'number') ? wx.dir : compassToDeg(compass);
+
+    document.getElementById('vr161Temp').textContent = temp != null ? temp.toFixed(1) + '°C' : 'Offline';
+    document.getElementById('vr161Meta').textContent = `RH ${hum!=null?Math.round(hum)+'%':'—'} · Wind ${wind!=null?Math.round(wind)+' km/h':'—'}`;
+    document.getElementById('vr161Wind').textContent = `${compass} ${wind!=null?Math.round(wind):'—'} km/h`;
+    document.getElementById('vr161Needle').setAttribute('transform', `rotate(${deg} 42 42)`);
+
+    const ci = calcComfort(temp, hum, wind);
+    const cp = document.getElementById('vr161Comfort');
+    if (ci) {
+      cp.textContent = `Comfort: ${ci.band} (${ci.score})`;
+      cp.className = 'vr161-pill' + (ci.band === 'Watch' ? ' watch' : ci.band === 'Heat Stress' ? ' stress' : '');
+    }
+    if (window.HorizonSpatialAudio) {
+      window.HorizonSpatialAudio.setBearing(deg);
+      document.getElementById('vr161Pan').textContent = 'Spatial pan: ' + window.HorizonSpatialAudio.getPan();
+    }
+  }
+
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(WX_KEY) || 'null'); } catch(_){}
+  renderWx(cached);
+
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=-37.651&longitude=143.884&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m&timezone=Australia%2FMelbourne')
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (d && d.current) {
+        const deg = Number(d.current.wind_direction_10m || 0);
+        const rec = {
+          temp: Number(d.current.temperature_2m),
+          humidity: Number(d.current.relative_humidity_2m),
+          wind: Number(d.current.wind_speed_10m),
+          gust: Number(d.current.wind_gusts_10m),
+          dir: deg,
+          compass: DIRS[Math.round(deg / 22.5) % 16],
+          updatedAt: new Date().toISOString(),
+          source: 'open-meteo'
+        };
+        try { localStorage.setItem(WX_KEY, JSON.stringify(rec)); } catch(_){}
+        renderWx(rec);
+      }
+    }).catch(()=>{});
+
+  const tog = document.getElementById('vr161AudioToggle');
+  const mut = document.getElementById('vr161MuteBtn');
+  const st = document.getElementById('vr161AudioStatus');
+  tog.addEventListener('click', () => {
+    const SA = window.HorizonSpatialAudio;
+    if (!SA) { st.textContent = 'Audio engine unavailable.'; return; }
+    if (SA.isActive()) {
+      SA.stop();
+      tog.textContent = 'Enable Audio';
+      st.textContent = 'OFF · Stopped';
+    } else {
+      const ok = SA.start();
+      if (ok) { tog.textContent = 'Stop Audio'; st.textContent = 'ON · Stereo-panned by wind bearing'; }
+      else st.textContent = 'Web Audio API unsupported in this browser.';
+    }
+  });
+  mut.addEventListener('click', () => {
+    const SA = window.HorizonSpatialAudio;
+    if (!SA) return;
+    const next = !SA.isMuted();
+    SA.setMuted(next);
+    mut.textContent = next ? 'Unmute' : 'Mute';
+  });
+  document.querySelectorAll('[data-sa]').forEach(sl => {
+    sl.addEventListener('input', () => {
+      const k = sl.getAttribute('data-sa');
+      const v = Number(sl.value);
+      document.getElementById('saVal-' + k).textContent = Math.round(v * 100) + '%';
+      if (window.HorizonSpatialAudio) window.HorizonSpatialAudio.setChannel(k, v);
+    });
+  });
+})();
+</script>
+
+
+<style id="v1620-vr-obs-css">
+.vr162-stations{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 0 8px;margin:12px 0 6px}
+.vr162-stations::-webkit-scrollbar{display:none}
+.vr162-pill{flex:0 0 auto;flex-shrink:0;min-width:max-content;white-space:nowrap;border:1px solid rgba(125,225,201,.3);background:rgba(10,24,30,.72);color:#ccebe4;border-radius:999px;padding:8px 14px;font:600 12.5px/1.1 system-ui,sans-serif;cursor:pointer;min-height:38px;touch-action:manipulation}
+.vr162-pill.active{background:rgba(125,225,201,.24);border-color:#7de1c9;color:#fff}
+.vr162-info{background:rgba(10,24,30,.78);border:1px solid rgba(125,225,201,.24);border-radius:16px;padding:14px 16px;margin-bottom:14px;backdrop-filter:blur(12px)}
+.vr162-plaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.vr162-plaque{background:rgba(6,16,20,.72);border:1px solid rgba(125,225,201,.18);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#c7e5df}
+.vr162-plaque strong{display:block;color:#e9faf6;font-size:13.5px;margin-top:2px}
+body.sky-dawn{background:linear-gradient(180deg,#1c1e34 0%,#3c2a3a 42%,#07131e 100%)!important}
+body.sky-day{background:linear-gradient(180deg,#0c2c3d 0%,#123d4c 48%,#07131e 100%)!important}
+body.sky-golden{background:linear-gradient(180deg,#261b2f 0%,#4d3124 46%,#07131e 100%)!important}
+body.sky-dusk{background:linear-gradient(180deg,#10192b 0%,#23253e 45%,#07131e 100%)!important}
+body.sky-night{background:linear-gradient(180deg,#040911 0%,#07131e 55%,#050b10 100%)!important}
+</style>
+<section id="vrObs1620" aria-label="Immersive Wildlife Observatory">
+  <div class="vr162-stations" role="tablist" aria-label="Observatory Stations">
+    <button type="button" class="vr162-pill active" data-st="nest">Nest #1 Beacon</button>
+    <button type="button" class="vr162-pill" data-st="wind">Canopy Wind</button>
+    <button type="button" class="vr162-pill" data-st="solar">Sky &amp; Solar</button>
+    <button type="button" class="vr162-pill" data-st="night">Night Watch</button>
+    <button type="button" class="vr162-pill" data-eco-toggle="1">Eco: OFF</button>
+  </div>
+  <div class="vr162-info" id="vr162StationCard"></div>
+</section>
+<script src="../assets/env-intel.js?v=17.0.0.22"></script>
+<script id="v1620-vr-obs-js">
+(function(){
+  'use strict';
+  const LAT = -37.651, LON = 143.884;
+  function melbParts(){
+    const fmt = new Intl.DateTimeFormat('en-CA', { timeZone:'Australia/Melbourne', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false });
+    const m = {};
+    fmt.formatToParts(new Date()).forEach(p => { if (p.type !== 'literal') m[p.type] = Number(p.value); });
+    if (m.hour === 24) m.hour = 0;
+    return m;
+  }
+  function incDay(){
+    const p = melbParts();
+    return Math.round((Date.UTC(p.year, p.month - 1, p.day) - Date.UTC(2026, 11, 20)) / 86400000);
+  }
+  function applySolarTint(){
+    const p = melbParts();
+    const h = p.hour + p.minute / 60;
+    let cls = 'sky-night', label = 'Night';
+    if (h >= 5.2 && h < 7.0) { cls = 'sky-dawn'; label = 'Dawn'; }
+    else if (h >= 7.0 && h < 18.5) { cls = 'sky-day'; label = 'Midday'; }
+    else if (h >= 18.5 && h < 20.6) { cls = 'sky-golden'; label = 'Golden Hour'; }
+    else if (h >= 20.6 && h < 21.6) { cls = 'sky-dusk'; label = 'Civil Dusk'; }
+    document.body.classList.remove('sky-dawn','sky-day','sky-golden','sky-dusk','sky-night');
+    document.body.classList.add(cls);
+    return label;
+  }
+  function renderStation(key){
+    const day = incDay();
+    const skyLabel = applySolarTint();
+    let wx = null;
+    try { wx = JSON.parse(localStorage.getItem('wo_last_wx_v1516') || 'null'); } catch(_){}
+    const info = window.EnvIntel162 ? window.EnvIntel162.assess(wx) : null;
+    const card = document.getElementById('vr162StationCard');
+    if (key === 'nest') {
+      card.innerHTML = `<div class="vr161-lbl">Station · Nest #1 Beacon (Staghorn Fern)</div>
+        <div class="vr161-sub" style="margin-top:2px">Common Blackbirds <strong>Dusk &amp; Kestrel</strong> · Buninyong, VIC (${LAT}, ${LON}).</div>
+        <div class="vr162-plaques">
+          <div class="vr162-plaque">Incubation<strong>Day ${day} of 12–14</strong></div>
+          <div class="vr162-plaque">Hatch Window<strong>Jan 1–3, 2027</strong></div>
+          <div class="vr162-plaque">Est. Fledging<strong>Jan 13–17, 2027</strong></div>
+        </div>`;
+    } else if (key === 'wind') {
+      card.innerHTML = `<div class="vr161-lbl">Station · Canopy Wind</div>
+        <div class="vr161-sub" style="margin-top:2px">Current wind: <strong>${wx ? `${wx.compass||'S'} ${Math.round(wx.wind||0)} km/h` : 'Offline'}</strong> · Spatial Audio stereo-pan follows live wind bearing.</div>
+        ${info ? `<div class="vr162-plaques"><div class="vr162-plaque">VPD<strong>${info.vpd} kPa</strong></div><div class="vr162-plaque">FFDI Proxy<strong>~${info.ffdi}</strong></div><div class="vr162-plaque">Heat Pill<strong>${info.pills.heat}</strong></div></div>` : ''}`;
+    } else if (key === 'solar') {
+      card.innerHTML = `<div class="vr161-lbl">Station · Sky &amp; Solar (Offline NOAA)</div>
+        <div class="vr161-sub" style="margin-top:2px">Active Buninyong sky tint: <strong>${skyLabel}</strong>. Backdrop shifts automatically between dawn, midday, golden hour, dusk, and night.</div>`;
+    } else {
+      card.innerHTML = `<div class="vr161-lbl">Station · Night Watch</div>
+        <div class="vr161-sub" style="margin-top:2px">After dark Dusk stays settled on the clutch all night. Keep lights low and enable <strong>Eco Mode</strong> to reduce battery drain &amp; screen glow.</div>`;
+    }
+  }
+  document.querySelectorAll('[data-st]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-st]').forEach(b => b.classList.toggle('active', b === btn));
+      renderStation(btn.getAttribute('data-st'));
+    });
+  });
+  document.querySelectorAll('#vrObs1620 [data-eco-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (window.EnvIntel162) window.EnvIntel162.setEco(!window.EnvIntel162.getEco());
+    });
+  });
+  renderStation('nest');
+  setInterval(applySolarTint, 60000);
+})();
+</script>
+
+</main><script src="xr.js?v=17.0.0.22"></script><script src="../assets/motion.js?v=17.0.0.22"></script>
+<script src="../assets/high-refresh.js?v=17.0.0.22"></script>
+<script src="../assets/tester-env.js?v=17.0.0.22"></script>
+</body></html>

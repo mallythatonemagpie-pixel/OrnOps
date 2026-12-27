@@ -1,6 +1,6 @@
 {
-  "name": "WeatherOps \u2014 Project Atmosphere",
-  "short_name": "WeatherOps",
+  "name": "WeatherOps Tester Lab",
+  "short_name": "WeatherOps Tester Lab",
   "description": "WeatherOps v1.3 \u2014 Offline-first meteorological command centre, radar, NASA GIBS satellite, Skew-T profile, cloud dynamics lab with procedural soundscape, and sky log.",
   "start_url": "./index.html",
   "scope": "./",
@@ -16,5 +16,5 @@
       "purpose": "any maskable"
     }
   ],
-  "version": "15.1.8"
+  "version": "17.0.0.22"
 }

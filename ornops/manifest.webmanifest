@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "version": "15.1.8",
-  "name": "OrnOps Nest Watch",
-  "short_name": "OrnOps",
+  "version": "17.0.0.22",
+  "name": "OrnOps Tester Lab",
+  "short_name": "OrnOps Tester Lab",
   "description": "Keep a seasonal field journal, review observations and explore the anatomy of a blackbird nest.",
   "start_url": "./",
   "scope": "./",

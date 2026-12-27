@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+<meta name="referrer" content="no-referrer">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>OrnOps &amp; WeatherOps — Suite Launcher</title>
+  <title>OrnOps &amp; WeatherOps — Horizon · v17.0.0.22 · Tester Lab</title>
   <meta name="theme-color" content="#081214">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -288,7 +289,7 @@
     }
     #cursorAura {
       position: fixed; top: 0; left: 0;
-      width: 440px; height: 440px; border-radius: 50%;
+      width: min(440px, 95vw); height: min(440px, 95vw); border-radius: 50%;
       z-index: 1; pointer-events: none;
       transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
       opacity: 0;
@@ -437,7 +438,7 @@
       .auth-submit { min-height: 44px; }
     }
   
-/* v15.1.8 — Accessibility Polish & Layout Presets */
+/* v15.1.11 — Accessibility Polish & Layout Presets */
 :focus-visible { outline: 2px solid #5eead4 !important; outline-offset: 2px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -452,13 +453,13 @@ body.layout-storm .card { border-color: rgba(56, 189, 248, 0.32) !important; }
 .v1520-preset-btn.active { border-color: #5eead4; background: rgba(45, 212, 191, 0.2); color: #99f6e4; font-weight: 600; }
 
 
-/* v15.1.8 — On-demand Auth Modal Close Button */
+/* v15.1.11 — On-demand Auth Modal Close Button */
 .auth-card { position: relative; }
 .auth-close-btn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.3); background: rgba(15,23,42,0.55); color: #cbd5e1; font-size: 18px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .auth-close-btn:hover { border-color: #5eead4; color: #f8fafc; }
 
 
-/* === v15.1.8 Obsidian Glass × Spatial Bento + OLED Midnight === */
+/* === v15.1.11 Obsidian Glass × Spatial Bento + OLED Midnight === */
 :root, [data-theme="dark"] {
   --og-surface: rgba(15, 23, 26, 0.72);
   --og-surface-strong: rgba(11, 18, 21, 0.86);
@@ -707,7 +708,7 @@ html[data-theme="oled"] .sky-dome-card-1514 { background: #030506; border-color:
 
 
 <style id="v1518-s23ultra-css">
-/* OrnOps x WeatherOps v15.1.8 — Samsung Galaxy S23 Ultra & Android Chrome Hardening */
+/* OrnOps x WeatherOps v15.1.11 — Samsung Galaxy S23 Ultra & Android Chrome Hardening */
 html, body {
   max-width: 100%;
   overflow-x: clip;
@@ -824,6 +825,346 @@ table {
   .wb16-big { font-size: clamp(28px, 6vw, 44px) !important; }
 }
 </style>
+
+<style id="v1519-unified-css">
+/* OrnOps x WeatherOps v15.1.11 — Unified Visual Consistency & Stacking Pass */
+:root {
+  --v19-radius-card: 16px;
+  --v19-radius-pill: 999px;
+  --v19-rim: rgba(111, 209, 184, 0.22);
+  --v19-rim-strong: rgba(111, 209, 184, 0.42);
+  --v19-glass: rgba(11, 21, 24, 0.78);
+  --v19-text-hi: #e9f6f2;
+  --v19-text-mid: #b3ccc6;
+  --v19-text-dim: #88a8a1;
+  --v19-accent: #6fd1b8;
+  --v19-z-fx: 0;
+  --v19-z-bar: 800;
+  --v19-z-drawer: 950;
+  --v19-z-modal: 10200;
+  --v19-z-wallboard: 10500;
+  --v19-z-top: 10800;
+}
+
+/* Predictable z-index stacking across all overlays */
+#atmosFx1514 { z-index: var(--v19-z-fx) !important; }
+#ooQuickBar1516 { z-index: var(--v19-z-bar) !important; }
+#ooPackModal1516, #oo17OverlayModal { z-index: var(--v19-z-modal) !important; }
+#wallboard1516 { z-index: var(--v19-z-wallboard) !important; }
+
+/* Unified card geometry & subtle Obsidian Glass rim */
+.oo16-card, .oo16-kpi, .wb16-card, #woComfortCard1516, #woWindCtx1517 {
+  border-radius: var(--v19-radius-card);
+  border-color: var(--v19-rim);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.oo16-h, .woc16-title, .wcx17-title {
+  letter-spacing: -0.01em;
+}
+.oo16-btn, .oo16-tab, .oo16-chip, .oo16-close, .oo17-preset {
+  border-radius: var(--v19-radius-pill);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.oo16-btn:active, .oo16-tab:active, .oo16-chip:active, .oo16-close:active, .oo17-preset:active {
+  transform: scale(0.98);
+}
+
+/* Clean bottom clearance so floating quick bar never covers #work content */
+#work, main.work {
+  padding-bottom: max(84px, calc(env(safe-area-inset-bottom) + 74px)) !important;
+}
+
+/* Form, diagnostic & contrast polish */
+#hapDiagLine1515 {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(111, 209, 184, 0.22);
+  background: rgba(111, 209, 184, 0.07);
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.oo16-input:focus, .oo16-select:focus, .oo16-ta:focus {
+  outline: 2px solid var(--v19-accent);
+  outline-offset: 1px;
+  border-color: var(--v19-rim-strong);
+}
+
+/* Light-theme high-contrast safety */
+[data-theme="light"] .oo16-card,
+[data-theme="light"] .oo16-kpi,
+[data-theme="light"] #woComfortCard1516,
+[data-theme="light"] #woWindCtx1517,
+body.theme-light #woComfortCard1516,
+body.theme-light #woWindCtx1517 {
+  background: rgba(245, 250, 248, 0.94) !important;
+  color: #102422 !important;
+  border-color: rgba(16, 74, 65, 0.22) !important;
+}
+[data-theme="light"] #woComfortCard1516 .woc16-desc,
+[data-theme="light"] #woWindCtx1517 .wcx17-body,
+[data-theme="light"] #woComfortCard1516 .woc16-sub,
+[data-theme="light"] #woWindCtx1517 .wcx17-sub,
+[data-theme="light"] #woWindCtx1517 .wcx17-kicker,
+[data-theme="light"] #woComfortCard1516 .woc16-kicker,
+body.theme-light #woComfortCard1516 .woc16-desc,
+body.theme-light #woWindCtx1517 .wcx17-body {
+  color: #2c4a46 !important;
+}
+[data-theme="light"] #woComfortCard1516 .woc16-score,
+[data-theme="light"] #woWindCtx1517 .wcx17-dir,
+[data-theme="light"] #woWindCtx1517 .wcx17-title,
+body.theme-light #woComfortCard1516 .woc16-score,
+body.theme-light #woWindCtx1517 .wcx17-dir,
+body.theme-light #woWindCtx1517 .wcx17-title {
+  color: #0d2b27 !important;
+}
+[data-theme="light"] .oo16-bar,
+body.theme-light .oo16-bar {
+  background: rgba(244, 249, 248, 0.95) !important;
+  border-color: rgba(16, 74, 65, 0.24) !important;
+  box-shadow: 0 10px 26px rgba(16, 36, 34, 0.14) !important;
+}
+[data-theme="light"] .oo16-chip,
+body.theme-light .oo16-chip {
+  color: #133632 !important;
+  background: rgba(20, 120, 102, 0.1) !important;
+  border-color: rgba(20, 120, 102, 0.26) !important;
+}
+
+/* OLED / Midnight crispness */
+[data-theme="oled"] .oo16-card,
+[data-theme="oled"] #woComfortCard1516,
+[data-theme="oled"] #woWindCtx1517,
+[data-theme="oled"] .oo16-bar,
+[data-theme="midnight"] #woComfortCard1516,
+[data-theme="midnight"] #woWindCtx1517 {
+  background: #040606 !important;
+  border-color: rgba(111, 209, 184, 0.18) !important;
+}
+
+/* Desktop (1280-1440px+) breathing room */
+@media (min-width: 1100px) {
+  #woComfortCard1516, #woWindCtx1517 {
+    padding: 16px 20px;
+  }
+  .oo16-body {
+    max-width: 1060px;
+    padding: 22px 24px 36px;
+  }
+  .oo16-bar {
+    gap: 8px;
+    padding: 7px 11px;
+  }
+}
+
+/* Mobile (S23 Ultra 360-412px) crisp edge alignment */
+@media (max-width: 640px) {
+  .oo16-card, #woComfortCard1516, #woWindCtx1517 {
+    padding: 13px 14px;
+    border-radius: 14px;
+  }
+  .oo16-mhead {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .oo16-body {
+    padding: 12px 12px max(28px, calc(env(safe-area-inset-bottom) + 20px));
+  }
+  #statusRibbon1514 {
+    gap: 8px;
+  }
+}
+</style>
+
+<style id="v15110-forensic-mobile-css">
+/* OrnOps x WeatherOps v15.1.11 — Deep Forensic S23 Ultra (360-412px) Fix */
+
+/* 1. Safe Split Studio stacking (fix .split-grid-1514 class mismatch + z-index scale) */
+#splitStudio1514 {
+  z-index: 10350 !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+@media (max-width: 900px) {
+  .split-grid-1514 {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 1fr 1fr !important;
+  }
+  .split-grid-1514 iframe {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  .split-bar-1514 {
+    flex-wrap: wrap;
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)) !important;
+  }
+  .split-bar-1514 strong {
+    font-size: 12px !important;
+    white-space: normal !important;
+  }
+}
+
+/* 2. Mobile 360-640px deep anti-overflow & grid collapse */
+@media (max-width: 640px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+  /* Never allow flex/grid children to push past parent card width */
+  main, #work, section, article, .card, .bento, .oo16-card, .oo16-kpi, .wb16-card, .panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* Decorative orbs never widen viewport */
+  .orb, [class*="glow-orb"] {
+    max-width: 100vw !important;
+  }
+  /* Wrap long text, badges, ribbons, buttons & diagnostics cleanly */
+  h1, h2, h3, .rm-row-head, .woc16-title, .wcx17-title, #hapDiagLine1515, .status-ribbon, #statusRibbon1514 {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+  /* Compact readable body floor + 16px input floor */
+  body {
+    font-size: max(14px, 1em);
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* Quick bar fits neatly inside 360px with smooth touch scrolling & bottom safe-area */
+  #ooQuickBar1516 {
+    left: 10px !important;
+    right: 10px !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    bottom: max(10px, calc(env(safe-area-inset-bottom) + 8px)) !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  /* Scrollable wide calendar/timeline containers instead of page blow-out */
+  .cal-grid, .hatch-cal, .rcp-chart-box, .table-wrap, [class*="timeline-grid"] {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    max-width: 100% !important;
+  }
+  /* Keep top header compact & single/dual-line tidy on 360-384px */
+  #statusRibbon1514 > div {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  /* Collapse multi-column cards/stats nicely */
+  .oo16-grid, .wb16-main, .rm-grid, .kpi-grid, .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .bento-grid, .launcher-grid, .hub-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 3. Extra-narrow 360-384px Galaxy S23 / S23 Ultra compact polish */
+@media (max-width: 390px) {
+  .oo16-chip {
+    padding: 5px 9px !important;
+    font-size: 11px !important;
+  }
+  .oo16-btn, .oo16-tab {
+    padding: 7px 11px !important;
+    font-size: 12px !important;
+  }
+  .wb16-big {
+    font-size: clamp(32px, 11vw, 48px) !important;
+  }
+  .oo16-kval {
+    font-size: 20px !important;
+  }
+}
+</style>
+
+<style id="v15111-quickbar-fix">
+/* OrnOps x WeatherOps v15.1.11 — Quick Bar Flex-Shrink & Horizontal Scroll Fix */
+#ooQuickBar1516,
+.oo16-bar,
+.oo16-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  box-sizing: border-box !important;
+}
+#ooQuickBar1516::-webkit-scrollbar,
+.oo16-bar::-webkit-scrollbar,
+.oo16-tabs::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+#ooQuickBar1516 {
+  padding: 8px 12px !important;
+  background: rgba(8, 16, 19, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(111, 209, 184, 0.34) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58) !important;
+}
+#ooQuickBar1516 > *,
+.oo16-bar > *,
+.oo16-tabs > *,
+.oo16-chip,
+.oo16-tab {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 14px !important;
+  min-height: 38px !important;
+  line-height: 1.1 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+@media (max-width: 640px) {
+  #ooQuickBar1516 {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    max-width: calc(100vw - 20px) !important;
+    width: auto !important;
+    transform: none !important;
+  }
+  [data-tn-status],
+  [data-tn-day] {
+    font-size: clamp(1.15rem, 5vw, 1.55rem) !important;
+    line-height: 1.18 !important;
+  }
+}
+[data-theme="light"] #ooQuickBar1516,
+body.theme-light #ooQuickBar1516 {
+  background: rgba(244, 249, 248, 0.96) !important;
+  border-color: rgba(16, 74, 65, 0.28) !important;
+}
+</style>
+<link rel="stylesheet" href="./assets/horizon.css?v=17.0.0.22">
+<link rel="icon" type="image/svg+xml" href="./ornops/icon.svg">
 </head>
 <body>
   <canvas id="ambientDots" aria-hidden="true"></canvas>
@@ -835,7 +1176,7 @@ table {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M8 16h8"/></svg>
         </div>
         <div>
-          <div class="brand-title">OrnOps × WeatherOps · Suite Hub</div>
+          <div class="brand-title">OrnOps × WeatherOps · Horizon</div>
           <div class="brand-sub" id="melbClock">Buninyong, VIC · —</div>
         </div>
       </div>
@@ -857,10 +1198,56 @@ table {
         <button class="pill-btn" id="themeBtn" type="button">Dark</button>
       </div>
     </header>
+<section id="horizon" aria-label="Horizon workspace">
+ <div class="hz-top">
+  <div class="hz-brand"><div class="hz-symbol" aria-hidden="true">H</div><div><div class="hz-wordmark">HORIZON</div><div class="hz-subtitle">OrnOps × WeatherOps · v17.0.0.22</div></div></div>
+  <div class="hz-controls"><a class="hz-action primary" href="./vr/index.html">Enter Horizon XR ↗</a><button class="hz-action" type="button" data-hz-action="theme">Cycle theme</button><a class="hz-action" href="#statusRibbon1514">Full instruments ↓</a></div>
+ </div>
+ <div class="hz-tabs" role="tablist" aria-label="Workspace">
+  <button type="button" role="tab" class="hz-tab" id="hz-tab-command" aria-controls="hz-command" aria-selected="true" data-hz-tab="command">Command</button>
+  <button type="button" role="tab" class="hz-tab" id="hz-tab-nest" aria-controls="hz-nest" aria-selected="false" tabindex="-1" data-hz-tab="nest">Nest</button>
+  <button type="button" role="tab" class="hz-tab" id="hz-tab-weather" aria-controls="hz-weather" aria-selected="false" tabindex="-1" data-hz-tab="weather">Weather</button>
+  <button type="button" role="tab" class="hz-tab" id="hz-tab-research" aria-controls="hz-research" aria-selected="false" tabindex="-1" data-hz-tab="research">Research</button>
+ </div>
+ <div id="hz-command" class="hz-panel" role="tabpanel" aria-labelledby="hz-tab-command">
+  <div class="hz-hero">
+   <div class="hz-hero-copy"><div class="hz-kicker">Regional research workspace</div><h1>Project<br>Horizon</h1><p>Buninyong · Central Victoria<br>Bird behaviour, atmospheric conditions and field research in one workspace.</p><button type="button" class="hz-action primary" data-hz-open="nest">Open Nest Watch →</button></div>
+   <span class="hz-art-note">Reference artwork · not a live camera</span>
+  </div>
+  <div class="hz-grid">
+   <article class="hz-card"><div class="hz-meta">Nest intelligence</div><h2>Dusk &amp; Kestrel</h2><p>Common blackbirds · <i>Turdus merula</i></p><a class="hz-action" href="./ornops/index.html#overview">Open OrnOps →</a></article>
+   <article class="hz-card"><div class="hz-meta">Regional model · Open-Meteo</div><div class="hz-metric" data-hz-wx="temp">—</div><p data-hz-wx="status">Awaiting model data</p><button type="button" class="hz-action" data-hz-open="weather">Weather workspace →</button></article>
+   <article class="hz-card"><div class="hz-meta">Embedded field archive</div><div class="hz-metric">97 entries</div><p>Historical entries in this build; browser-only records may be additional.</p><a class="hz-action" href="./ornops/index.html#grandarchive151">Explore archive →</a></article>
+   <article class="hz-card"><div class="hz-meta">Deployment</div><h2>Local workspace</h2><p>Private ZIP release. The launcher lock is not server-side access control.</p><a class="hz-action" href="#pathsPanel" data-hz-action="paths">Workspace settings →</a></article>
+  </div>
+ </div>
+ <div id="hz-nest" class="hz-panel" role="tabpanel" aria-labelledby="hz-tab-nest" hidden>
+  <div class="hz-section-head"><div><div class="hz-kicker">OrnOps</div><h2>Nest intelligence</h2></div><a href="./ornops/index.html" class="hz-action primary">Open full OrnOps →</a></div>
+  <div class="hz-grid">
+   <article class="hz-card"><img class="hz-image" src="./assets/dusk.webp" alt="Reference artwork depicting a female blackbird sitting on a nest"><div class="hz-meta">Female · reference artwork</div><h2>Dusk</h2><p>Review observed nest attendance and breeding records in the original journal.</p><a class="hz-action" href="./ornops/index.html#observations">Observation records →</a></article>
+   <article class="hz-card"><div class="hz-meta">Male</div><h2>Kestrel</h2><p>Review recorded pair activity and feeding observations. No live behavioural detection is inferred here.</p><div class="hz-linklist"><a href="./ornops/index.html#pairfeed14412">Pair &amp; feed intelligence <span>→</span></a><a href="./ornops/index.html#birdid15">Bird ID laboratory <span>→</span></a><a href="./ornops/index.html#motion15">Motion laboratory <span>→</span></a></div></article>
+  </div>
+  <article class="hz-card"><h3>Breeding lifecycle</h3><p>Conceptual stages, not confirmed current status.</p><ol class="hz-timeline"><li>Nest construction</li><li>Egg laying</li><li>Incubation</li><li>Hatching</li><li>Nestlings</li><li>Fledging</li></ol><div class="hz-linklist"><a href="./ornops/index.html#hatchcam1513">Hatch Cam · local evidence <span>→</span></a><a href="./ornops/index.html#hatch14410">Hatch preparation <span>→</span></a><a href="./ornops/index.html#development">Egg development studio <span>→</span></a><a href="./ornops/index.html#fledge14414">Fledgling workspace <span>→</span></a></div></article>
+ </div>
+ <div id="hz-weather" class="hz-panel" role="tabpanel" aria-labelledby="hz-tab-weather" hidden>
+  <div class="hz-section-head"><div><div class="hz-kicker">WeatherOps · regional model</div><h2>Atmospheric command</h2></div><button type="button" class="hz-action" data-hz-action="refresh">Refresh model</button></div>
+  <p class="hz-note" data-hz-wx="status" role="status" aria-live="polite">Awaiting model data</p>
+  <div class="hz-grid four"><article class="hz-card"><div class="hz-meta">Temperature</div><div class="hz-metric" data-hz-wx="temp">—</div></article><article class="hz-card"><div class="hz-meta">Wind gust</div><div class="hz-metric" data-hz-wx="gust">—</div></article><article class="hz-card"><div class="hz-meta">Cloud cover</div><div class="hz-metric" data-hz-wx="cloud">—</div></article><article class="hz-card"><div class="hz-meta">Pressure</div><div class="hz-metric" data-hz-wx="pressure">—</div></article></div>
+  <div class="hz-grid"><article class="hz-card"><div class="hz-weather-art" aria-hidden="true"></div><h2>Cloud Dynamics Lab</h2><p>Open the existing interactive cloud and atmosphere simulation.</p><a class="hz-action" href="./weatherops/index.html#cloudlab">Enter cloud lab →</a></article><article class="hz-card"><h2>Weather instruments</h2><div class="hz-linklist"><a href="./weatherops/index.html#radar">Radar intelligence <span>→</span></a><a href="./weatherops/index.html#satellite">Satellite operations <span>→</span></a><a href="./weatherops/index.html#atmos">Atmospheric laboratory <span>→</span></a><a href="./weatherops/index.html#forecast">Forecast centre <span>→</span></a><a href="./weatherops/index.html#severe">Official warning access <span>→</span></a></div></article></div>
+  <p class="hz-note">Model guidance is not an official warning. Check official Australian emergency information via WeatherOps.</p>
+ </div>
+ <div id="hz-research" class="hz-panel" role="tabpanel" aria-labelledby="hz-tab-research" hidden>
+  <div class="hz-section-head"><div><div class="hz-kicker">Scientific workspaces</div><h2>Research &amp; evidence</h2></div><a class="hz-action primary" href="./ornops/index.html#ornithology1520">Open Evidence Observatory →</a></div>
+  <div class="hz-grid"><article class="hz-card"><div class="hz-meta">Preserved archive</div><div class="hz-metric">97 entries</div><p>Original embedded archive retained unchanged. Additional browser data is not counted here.</p><div class="hz-linklist"><a href="./ornops/index.html#grandarchive151">Grand archive <span>→</span></a><a href="./ornops/index.html#reports">Research reports <span>→</span></a><a href="./ornops/index.html#compare14">Evidence comparison <span>→</span></a></div></article><article class="hz-card"><h2>Analysis &amp; discovery</h2><div class="hz-linklist"><a href="./ornops/index.html#ornithology1520">Ornithological Intelligence <span>→</span></a><a href="./ornops/index.html#birds1521">Individual Bird Intelligence <span>→</span></a><a href="./ornops/index.html#brood1522">Breeding &amp; Brood Intelligence <span>→</span></a><a href="./ornops/index.html#analytics">Research analytics <span>→</span></a><a href="./ornops/index.html#almanac1526">Field almanac <span>→</span></a><a href="./ornops/index.html#sets13">Research collections <span>→</span></a><a href="./weatherops/index.html#skylog">Sky observation journal <span>→</span></a></div></article></div>
+  <article class="hz-card"><h3>Data assurance</h3><p>Keep the original archive and export browser-stored records before replacing an installation.</p><div class="hz-linklist"><a href="./ornops/index.html#integrity13">Notebook integrity <span>→</span></a><a href="./ornops/index.html#settings">Notebook settings &amp; backup <span>→</span></a><a href="./weatherops/index.html#system">WeatherOps system diagnostics <span>→</span></a></div></article>
+ </div>
+ <div class="hz-foot"><span>Mobile & Research · v17.0.0.22</span><span>Original instruments retained below</span></div>
+</section>
+
     <div id="statusRibbon1514" data-band="night" aria-label="Live Buninyong status ribbon">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <strong id="ribBand1514" style="color:#5eead4;">Night</strong>
-        <span id="ribNest1514">Day 6 · Hatch Window Jan 1–3</span>
+        <span id="ribNest1514">Day 7 · Hatch Window Jan 1–3</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span id="ribMoon1514">Full Moon · 99%</span>
@@ -918,10 +1305,10 @@ table {
         <div class="bento-sub-15261" id="bentoAlmSub">Full Moon · 99% lit · Sunrise 06:01</div>
       </a>
       <div class="bento-tile-15261" id="bentoQuickTile">
-        <div class="bento-kicker-15261"><span>Quick Jump</span><span>v15.1.8</span></div>
+        <div class="bento-kicker-15261"><span>Quick Jump</span><span>v17.0.0.22</span></div>
         <div class="bento-pills-15261">
           <a class="bento-pill-15261" href="ornops/index.html#almanac1526">Almanac</a>
-          <a class="bento-pill-15261" href="weatherops/index.html#aq">Air Quality</a>
+          <a class="bento-pill-15261" href="weatherops/index.html#air">Air Quality</a>
           <a class="bento-pill-15261" href="weatherops/index.html#radar">Radar Pro+</a>
           <a class="bento-pill-15261" href="ornops/index.html#motion15">Motion Lab</a>
         </div>
@@ -948,7 +1335,7 @@ table {
               <p class="card-sub">Dusk &amp; Kestrel · Nest #1 Command Deck</p>
             </div>
           </div>
-          <span class="ver">v15.1.8</span>
+          <span class="ver">v17.0.0.22</span>
         </div>
 
         <div class="hero-panel">
@@ -981,7 +1368,7 @@ table {
         <div class="cta-row">
           <a class="launch" id="ornopsLaunch" href="./ornops/index.html" data-app="OrnOps">Open OrnOps Nest Watch →</a>
           <div class="quick-row">
-            <a class="q-chip" data-app="OrnOps" data-sub="logs" href="./ornops/index.html#logs">Logs</a>
+            <a class="q-chip" data-app="OrnOps" data-sub="logs" href="./ornops/index.html#observations">Logs</a>
             <a class="q-chip" data-app="OrnOps" data-sub="tools" href="./ornops/index.html#tools">Tools</a>
             <a class="q-chip" data-app="OrnOps" data-sub="reports" href="./ornops/index.html#reports">Reports</a>
           </div>
@@ -1000,7 +1387,7 @@ table {
               <p class="card-sub">Project Atmosphere · Buninyong, VIC</p>
             </div>
           </div>
-          <span class="ver">v1.2</span>
+          <span class="ver">v1.3</span>
         </div>
 
         <div class="hero-panel">
@@ -1058,19 +1445,19 @@ table {
     
     <details id="suiteRoadmap15131" class="bento-tile-15261" style="padding:0;cursor:default;">
       <summary>
-        <span>Roadmap · v15.1.8 → v15.2</span>
-        <span style="display:inline-flex;align-items:center;gap:8px;"><span class="rm-badge-15131">13 Shipped · Live QA</span><span aria-hidden="true">▾</span></span>
+        <span>Roadmap · v15.1.11 → v15.2</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;"><span class="rm-badge-15131">16 Shipped · Quick Bar Fixed</span><span aria-hidden="true">▾</span></span>
       </summary>
       <div class="rm-body-15131">
         <div>
-          <div class="rm-col-title-15131">Shipped (v15.1.8 — Latest)</div>
-          <ul class="rm-list-15131"><li><strong>v15.1.8 — Phase 1 Hatch Week Polish:</strong> Plain-English Wind Context Card, Pre-Hatch Readiness Checklist, One-Tap Daily Snapshot Card, Low-Light Frame Enhancer, and opt-in 2–5 kHz Pip Audio Highlighter.</li>
-<li><strong>v15.1.8 — Boxing Day &amp; Hatch Week Pack:</strong> Dec 25–26 Nest #1 log update (Day 5/6), Bedside Wallboard Mode, Disturbance &amp; Return-Time Tracker, Nest Comfort Index, Hands-Free Voice Log, Hatch Week Scrub Timeline, One-Click JSON/CSV/Print Backup.</li>
-<li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.8</span><span>Live Hatch Cam — split pip-watch, night-vision/loupe, 8-event AEDT auto-stamp log, check-in timer</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.2</span><span>Cursor Aura v3 unified across all 3 apps (Off / Soft / Strong)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.1</span><span>Zero-Bug QA Patch (#woMobSettingsBtn, Grand Archive timestamp fix, 14/14 Smart Search, Midnight chip)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1</span><span>Grand Archive (97 entries), Fire & Smoke+, Catchments+, Smart Search (Ctrl+K/⌘K), Offline Cache & Readiness</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.26.1</span><span>Obsidian Glass × Spatial Bento + OLED Midnight theme revamp</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.26</span><span>Field Almanac (Buninyong NOAA daylight curve, Southern Hemisphere lunar calendar, Hatch calendar)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.25.6</span><span>Multi-pattern Haptics (SuiteHaptics) & Feel/Chime profiles</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.25.1–.2</span><span>Live Open-Meteo Air Quality, Hydrology Centre & Fire Weather (0 "NOT INTEGRATED" cards)</span></li></ul>
+          <div class="rm-col-title-15131">Shipped (v17.0.0.22 — Mobile & Research)</div>
+          <ul class="rm-list-15131"><li><strong>v17.0.0.22 — Horizon XR:</strong> Immersive WebXR operations room.</li><li><strong>v16.0.7 — Update assurance:</strong> Versioned update helper, installed-versus-hosted version diagnostics and improved draft handling.</li><li><strong>v16.0.6 — Haptic feedback:</strong> Shared trusted-tap vibrations, synchronized controls and test diagnostics.</li><li><strong>v16.0.5 — Automatic app updates:</strong> Foreground release checks, safe PWA activation and WeatherOps edge-swipe navigation.</li><li><strong>v16.0.4 — Sidebar organisation:</strong> OrnOps favourites-style primary navigation, six collapsible groups, search, and accessible active state.</li><li><strong>v16.0.3 — Touch navigation:</strong> OrnOps left-edge open and swipe-left close, with desktop layout preserved.</li><li><strong>v16.0.2 — Clean mobile header:</strong> Removed the dashboard navigation strip and moved Menu to the right of the OrnOps brand.</li><li><strong>v16.0.1 — Mobile drawer repair:</strong> Dedicated OrnOps Menu and independent drawer controls.</li><li><strong>v16.0.0 — Mobile &amp; Research:</strong> Full-width phone columns, repaired WeatherOps aviation panel placement, individual and brood evidence views.</li><li><strong>v15.2.0 — Ornithological Intelligence:</strong> Evidence Observatory, observation filtering, metadata review and species catalogue.</li><li><strong>v15.1.13 — Horizon Foundation:</strong> Unified Command, Nest, Weather and Research workspaces; original instruments retained.</li><li><strong>v15.1.12 — Engineering Assurance:</strong> Navigation, cache isolation, storage safety and privacy notices. Browser verification pending.</li><li><strong>v15.1.11 — Phase 1 Hatch Week Polish:</strong> Plain-English Wind Context Card, Pre-Hatch Readiness Checklist, One-Tap Daily Snapshot Card, Low-Light Frame Enhancer, and opt-in 2–5 kHz Pip Audio Highlighter.</li>
+<li><strong>v15.1.11 — Boxing Day &amp; Hatch Week Pack:</strong> Dec 25–26 Nest #1 log update (Day 5/6), Bedside Wallboard Mode, Disturbance &amp; Return-Time Tracker, Nest Comfort Index, Hands-Free Voice Log, Hatch Week Scrub Timeline, One-Click JSON/CSV/Print Backup.</li>
+<li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.11</span><span>Live Hatch Cam — split pip-watch, night-vision/loupe, 8-event AEDT auto-stamp log, check-in timer</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.2</span><span>Cursor Aura v3 unified across all 3 apps (Off / Soft / Strong)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.1</span><span>Zero-Bug QA Patch (#woMobSettingsBtn, Grand Archive timestamp fix, 14/14 Smart Search, Midnight chip)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1</span><span>Grand Archive (97 entries), Fire & Smoke+, Catchments+, Smart Search (Ctrl+K/⌘K), Offline Cache & Readiness</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.26.1</span><span>Obsidian Glass × Spatial Bento + OLED Midnight theme revamp</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.26</span><span>Field Almanac (Buninyong NOAA daylight curve, Southern Hemisphere lunar calendar, Hatch calendar)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.25.6</span><span>Multi-pattern Haptics (SuiteHaptics) & Feel/Chime profiles</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.25.1–.2</span><span>Live Open-Meteo Air Quality, Hydrology Centre & Fire Weather (0 "NOT INTEGRATED" cards)</span></li></ul>
         </div>
         <div>
           <div class="rm-col-title-15131" style="color:#fbbf24;">Up Next (Road to v15.2 · Hatch &amp; Fledge)</div>
-          <ul class="rm-list-15131"><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.8</span><span>Atmosphere &amp; Immersion Pack (Atmos FX, Status Ribbon, Split Studio, Sky Dome, Ambient Mixer)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.8</span><span>Featured Nest Clips gallery + Android Haptics v2 fix (stronger durations, diagnostics, 80ms test)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 next">v15.1.8</span><span>Offline Maps+ (Cached Buninyong ridge & radar tiles)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 next">v15.1.8</span><span>Season Export (Printable PDF/HTML nest keepsake)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 next">v15.2</span><span>Fledge Edition (First-flight tracker, stats & full polish)</span></li></ul>
+          <ul class="rm-list-15131"><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.11</span><span>Atmosphere &amp; Immersion Pack (Atmos FX, Status Ribbon, Split Studio, Sky Dome, Ambient Mixer)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.11</span><span>Featured Nest Clips gallery + Android Haptics v2 fix (stronger durations, diagnostics, 80ms test)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 next">v15.1.11</span><span>Offline Maps+ (Cached Buninyong ridge & radar tiles)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 next">v15.1.11</span><span>Season Export (Printable PDF/HTML nest keepsake)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 next">v15.2</span><span>Fledge Edition (First-flight tracker, stats & full polish)</span></li></ul>
         </div>
       </div>
     </details>
@@ -1144,7 +1531,7 @@ table {
         </div>
         <div>
           <div class="auth-title" id="authHeading">Create Suite Hub Account</div>
-          <div class="auth-sub" id="authSub">Set up a local username and passcode for this device.</div>
+          <div class="auth-sub" id="authSub">Set up a local username and unique local passcode. This is not an account or access-control boundary.</div>
         </div>
       </div>
       <form id="authForm" autocomplete="off">
@@ -1177,7 +1564,7 @@ table {
           <button class="pill-btn" id="authResetConfirm" type="button" style="color:#f7a29b;border-color:rgba(247,162,155,0.45);">Reset account</button>
         </div>
       </div>
-      <div class="auth-foot">Local device lock only · Not server-side security</div>
+      <div class="auth-foot">Local device lock only · Direct app pages are not authenticated. Use private hosting or loopback only.</div>
     </div>
   </div>
 
@@ -1272,7 +1659,7 @@ table {
       saveState();
     }
     function applyPerf(mode) {
-      const m = mode === 'saver' ? 'saver' : 'standard';
+      const m = ['saver','1','true'].includes(mode) ? 'saver' : 'standard';
       document.documentElement.setAttribute('data-perf', m);
       safeStorage.set('suitehub_perf_v1', m);
       const pb = $('perfBtn');
@@ -1409,7 +1796,11 @@ table {
       return { level: 'Low', cls: 'badge' };
     }
 
+    let horizonWxSequence=0;
+    function publishHorizonWeather(value){window.horizonWeatherState=value;window.dispatchEvent(new Event('horizon:weather'));}
     async function loadWeather() {
+      const request=++horizonWxSequence;
+      publishHorizonWeather({status:'loading'});
       $('wxCond').textContent = 'Refreshing Open-Meteo…';
       const url = 'https://api.open-meteo.com/v1/forecast?latitude=-37.651&longitude=143.884'
         + '&current=temperature_2m,apparent_temperature,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m'
@@ -1420,6 +1811,8 @@ table {
         const j = await res.json();
         const c = j && j.current, h = j && j.hourly;
         if (!c) throw new Error('Empty');
+        if(request!==horizonWxSequence)return;
+        publishHorizonWeather({status:'received',retrieved:Date.now(),valid:typeof c.time==='string'?c.time:'',temp:c.temperature_2m,gust:c.wind_gusts_10m,cloud:c.cloud_cover,pressure:c.pressure_msl});
         const cond = WMO[Number(c.weather_code)] || 'Variable';
         const dir = degCompass(c.wind_direction_10m);
         const hw = computeHeatWatch(c);
@@ -1445,11 +1838,16 @@ table {
         }
         lastWeatherNote = `Buninyong · ${Math.round(Number(c.temperature_2m))}°C, ${dir} ${Math.round(Number(c.wind_speed_10m))} km/h (gusts ${Math.round(Number(c.wind_gusts_10m))}), ${Math.round(Number(c.pressure_msl))} hPa, Cloud ${Math.round(Number(c.cloud_cover))}% · Heat Watch: ${hw.level}`;
       } catch (e) {
+        if(request!==horizonWxSequence)return;
+        publishHorizonWeather({status:'offline'});
         $('wxTemp').textContent = 'Offline';
         $('wxCond').textContent = 'Live snapshot unavailable';
         $('wxFeels').textContent = 'Tap Refresh when connected';
-        $('sparkLabel').textContent = 'Offline placeholder curve';
-        renderSparkline([14, 15, 16, 18, 19, 20, 19, 17, 16, 15, 14, 13], true);
+        $('sparkLabel').textContent = 'No model curve available';
+        $('wxSpark').replaceChildren();
+        ['wxWind','wxPres','wxCloud','wxRain'].forEach(id=>$(id).textContent='—');
+        $('topHeatBadge').textContent='Heat Watch: Unknown';
+        lastWeatherNote='Buninyong model data unavailable';
       }
     }
 
@@ -1580,9 +1978,13 @@ table {
         const hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         if (aura && hasFinePointer) {
           let tx = -999, ty = -999, cx = -999, cy = -999, active = false, auraRaf = 0;
-          const moveAura = () => {
-            cx += (tx - cx) * 0.12;
-            cy += (ty - cy) * 0.12;
+          let lastAuraTs = 0;
+          const moveAura = (ts=0) => {
+            const dt = lastAuraTs ? Math.min(0.05, Math.max(0.001, (ts - lastAuraTs) / 1000)) : 1/60;
+            lastAuraTs = ts;
+            const k = 1 - Math.pow(1 - 0.12, dt * 60);
+            cx += (tx - cx) * k;
+            cy += (ty - cy) * k;
             aura.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
             if (Math.abs(tx - cx) > 0.35 || Math.abs(ty - cy) > 0.35 || active) {
               auraRaf = requestAnimationFrame(moveAura);
@@ -1724,8 +2126,8 @@ table {
       const isCreate = authModalMode === 'create';
       $('authHeading').textContent = isCreate ? 'Create Suite Hub Account' : 'Sign in to Suite Hub';
       $('authSub').textContent = isCreate
-        ? 'Set up a local username and passcode for this device.'
-        : 'Enter your local username and passcode to unlock.';
+        ? 'Set up a local username and unique local passcode. This is not an account or access-control boundary.'
+        : 'Enter your local username and passcode to unlock the launcher only.';
       $('authConfirmWrap').style.display = isCreate ? 'block' : 'none';
       $('authSubmitBtn').textContent = isCreate ? 'Create account' : 'Sign in';
       $('authForgotWrap').style.display = isCreate ? 'none' : 'flex';
@@ -1965,10 +2367,10 @@ table {
     bar.id = 'v1520QaBar';
     bar.className = 'v1520-bar';
     bar.setAttribute('role','region');
-    bar.setAttribute('aria-label','Suite v15.1.8 QA status and layout presets');
+    bar.setAttribute('aria-label','Suite v17.0.0.22 build status and layout presets');
     const swStatus = ('serviceWorker' in navigator) ? 'SW ready' : 'Offline HTML';
     bar.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">'
-      + '<span class="v1520-badge" aria-label="Zero-error QA badge">✓ Zero-Error QA · v15.1.8</span>'
+      + '<span class="v1520-badge" aria-label="Ornithological Intelligence release">Mobile & Research · v17.0.0.22</span>'
       + '<span id="v1520Stats">Storage: ' + calcStorageKB() + ' KB · ' + swStatus + '</span>'
       + '</div>'
       + '<div style="display:flex;gap:6px;align-items:center;" aria-label="Custom layout presets">'
@@ -1996,15 +2398,17 @@ table {
   const HAP_PROF_KEY = 'suitehub_haptic_profile_v1';
   const HAP_QUIET_MUTE_KEY = 'suitehub_haptics_quiet_mute_v1';
   const SFX_PROF_KEY = 'suitehub_sfx_profile_v1';
-  let lastDetent = 0;
+  let lastDetent = -Infinity;
+  let lastPulse = -Infinity;
+  let sessionEnabled = null, sessionProfile = null;
   let lastResult = 'idle';
 
-  // Tuned v15.1.8 durations so Android linear/ERM motors actually feel every pulse
+  // Tuned v15.1.11 durations so Android linear/ERM motors actually feel every pulse
   const PATTERNS = {
     off:     { tap:0, nav:0, toggle:0, detent:0, success:0, warning:0, error:0, milestone:0 },
-    soft:    { tap:18, nav:18, toggle:22, detent:12, success:[20,38,26], warning:[26,45,26], error:[32,42,32], milestone:[20,30,22,30,34] },
-    crisp:   { tap:28, nav:30, toggle:34, detent:16, success:[28,36,42], warning:[38,44,38], error:[46,42,38], milestone:[28,30,32,30,48] },
-    dynamic: { tap:30, nav:34, toggle:[26,30,38], detent:18, success:[32,36,52], warning:[42,48,34,48,46], error:[55,44,40], milestone:[32,30,42,30,55] },
+    soft:    { tap:25, nav:30, toggle:32, detent:20, success:[20,38,26], warning:[26,45,26], error:[32,42,32], milestone:[20,30,22,30,34] },
+    crisp:   { tap:38, nav:42, toggle:44, detent:24, success:[28,36,42], warning:[38,44,38], error:[46,42,38], milestone:[28,30,32,30,48] },
+    dynamic: { tap:45, nav:50, toggle:[30,30,40], detent:26, success:[32,36,52], warning:[42,48,34,48,46], error:[55,44,40], milestone:[32,30,42,30,55] },
     pulse:   { tap:[45,30,45], nav:[50,30,50], toggle:[55,34,62], detent:22, success:[52,38,72], warning:[60,48,60,48,60], error:[72,48,72], milestone:[50,35,62,35,75] }
   };
   const SFX_PROFILES = {
@@ -2018,7 +2422,7 @@ table {
     return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
   }
   function isReduced(){
-    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    try { return !!(window.__woSfx?.isReducedMotion?.() || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)); }
     catch(e){ return false; }
   }
   function isQuietMuteOn(){
@@ -2031,30 +2435,25 @@ table {
     } catch(e){ return false; }
   }
   function isEnabled(){
-    try {
-      const v = localStorage.getItem(HAP_ON_KEY);
-      if (v === '0' || v === 'false') return false;
-      return true;
-    } catch(e){ return true; }
+    if(sessionEnabled!==null)return sessionEnabled;
+    try { const v=localStorage.getItem(HAP_ON_KEY); return v!=='0'&&v!=='false'; } catch(e){return true;}
   }
   function setEnabled(on){
-    try { localStorage.setItem(HAP_ON_KEY, on ? '1' : '0'); } catch(e){}
+    sessionEnabled=!!on;
+    try {localStorage.setItem(HAP_ON_KEY,on?'1':'0');sessionEnabled=null;}catch(e){}
+    if(on&&getProfile()==='off'){sessionProfile='dynamic';try{localStorage.setItem(HAP_PROF_KEY,'dynamic');sessionProfile=null;}catch(e){}}
     updateDiagUI();
   }
   function getProfile(){
-    try {
-      const v = localStorage.getItem(HAP_PROF_KEY);
-      if (v && PATTERNS[v]) return v;
-    } catch(e){}
+    if(sessionProfile!==null)return sessionProfile;
+    try{const v=localStorage.getItem(HAP_PROF_KEY);if(v&&Object.hasOwn(PATTERNS,v))return v;}catch(e){}
     return 'dynamic';
   }
   function setProfile(p){
-    const key = PATTERNS[p] ? p : 'dynamic';
-    try { localStorage.setItem(HAP_PROF_KEY, key); } catch(e){}
-    if (key === 'off') setEnabled(false);
-    else if (!isEnabled()) setEnabled(true);
-    updateDiagUI();
-    return key;
+    const key=Object.hasOwn(PATTERNS,p)?p:'dynamic';
+    sessionProfile=key;try{localStorage.setItem(HAP_PROF_KEY,key);sessionProfile=null;}catch(e){}
+    if(key==='off')setEnabled(false);else if(!isEnabled())setEnabled(true);
+    updateDiagUI();return key;
   }
   function getSfxProfile(){
     try {
@@ -2069,69 +2468,70 @@ table {
     return key;
   }
   function getDiagnostics(){
-    const api = isSupported() ? 'Supported' : 'Not supported (iOS/Safari)';
-    const enabled = isEnabled() && getProfile() !== 'off';
-    return { api, enabled, profile: getProfile(), quietMute: isQuietMuteOn(), quietNow: isQuietNow(), lastResult };
+    return {api:isSupported()?'Exposed by browser (hardware not verified)':'Unavailable in this browser',
+      enabled:isEnabled()&&getProfile()!=='off',profile:getProfile(),quietMute:isQuietMuteOn(),quietNow:isQuietNow(),
+      reduced:isReduced(),visible:document.visibilityState!=='hidden',
+      activated:navigator.userActivation?.hasBeenActive??null,lastResult};
   }
   function updateDiagUI(){
-    try {
-      const el = document.getElementById('hapDiagLine1515');
-      if (!el) return;
-      const d = getDiagnostics();
-      el.textContent = 'API: ' + d.api + ' · Enabled: ' + (d.enabled ? 'Yes' : 'No') + ' · Profile: ' + d.profile + ' · Last: ' + d.lastResult;
-    } catch(e){}
+    try{
+      const d=getDiagnostics();
+      const text='API: '+d.api+' · Haptics: '+(d.enabled?'On':'Off')+' · Profile: '+d.profile+' · Reduced motion: '+(d.reduced?'On':'Off')+' · Quiet mute: '+(d.quietMute&&d.quietNow?'Active':'Not active')+' · '+d.lastResult;
+      document.querySelectorAll('#hapDiagLine1515,[data-hap-diag1606]').forEach(el=>{el.textContent=text;});
+    }catch(e){}
   }
-  function trigger(eventKind, force){
-    const kind = eventKind || 'tap';
-    if (!isSupported()) { lastResult = 'blocked(unsupported)'; updateDiagUI(); return false; }
-    if (!force) {
-      if (!isEnabled()) { lastResult = 'blocked(disabled)'; updateDiagUI(); return false; }
-      if (getProfile() === 'off') { lastResult = 'blocked(profile-off)'; updateDiagUI(); return false; }
-      if (isReduced()) { lastResult = 'blocked(reduced-motion)'; updateDiagUI(); return false; }
-      if (isQuietMuteOn() && isQuietNow()) { lastResult = 'blocked(quiet-hours)'; updateDiagUI(); return false; }
+  function result(message){lastResult=message;updateDiagUI();return false;}
+  function requestPattern(pat,force=false){
+    if(!isSupported())return result('Unavailable: browser exposes no vibration API');
+    if(document.visibilityState==='hidden')return result('Paused: app is not visible');
+    if(navigator.userActivation?.hasBeenActive===false)return result('Tap a control to activate vibration');
+    if(!force){
+      if(!isEnabled()||getProfile()==='off')return result('Haptics are off');
+      if(isReduced())return result('Muted by reduced-motion preference');
+      if(isQuietMuteOn()&&isQuietNow())return result('Muted during quiet hours');
+      if(Date.now()-lastPulse<100)return false;
     }
-    if (kind === 'detent'){
-      const now = Date.now();
-      if (now - lastDetent < 80) return false;
-      lastDetent = now;
-    }
-    const prof = getProfile();
-    const table = PATTERNS[prof === 'off' ? 'dynamic' : prof] || PATTERNS.dynamic;
-    const pat = table[kind] != null ? table[kind] : table.tap;
-    if (!pat) return false;
-    try {
-      const ok = navigator.vibrate(pat);
-      lastResult = ok ? ('vibrated(' + (Array.isArray(pat) ? pat.join(',') : pat) + 'ms)') : 'blocked(browser-rejected)';
-      updateDiagUI();
-      return !!ok;
-    } catch(e){
-      lastResult = 'blocked(error)';
-      updateDiagUI();
-      return false;
-    }
+    try{
+      const ok=navigator.vibrate(pat);
+      if(!ok)return result('Request rejected by browser');
+      lastPulse=Date.now();lastResult='Request accepted ('+(Array.isArray(pat)?pat.join(', '):pat)+' ms) — feel on device to verify';
+      updateDiagUI();return true;
+    }catch(e){return result('Vibration request failed');}
   }
-  function testStrongBuzz(){
-    if (!isSupported()) { lastResult = 'blocked(unsupported)'; updateDiagUI(); return false; }
-    try {
-      const ok = navigator.vibrate(80);
-      lastResult = ok ? 'vibrated(80ms)' : 'blocked(browser-rejected)';
-      updateDiagUI();
-      return !!ok;
-    } catch(e){
-      lastResult = 'blocked(error)';
-      updateDiagUI();
-      return false;
-    }
+  function trigger(eventKind,force){
+    const kind=eventKind||'tap';
+    if(kind==='detent'&&Date.now()-lastDetent<150)return false;
+    if(kind==='detent')lastDetent=Date.now();
+    const prof=getProfile(),table=PATTERNS[prof==='off'?'dynamic':prof]||PATTERNS.dynamic;
+    return requestPattern(Object.hasOwn(table,kind)?table[kind]:table.tap,!!force);
   }
+  function testStrongBuzz(){return requestPattern(100,true);}
   function getPattern(prof, kind){
     const t = PATTERNS[prof] || PATTERNS.dynamic;
     return t[kind] != null ? t[kind] : 0;
   }
-  if (typeof document !== 'undefined' && document.addEventListener) {
-    document.addEventListener('click', function(e){
-      const b = e.target && e.target.closest ? e.target.closest('#hapStrongBuzzBtn1515') : null;
-      if (b) testStrongBuzz();
-    });
+  // Click capture runs after touch activation and before direct menu handlers stop propagation.
+  // No pointerdown vibration: drags, scrolling and synthetic clicks do not buzz.
+  if(typeof document!=='undefined'&&document.addEventListener){
+    document.addEventListener('click',function(e){
+      if(e.isTrusted!==true)return;
+      const b=e.target?.closest?.('button,a,summary,[role="button"],[role="tab"]');
+      if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return;
+      if(b.matches('#hapStrongBuzzBtn1515,[data-hap-test1606]')){testStrongBuzz();return;}
+      if(b.matches('[data-orn-hp],[data-orn-tp],[data-wo-hprof],[data-wo-testpat],#sfxTestChimeBtn'))return;
+      const action=b.getAttribute('data-action');
+      const k=action==='go'||action==='menu'||b.matches('a,.navbtn,.nav-btn,[data-nav],#mobileMenu1601,#menuBtn')?'nav':b.matches('summary,[role="tab"],[aria-pressed]')?'toggle':'tap';
+      trigger(k);
+    },true);
+    document.addEventListener('change',function(e){
+      if(e.isTrusted!==true)return;
+      const t=e.target;if(!t?.matches?.('input[type="checkbox"],input[type="radio"],select'))return;
+      if(t.matches('#ornHapEn,#woSetHaptics'))return; // explicit setting handlers own the feedback
+      trigger('toggle');
+    },true);
+    document.addEventListener('input',function(e){if(e.isTrusted===true&&e.target?.matches?.('input[type="range"]'))trigger('detent');},true);
+    document.addEventListener('visibilitychange',updateDiagUI);
+    window.addEventListener('storage',e=>{if([HAP_ON_KEY,HAP_PROF_KEY,HAP_QUIET_MUTE_KEY].includes(e.key)){sessionEnabled=null;sessionProfile=null;updateDiagUI();}});
   }
   window.SuiteHaptics = {
     isSupported, isEnabled, setEnabled, getProfile, setProfile, getSfxProfile, setSfxProfile,
@@ -2397,6 +2797,9 @@ html[data-theme="oled"] .cmd-box-151 { background: #020405; border-color: rgba(9
     { title: 'Saved Evidence', group: 'OrnOps', keys: 'saved evidence collection', app: 'ornops', route: 'collection' },
     { title: 'Evidence Comparison', group: 'OrnOps', keys: 'compare evidence', app: 'ornops', route: 'compare14' },
     { title: 'Research Collections', group: 'OrnOps', keys: 'research collections sets', app: 'ornops', route: 'sets13' },
+    { title: 'Individual Bird Intelligence', group: 'OrnOps', keys: 'horizon research individual bird intelligence', app: 'ornops', route: 'birds1521' },
+    { title: 'Breeding and Brood Intelligence', group: 'OrnOps', keys: 'horizon research breeding and brood intelligence', app: 'ornops', route: 'brood1522' },
+    { title: 'Ornithological Intelligence', group: 'OrnOps', keys: 'evidence observatory species behaviour confidence documentation', app: 'ornops', route: 'ornithology1520' },
     { title: 'Research Intelligence', group: 'OrnOps', keys: 'intelligence research', app: 'ornops', route: 'intelligence143' },
     { title: 'Reports', group: 'OrnOps', keys: 'reports export', app: 'ornops', route: 'reports' },
     { title: 'Analytics', group: 'OrnOps', keys: 'analytics stats', app: 'ornops', route: 'analytics' },
@@ -2553,7 +2956,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
 }
 </style>
 <script id="v1512-cursor-aura-v3">
-/* Cursor aura v3 (v15.1.8 unified) — layered 3D glow behind UI, Obsidian Glass panels catch the light. Settings: Off/Soft/Strong */
+/* Cursor aura v3 (v15.1.11 unified) — layered 3D glow behind UI, Obsidian Glass panels catch the light. Settings: Off/Soft/Strong */
 (function(){
   try {
     var KEY = 'suitehub_aura_v1';
@@ -2586,7 +2989,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
     function enabled(){
       var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      return getMode() !== 'off' && !coarse && !reduced;
+      var cl = (document.documentElement && document.documentElement.getAttribute('data-cursor-layer')) || 'soft'; return getMode() !== 'off' && cl !== 'off' && !coarse && !reduced;
     }
     function apply(){
       if (!enabled()) {
@@ -2602,7 +3005,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
       core.style.width = core.style.height = Math.round(size*0.45) + 'px';
       halo.style.background = 'radial-gradient(circle,rgba(94,234,212,' + (strong?'.32':'.20') + ') 0%,rgba(45,212,191,' + (strong?'.14':'.08') + ') 38%,transparent 68%)';
       core.style.background = 'radial-gradient(circle,rgba(163,240,224,' + (strong?'.28':'.17') + ') 0%,transparent 62%)';
-      if (shown) halo.style.opacity = core.style.opacity = '1';
+      if (shown) { var _cl = (document.documentElement && document.documentElement.getAttribute('data-cursor-layer')) || 'soft'; var _oled = document.documentElement && document.documentElement.getAttribute('data-theme') === 'oled'; var _op = _cl === 'over' ? '0.58' : (_cl === 'behind' ? (_oled ? '0.52' : '0.42') : (_oled ? '0.26' : '0.24')); halo.style.opacity = core.style.opacity = _op; }
     }
     var glowing = [];
     function clearPanelGlow(){
@@ -2637,7 +3040,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
       tx = e.clientX; ty = e.clientY;
       if (!shown && enabled()) {
         shown = true;
-        halo.style.opacity = core.style.opacity = '1';
+        var _cl2 = (document.documentElement && document.documentElement.getAttribute('data-cursor-layer')) || 'soft'; var _oled2 = document.documentElement && document.documentElement.getAttribute('data-theme') === 'oled'; halo.style.opacity = core.style.opacity = _cl2 === 'over' ? '0.58' : (_cl2 === 'behind' ? (_oled2 ? '0.52' : '0.42') : (_oled2 ? '0.26' : '0.24'));
       }
     }
     if (typeof addEventListener === 'function') {
@@ -2652,16 +3055,23 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
       });
     }
     if (typeof requestAnimationFrame === 'function') {
-      (function loop(){
-        x += (tx - x) * 0.14; y += (ty - y) * 0.14;
-        hx += (tx - hx) * 0.045; hy += (ty - hy) * 0.045;
-        var vel = Math.min(1, Math.hypot(tx-x, ty-y) / 160);
-        var scale = 1 + vel * 0.18;
-        core.style.transform = 'translate(' + (x - size*0.225) + 'px,' + (y - size*0.225) + 'px) scale(' + scale.toFixed(3) + ')';
-        halo.style.transform = 'translate(' + (hx - size/2) + 'px,' + (hy - size/2) + 'px) scale(' + (1 + vel*0.3).toFixed(3) + ')';
-        panelGlow();
+      var _lastHaloTs = 0;
+      (function loop(ts){
+        var _dt = _lastHaloTs ? Math.min(0.05, Math.max(0.001, (ts - _lastHaloTs) / 1000)) : (1/60);
+        _lastHaloTs = ts || 0;
+        if (!window.SuiteRefresh || window.SuiteRefresh.shouldDrawFrame(ts || 0)) {
+          var _k1 = 1 - Math.pow(1 - 0.14, _dt * 60);
+          var _k2 = 1 - Math.pow(1 - 0.045, _dt * 60);
+          x += (tx - x) * _k1; y += (ty - y) * _k1;
+          hx += (tx - hx) * _k2; hy += (ty - hy) * _k2;
+          var vel = Math.min(1, Math.hypot(tx-x, ty-y) / 160);
+          var scale = 1 + vel * 0.45;
+          core.style.transform = 'translate3d(' + (x - size*0.225).toFixed(2) + 'px,' + (y - size*0.225).toFixed(2) + 'px,0) scale(' + scale.toFixed(3) + ')';
+          halo.style.transform = 'translate3d(' + (hx - size/2).toFixed(2) + 'px,' + (hy - size/2).toFixed(2) + 'px,0) scale(' + (1 + vel*0.3).toFixed(3) + ')';
+          panelGlow();
+        }
         requestAnimationFrame(loop);
-      })();
+      })(0);
     }
     function syncControls(){
       var mode = getMode();
@@ -2688,7 +3098,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
     if (window.addEventListener) {
       window.addEventListener('storage', function(e){ if (e.key === KEY) { apply(); syncControls(); } });
     }
-    window.SuiteAuraV3 = { getMode: getMode, setMode: setMode, isEnabled: enabled, triggerMove: onMove, isShown: function(){ return shown; } };
+    window.SuiteAuraV3 = { getMode: getMode, setMode: setMode, apply: apply, isEnabled: enabled, triggerMove: onMove, isShown: function(){ return shown; } };
     apply();
     syncControls();
   } catch(e) {}
@@ -2712,7 +3122,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
   function getEnabled(){
     try {
       if (localStorage.getItem(KEY) === '0') return false;
-      if (localStorage.getItem('suitehub_perf_v1') === '1') return false;
+      if (['saver','1','true'].includes(localStorage.getItem('suitehub_perf_v1'))) return false;
       if (document.documentElement.getAttribute('data-theme') === 'oled') return false;
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     } catch(_){}
@@ -3076,13 +3486,13 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
 </style>
 <div id="wallboard1516" role="dialog" aria-modal="true" aria-label="Bedside Wallboard Mode">
   <div class="wb16-top">
-    <div class="wb16-brand">OrnOps × WeatherOps · Bedside OLED · v15.1.8</div>
+    <div class="wb16-brand">OrnOps × WeatherOps · Bedside OLED · v17.0.0.22</div>
     <button type="button" class="wb16-exit" id="wb16Exit">Exit</button>
   </div>
   <div class="wb16-main">
     <div class="wb16-card">
       <div class="wb16-lbl">Nest #1 Incubation · Buninyong</div>
-      <div class="wb16-big" id="wb16Day">Day 6</div>
+      <div class="wb16-big" id="wb16Day">Day 7</div>
       <div class="wb16-sub" id="wb16DaySub">of 12 · 3 smooth intact eggs · Hatch Jan 1–3, 2027</div>
     </div>
     <div class="wb16-card">
@@ -3288,5 +3698,59 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
 })();
 </script>
 
+<script id="horizon-interface-v15113">
+(function(){
+ 'use strict';
+ const shell=document.getElementById('horizon');if(!shell)return;
+ const tabs=[...shell.querySelectorAll('[data-hz-tab]')], known=tabs.map(b=>b.dataset.hzTab);
+ function selectTab(name,focus){
+  if(!known.includes(name))return false;
+  for(const b of tabs){const active=b.dataset.hzTab===name;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!active;if(active&&focus)b.focus();}
+  return true;
+ }
+ function readHash(){const hash=location.hash.slice(1);if(hash.startsWith('hz-'))selectTab(hash.slice(3),false);}
+ function navigateTab(name,focus){if(selectTab(name,focus)){try{history.replaceState(null,'','#hz-'+name);}catch(_){}}}
+ for(const b of tabs){
+  b.addEventListener('click',()=>navigateTab(b.dataset.hzTab,false));
+  b.addEventListener('keydown',e=>{const i=tabs.indexOf(b),k=e.key;let target=k==='ArrowRight'?(i+1)%tabs.length:k==='ArrowLeft'?(i+tabs.length-1)%tabs.length:k==='Home'?0:k==='End'?tabs.length-1:-1;if(target>=0){e.preventDefault();navigateTab(tabs[target].dataset.hzTab,true);}});
+ }
+ shell.querySelectorAll('[data-hz-open]').forEach(b=>b.addEventListener('click',()=>navigateTab(b.dataset.hzOpen,true)));
+ shell.querySelectorAll('[data-hz-action]').forEach(b=>b.addEventListener('click',()=>{
+  const a=b.dataset.hzAction;
+  if(a==='theme')document.getElementById('themeBtn')?.click();
+  if(a==='refresh')document.getElementById('refreshBtn')?.click();
+  if(a==='paths'){const p=document.getElementById('pathsToggleBtn');if(p&&p.getAttribute('aria-expanded')!=='true')p.click();}
+ }));
+ window.addEventListener('hashchange',readHash);readHash();
+ function weatherValue(value,suffix){return typeof value==='number'&&Number.isFinite(value)?Math.round(value)+suffix:'—';}
+ function weatherPresentation(s,now){
+  if(!s||s.status!=='received')return {temp:'—',gust:'—',cloud:'—',pressure:'—',status:s?.status==='offline'?'Model unavailable · retry when connected':s?.status==='loading'?'Refreshing Open-Meteo…':'Awaiting model data'};
+  const age=Math.max(0,Math.floor((now-s.retrieved)/60000));
+  return {temp:weatherValue(s.temp,'°C'),gust:weatherValue(s.gust,' km/h'),cloud:weatherValue(s.cloud,'%'),pressure:weatherValue(s.pressure,' hPa'),status:'Open-Meteo model · '+(s.valid?'valid '+s.valid.replace('T',' ')+' Melbourne · ':'')+'retrieved '+age+' min ago'+(age>30?' · stale, refresh recommended':'')};
+ }
+ function renderWeather(){
+  const view=weatherPresentation(window.horizonWeatherState,Date.now());
+  shell.querySelectorAll('[data-hz-wx]').forEach(el=>{const value=view[el.dataset.hzWx];if(value!==undefined&&el.textContent!==value)el.textContent=value;});
+ }
+ window.addEventListener('horizon:weather',renderWeather);
+ renderWeather();setInterval(renderWeather,60000);
+})();
+
+</script>
+<style id="ambient1609-style">#ambient1609{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:2;opacity:.42}#ambient1609-control{position:fixed;right:12px;bottom:88px;max-width:calc(100% - 24px);z-index:37;display:none}body[data-ambient1609="off"] #ambient1609{display:none}@media(prefers-reduced-motion:reduce){#ambient1609{display:none}}@media print{#ambient1609{display:none!important}}</style><script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const cv=document.createElement('canvas');cv.id='ambient1609';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+const c=cv.getContext('2d');if(!c)return;let w=0,h=0,dpr=1,mouse=[-9999,-9999],dots=[],frame=0,last=0,intensity='balanced';try{const v=localStorage.getItem('suitehub_ambient_particles_v1');if(['off','low','balanced','high'].includes(v))intensity=v;}catch{}
+function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);cv.width=w*dpr;cv.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:intensity==='off'?0:intensity==='low'?18:intensity==='high'?(w<600?45:95):(w<600?30:65)},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.6,v:6+Math.random()*17,a:.2+Math.random()*.45}));}
+function draw(t){if(document.hidden)return;const dt=Math.min(.06,Math.max(0,(t-last)/1000));last=t;c.clearRect(0,0,w,h);for(const p of dots){p.y-=p.v*dt;if(p.y<-5){p.y=h+5;p.x=Math.random()*w;}const dx=p.x-mouse[0],dy=p.y-mouse[1],d=Math.hypot(dx,dy),glow=d<110?1.6:1;c.fillStyle='rgba(114,217,180,'+Math.min(.85,p.a*glow)+')';c.beginPath();c.arc(p.x+(d<110?dx*.08:0),p.y+(d<110?dy*.08:0),p.r*glow,0,Math.PI*2);c.fill();}frame=requestAnimationFrame(draw);}
+addEventListener('resize',resize,{passive:true});addEventListener('pointermove',e=>{if(e.pointerType!=='touch')mouse=[e.clientX,e.clientY]},{passive:true});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);if(!document.hidden){last=0;frame=requestAnimationFrame(draw)}});function setIntensity(v){if(!['off','low','balanced','high'].includes(v))return;intensity=v;try{localStorage.setItem('suitehub_ambient_particles_v1',v);}catch{}resize();document.body.dataset.ambient1609=v;}document.addEventListener('change',e=>{if(e.target?.matches?.('[data-ambient-setting1609]'))setIntensity(e.target.value);});window.Ambient1609={get:()=>intensity,set:setIntensity};document.body.dataset.ambient1609=intensity;resize();frame=requestAnimationFrame(draw);
+})();
+</script><script src="assets/whats-new.js?v=17.0.0.22"></script>
+<script src="assets/motion.js?v=17.0.0.22"></script>
+<script src="./assets/sfx.js?v=17.0.0.22"></script>
+<script src="./assets/high-refresh.js?v=17.0.0.22"></script>
+<script src="./assets/heat-advisory.js?v=17.0.0.22"></script>
+<script src="./assets/tester-env.js?v=17.0.0.22"></script>
 </body>
 </html>

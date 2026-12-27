@@ -1,0 +1,25 @@
+/ornops/sw.js
+  Cache-Control: no-cache, must-revalidate
+/weatherops/sw.js
+  Cache-Control: no-cache, must-revalidate
+/ornops/index.html
+  Cache-Control: no-cache, must-revalidate
+/weatherops/index.html
+  Cache-Control: no-cache, must-revalidate
+/ornops/update-client.js
+  Cache-Control: no-cache, must-revalidate
+/weatherops/update-client.js
+  Cache-Control: no-cache, must-revalidate
+/ornops/release.json
+  Cache-Control: no-store
+/weatherops/release.json
+  Cache-Control: no-store
+/vr/index.html
+  Cache-Control: no-cache, must-revalidate
+/vr/xr.js
+  Cache-Control: no-cache, must-revalidate
+
+/assets/*
+  Cache-Control: no-cache, must-revalidate
+/index.html
+  Cache-Control: no-cache, must-revalidate
