@@ -1,10 +1,10 @@
 'use strict';
-// v17.0.0.23: cache only known packaged dependencies for this release.
+// v17.0.0.24: cache only known packaged dependencies for this release.
 const SCOPE = new URL(self.registration.scope);
 // Only explicitly packaged dependencies are cached; never cache API or arbitrary private paths.
-const CACHE_BASE = "weatherops-tester-v17.0.0.23";
+const CACHE_BASE = "weatherops-tester-v17.0.0.24";
 const CACHE = CACHE_BASE + ':' + SCOPE.pathname;
-const ASSETS = ["index.html", "update-client.js", "manifest.webmanifest", "icon.svg", "../assets/env-intel.js?v=17.0.0.23", "../assets/heat-advisory.js?v=17.0.0.23", "../assets/high-refresh.js?v=17.0.0.23", "../assets/horizon.css?v=17.0.0.23", "../assets/dusk.webp", "../assets/motion.js?v=17.0.0.23", "../assets/sfx.js?v=17.0.0.23", "../assets/tester-env.js?v=17.0.0.23", "../assets/whats-new.js?v=17.0.0.23", "update-client.js?v=17.0.0.23"].map(name => new URL(name, SCOPE).href);
+const ASSETS = ["index.html", "update-client.js", "manifest.webmanifest", "icon.svg", "../assets/env-intel.js?v=17.0.0.24", "../assets/heat-advisory.js?v=17.0.0.24", "../assets/high-refresh.js?v=17.0.0.24", "../assets/horizon.css?v=17.0.0.24", "../assets/nav2.css?v=17.0.0.24", "../assets/nav2.js?v=17.0.0.24", "../assets/dusk.webp", "../assets/motion.js?v=17.0.0.24", "../assets/sfx.js?v=17.0.0.24", "../assets/tester-env.js?v=17.0.0.24", "../assets/whats-new.js?v=17.0.0.24", "update-client.js?v=17.0.0.24"].map(name => new URL(name, SCOPE).href);
 const INDEX = new URL('index.html', SCOPE).href;
 const SHELL = new Set(ASSETS);
 self.addEventListener('install', event => {

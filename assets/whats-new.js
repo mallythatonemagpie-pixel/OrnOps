@@ -1,10 +1,16 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.0.0.23';
+  const CURRENT_VERSION = '17.0.0.24';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.0.0.24',date:'Dec 28, 2026',title:'Navigation 2.0',items:[
+      'Navigation 2.0: WeatherOps sidebar categories now expand and collapse (your choices are remembered), the launcher gains a swipe-out suite menu on phones, and Esc closes open menus everywhere.',
+      'Clearer keyboard focus and active-page markers in both sidebars; reduced-motion and eco settings are respected. All existing routes, buttons and swipe gestures unchanged.',
+      'Nest log, 28 Dec 2026: Dusk was in the nest from 8:16 am and was seen egg-rolling at about 8:49 am AEDT, incubation day 8.',
+      'Version markers aligned to v17.0.0.24. No observation data changed.'
+    ]},
     {ver:'17.0.0.23',date:'Dec 28, 2026',title:'Deep bug hunt & interface repair',items:[
       'Whole-hub bug check: every page, nav route and control exercised at desktop and phone widths — no startup or click errors found.',
       'Featured nest clips now show a clear note instead of a broken player when the clip file is not in the build.',
