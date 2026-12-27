@@ -1,0 +1,3292 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>OrnOps &amp; WeatherOps — Suite Launcher</title>
+  <meta name="theme-color" content="#081214">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Field Suite">
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #071113;
+      --bg-glow-1: rgba(78, 198, 170, 0.16);
+      --bg-glow-2: rgba(58, 130, 180, 0.12);
+      --grid-line: rgba(111, 209, 184, 0.045);
+      --card: rgba(13, 27, 30, 0.9);
+      --panel: rgba(9, 20, 23, 0.88);
+      --border: rgba(111, 209, 184, 0.17);
+      --border-strong: rgba(111, 209, 184, 0.34);
+      --text: #eef7f5;
+      --muted: #92ada9;
+      --faint: #627e7b;
+      --accent: #6fd1b8;
+      --accent-soft: rgba(111, 209, 184, 0.14);
+      --accent-ink: #051814;
+      --amber: #e8c468;
+      --coral: #f09a5b;
+      --red: #e96f73;
+      --blue: #68b7f5;
+      --shadow: 0 20px 48px rgba(0, 0, 0, 0.44);
+    }
+    [data-theme="midnight"] {
+      --bg: #070f1d;
+      --bg-glow-1: rgba(90, 165, 240, 0.16);
+      --bg-glow-2: rgba(111, 209, 184, 0.11);
+      --grid-line: rgba(135, 174, 232, 0.05);
+      --card: rgba(14, 26, 48, 0.92);
+      --panel: rgba(10, 19, 36, 0.9);
+      --border: rgba(135, 174, 232, 0.18);
+      --border-strong: rgba(135, 174, 232, 0.36);
+      --text: #eef3fc;
+      --muted: #95aac7;
+      --faint: #687fa1;
+      --accent: #6fd1b8;
+      --accent-soft: rgba(111, 209, 184, 0.15);
+      --accent-ink: #061816;
+    }
+    [data-theme="contrast"] {
+      --bg: #060606;
+      --bg-glow-1: rgba(124, 227, 200, 0.1);
+      --bg-glow-2: rgba(255, 255, 255, 0.04);
+      --grid-line: rgba(255, 255, 255, 0.06);
+      --card: rgba(17, 17, 17, 0.96);
+      --panel: rgba(10, 10, 10, 0.96);
+      --border: rgba(255, 255, 255, 0.28);
+      --border-strong: rgba(255, 255, 255, 0.5);
+      --text: #ffffff;
+      --muted: #d2d2d2;
+      --faint: #a3a3a3;
+      --accent: #7ce3c8;
+      --accent-soft: rgba(124, 227, 200, 0.2);
+      --accent-ink: #04100d;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(620px 380px at 14% 12%, var(--bg-glow-1), transparent 70%),
+        radial-gradient(560px 360px at 86% 18%, var(--bg-glow-2), transparent 70%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: auto, auto, 38px 38px, 38px 38px;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14.5px; line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh; min-height: 100dvh;
+    }
+    body {
+      padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em; background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 5px;
+    }
+
+    .wrap { max-width: 1080px; margin: 0 auto; }
+
+    /* Command Header Bar */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      padding: 12px 15px; margin-bottom: 16px;
+      border-radius: 16px;
+      background: var(--card); border: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+      background: var(--accent-soft); border: 1px solid var(--border-strong);
+      display: grid; place-items: center; color: var(--accent);
+    }
+    .brand-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .tb-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      border: 1px solid rgba(111,209,184,0.36); background: var(--accent-soft); color: var(--accent);
+      white-space: nowrap;
+    }
+    .badge-watch { border-color: rgba(232,196,104,0.45); background: rgba(232,196,104,0.14); color: var(--amber); }
+    .badge-caution { border-color: rgba(240,154,91,0.48); background: rgba(240,154,91,0.16); color: var(--coral); }
+    .badge-severe { border-color: rgba(233,111,115,0.5); background: rgba(233,111,115,0.18); color: var(--red); }
+
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--panel); color: var(--muted);
+      font-size: 12px; font-weight: 600; transition: all 0.15s; white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    /* Main Grid */
+    .grid {
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+    }
+    @media (min-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px;
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(111, 209, 184, 0.12);
+    }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .card-title-grp { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+      background: var(--accent-soft); border: 1px solid var(--border-strong);
+      display: grid; place-items: center; color: var(--accent);
+    }
+    .card h2 { margin: 0; font-size: 18.5px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
+    .card-sub { margin: 2px 0 0; font-size: 12.2px; color: var(--muted); }
+    .ver {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft);
+      border: 1px solid rgba(111,209,184,0.32); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* OrnOps Timeline */
+    .hero-panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px;
+    }
+    .hero-num-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .big-num { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .big-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    .timeline { margin-top: 14px; }
+    .tl-track {
+      position: relative; height: 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); margin: 8px 0 10px;
+    }
+    .tl-fill {
+      position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px;
+      background: linear-gradient(90deg, #4db89f, var(--accent), var(--amber));
+      transition: width 0.4s ease;
+    }
+    .tl-marker {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #eafff9; border: 2.5px solid var(--accent);
+      box-shadow: 0 0 12px rgba(111, 209, 184, 0.9);
+      transition: left 0.4s ease;
+    }
+    .tl-stops {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      font-size: 10px; color: var(--faint); text-align: center;
+    }
+    .tl-stops strong { display: block; color: var(--muted); font-size: 10.2px; }
+    .tl-stops .done strong { color: var(--accent); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .info-chip {
+      font-size: 11.5px; font-weight: 600; color: var(--muted);
+      background: rgba(255,255,255,0.035); border: 1px solid var(--border);
+      padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .info-chip.hi { color: var(--accent); border-color: rgba(111,209,184,0.34); background: var(--accent-soft); }
+
+    /* WeatherOps Mini Deck */
+    .wx-top-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .compass-wrap {
+      width: 72px; height: 72px; flex-shrink: 0;
+      display: grid; place-items: center;
+    }
+    .wx-metrics {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    @media (min-width: 460px) { .wx-metrics { grid-template-columns: repeat(4, 1fr); } }
+    .mini-stat {
+      background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+      border-radius: 9px; padding: 7px 9px;
+    }
+    .mini-stat span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); font-weight: 700; }
+    .mini-stat strong { font-size: 13.5px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .spark-box { margin-top: 10px; }
+    .spark-head { display: flex; justify-content: space-between; font-size: 10.8px; color: var(--faint); margin-bottom: 3px; }
+    .spark-box svg { display: block; width: 100%; height: 48px; }
+
+    /* Actions */
+    .cta-row { margin-top: auto; display: flex; flex-direction: column; gap: 9px; }
+    .launch {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 16px; border-radius: 12px;
+      background: var(--accent); color: var(--accent-ink);
+      font-size: 14px; font-weight: 700;
+      transition: filter 0.14s, transform 0.1s;
+    }
+    .launch:hover { filter: brightness(1.07); }
+    .launch:active { transform: scale(0.99); }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .q-chip {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+      font-size: 11.6px; font-weight: 600; transition: all 0.14s;
+    }
+    .q-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Paths Drawer */
+    .paths-panel {
+      display: none; margin-top: 16px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .paths-panel.open { display: block; }
+    .paths-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 720px) { .paths-grid { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input[type="text"] {
+      width: 100%; background: var(--panel); border: 1px solid var(--border-strong);
+      border-radius: 9px; padding: 8px 10px; font-size: 12.8px; color: var(--text); outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .paths-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(14px); z-index: 80;
+      background: #142a2e; border: 1px solid var(--border-strong); color: var(--text);
+      padding: 9px 15px; border-radius: 999px; font-size: 12.5px;
+      box-shadow: var(--shadow); opacity: 0; pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s; max-width: calc(100vw - 24px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .foot { text-align: center; font-size: 11.2px; color: var(--faint); margin-top: 16px; }
+    @media (pointer: coarse) {
+      .pill-btn, .q-chip, .launch { min-height: 44px; }
+      input[type="text"] { font-size: 16px; min-height: 44px; }
+    }
+
+    /* Ambient floating dots & cursor aura */
+    .wrap { position: relative; z-index: 2; }
+    #ambientDots {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; display: block;
+    }
+    #cursorAura {
+      position: fixed; top: 0; left: 0;
+      width: 440px; height: 440px; border-radius: 50%;
+      z-index: 1; pointer-events: none;
+      transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 320ms ease;
+      will-change: transform, opacity;
+      background: radial-gradient(circle, rgba(111,209,184,0.14) 0%, rgba(72,182,158,0.06) 36%, transparent 72%);
+    }
+    html[data-theme="midnight"] #cursorAura {
+      background: radial-gradient(circle, rgba(96,196,232,0.14) 0%, rgba(111,209,184,0.05) 38%, transparent 72%);
+    }
+    html[data-theme="contrast"] #cursorAura {
+      background: radial-gradient(circle, rgba(255,255,255,0.09) 0%, rgba(111,209,184,0.03) 38%, transparent 72%);
+    }
+    @media (hover: none), (pointer: coarse) {
+      #cursorAura { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ambientDots, #cursorAura { display: none !important; }
+    html[data-perf="saver"] #ambientDots, html[data-perf="saver"] #cursorAura { display: none !important; }
+    }
+
+    /* Local Auth Gate */
+    .auth-overlay {
+      position: fixed; inset: 0; z-index: 50;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px;
+      background: rgba(7, 16, 18, 0.56);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+    html[data-theme="midnight"] .auth-overlay { background: rgba(7, 14, 28, 0.58); }
+    html[data-theme="contrast"] .auth-overlay { background: rgba(6, 6, 6, 0.72); }
+    .auth-overlay.open { display: flex; }
+
+    .auth-card {
+      width: 100%; max-width: 410px;
+      background: rgba(16, 28, 31, 0.84);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    html[data-theme="midnight"] .auth-card { background: rgba(13, 24, 42, 0.86); }
+    html[data-theme="contrast"] .auth-card { background: rgba(12, 12, 12, 0.94); border-color: #2f2f2f; }
+
+    .auth-card.shake { animation: authShake 340ms ease; }
+    @keyframes authShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(4px); }
+    }
+    .auth-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .auth-title { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+    .auth-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .auth-field { margin-bottom: 11px; }
+    .auth-field label {
+      display: block; font-size: 11.5px; font-weight: 600;
+      color: var(--muted); margin-bottom: 5px; letter-spacing: 0.02em;
+    }
+    .auth-field input[type="text"], .auth-field input[type="password"] {
+      width: 100%; border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text); font: inherit; font-size: 14px;
+      padding: 10px 12px; outline: none;
+    }
+    .auth-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(111,209,184,0.16); }
+    .auth-check {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12.6px; color: var(--muted);
+      margin: 4px 0 13px; cursor: pointer; user-select: none;
+    }
+    .auth-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .auth-err {
+      min-height: 18px; font-size: 12.2px; color: #f7a29b;
+      margin: 0 0 8px;
+    }
+    .auth-submit {
+      width: 100%; border: 0; border-radius: 11px;
+      background: var(--accent); color: var(--accent-ink);
+      font: inherit; font-size: 14px; font-weight: 700;
+      padding: 11px 16px; cursor: pointer;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+    .auth-submit:hover { filter: brightness(1.06); }
+    .auth-submit:active { transform: scale(0.99); }
+    .auth-links {
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 12px; font-size: 12px; color: var(--muted);
+    }
+    .auth-link-btn {
+      background: none; border: 0; color: var(--muted);
+      font: inherit; font-size: 12px; cursor: pointer; padding: 4px 6px;
+      text-decoration: underline; text-underline-offset: 2px;
+    }
+    .auth-link-btn:hover { color: var(--text); }
+    .auth-reset-box {
+      display: none; margin-top: 10px; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid rgba(247, 162, 155, 0.35);
+      background: rgba(247, 162, 155, 0.08);
+      font-size: 12px; color: var(--text);
+    }
+    .auth-reset-box.open { display: block; }
+    .auth-reset-actions { display: flex; gap: 7px; margin-top: 8px; justify-content: flex-end; }
+    .auth-foot {
+      margin-top: 14px; padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      text-align: center; font-size: 11px; color: var(--faint);
+    }
+    .user-pill {
+      display: none; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      border: 1px solid rgba(111,209,184,0.34);
+      background: rgba(111,209,184,0.10);
+      color: var(--accent);
+    }
+    .user-pill.show { display: inline-flex; }
+    .paths-account {
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .paths-account-title {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px;
+    }
+    .acct-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    }
+    .acct-grid input[type="password"] {
+      width: 100%; border-radius: 9px; border: 1px solid var(--border);
+      background: rgba(0,0,0,0.25); color: var(--text); font: inherit;
+      font-size: 13px; padding: 8px 10px; outline: none;
+    }
+    @media (max-width: 720px) {
+      .acct-grid { grid-template-columns: 1fr; }
+    }
+    @media (pointer: coarse) {
+      .auth-field input[type="text"], .auth-field input[type="password"], .acct-grid input[type="password"] {
+        font-size: 16px; min-height: 44px;
+      }
+      .auth-submit { min-height: 44px; }
+    }
+  
+/* v15.1.8 — Accessibility Polish & Layout Presets */
+:focus-visible { outline: 2px solid #5eead4 !important; outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+body.layout-compact .card, body.layout-compact .hero-panel { padding: 12px !important; }
+body.layout-compact .grid { gap: 10px !important; }
+body.layout-storm { background: radial-gradient(circle at 20% 0%, #0d1f26 0%, #050a0d 65%) !important; }
+body.layout-storm .card { border-color: rgba(56, 189, 248, 0.32) !important; }
+.v1520-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 14px auto 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(94, 234, 212, 0.22); background: rgba(10, 22, 26, 0.72); font-size: 12px; color: #cbd5e1; max-width: 1120px; }
+.v1520-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.42); color: #6ee7b7; font-weight: 600; font-size: 11px; }
+.v1520-preset-btn { cursor: pointer; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(15, 23, 42, 0.7); color: #e2e8f0; font-size: 11px; }
+.v1520-preset-btn.active { border-color: #5eead4; background: rgba(45, 212, 191, 0.2); color: #99f6e4; font-weight: 600; }
+
+
+/* v15.1.8 — On-demand Auth Modal Close Button */
+.auth-card { position: relative; }
+.auth-close-btn { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.3); background: rgba(15,23,42,0.55); color: #cbd5e1; font-size: 18px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.auth-close-btn:hover { border-color: #5eead4; color: #f8fafc; }
+
+
+/* === v15.1.8 Obsidian Glass × Spatial Bento + OLED Midnight === */
+:root, [data-theme="dark"] {
+  --og-surface: rgba(15, 23, 26, 0.72);
+  --og-surface-strong: rgba(11, 18, 21, 0.86);
+  --og-border: rgba(94, 234, 212, 0.14);
+  --og-border-hover: rgba(94, 234, 212, 0.34);
+  --og-accent: #2dd4bf;
+  --og-mint: #5eead4;
+  --og-radius: 20px;
+  --og-blur: blur(14px);
+}
+[data-theme="oled"] {
+  --bg: #000000;
+  --bg-glow-1: rgba(94, 234, 212, 0.05);
+  --bg-glow-2: rgba(125, 211, 252, 0.04);
+  --surface: #030506;
+  --card: #040708;
+  --card-2: #070b0d;
+  --border: rgba(94, 234, 212, 0.24);
+  --text: #f3f9f8;
+  --muted: #8fa6a2;
+  --accent: #5eead4;
+  --accent-ink: #021210;
+  --og-surface: rgba(4, 7, 8, 0.94);
+  --og-surface-strong: #000000;
+  --og-border: rgba(94, 234, 212, 0.24);
+  --og-border-hover: rgba(125, 211, 252, 0.55);
+}
+html[data-theme="oled"] body { background: #000000 !important; background-image: none !important; }
+html[data-theme="oled"] #ambientDots { opacity: 0.28; }
+html[data-theme="oled"] #cursorAura {
+  background: radial-gradient(circle, rgba(94,234,212,0.08) 0%, transparent 70%);
+}
+html[data-theme="oled"] .auth-overlay { background: rgba(0, 0, 0, 0.86); }
+html[data-theme="oled"] .auth-card {
+  background: #020405;
+  border-color: rgba(94, 234, 212, 0.34);
+  box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.12), 0 24px 64px rgba(0,0,0,0.9);
+}
+
+.topbar {
+  background: var(--og-surface);
+  backdrop-filter: var(--og-blur);
+  -webkit-backdrop-filter: var(--og-blur);
+  border: 1px solid var(--og-border);
+  border-radius: 18px;
+  padding: 12px 16px;
+}
+.card, .paths-panel {
+  background: var(--og-surface);
+  backdrop-filter: var(--og-blur);
+  -webkit-backdrop-filter: var(--og-blur);
+  border: 1px solid var(--og-border);
+  border-radius: var(--og-radius);
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+.card:hover {
+  border-color: var(--og-border-hover);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+}
+
+/* Spatial Bento Live Strip */
+.bento-strip-15261 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 16px;
+}
+.bento-tile-15261 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--og-surface);
+  backdrop-filter: var(--og-blur);
+  -webkit-backdrop-filter: var(--og-blur);
+  border: 1px solid var(--og-border);
+  color: inherit;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+.bento-tile-15261:hover {
+  border-color: var(--og-border-hover);
+  transform: translateY(-1px);
+}
+.bento-kicker-15261 {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--og-mint);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.bento-val-15261 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.bento-sub-15261 {
+  font-size: 11.5px;
+  opacity: 0.76;
+  line-height: 1.3;
+}
+.bento-pills-15261 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.bento-pill-15261 {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--og-border);
+  background: rgba(45, 212, 191, 0.08);
+  color: #ccfbf1;
+  text-decoration: none;
+}
+.bento-pill-15261:hover { border-color: var(--og-border-hover); background: rgba(45, 212, 191, 0.16); }
+.hub-theme-pills-15261 {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--og-border);
+  background: rgba(6, 12, 14, 0.6);
+}
+.hub-theme-pill-15261 {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted, #9fb4b0);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.hub-theme-pill-15261.active {
+  background: rgba(94, 234, 212, 0.18);
+  color: #ccfbf1;
+  box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.34);
+}
+@media (max-width: 900px) {
+  .bento-strip-15261 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .bento-strip-15261 { grid-template-columns: 1fr; gap: 9px; }
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .hub-theme-pills-15261 { flex-wrap: wrap; }
+}
+
+</style>
+
+<style id="v15131-roadmap-css">
+#suiteRoadmap15131 {
+  margin: 16px 0 6px;
+  border-radius: 20px;
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  background: rgba(15, 23, 26, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="oled"] #suiteRoadmap15131 { background: #030506; border-color: rgba(94, 234, 212, 0.28); }
+#suiteRoadmap15131 > summary {
+  list-style: none; cursor: pointer; padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-weight: 700; font-size: 14px; color: #e8faf6; user-select: none;
+}
+#suiteRoadmap15131 > summary::-webkit-details-marker { display: none; }
+.rm-badge-15131 {
+  font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.34); color: #5eead4; background: rgba(45, 212, 191, 0.1);
+}
+.rm-body-15131 {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+  padding: 4px 18px 18px; border-top: 1px solid rgba(94, 234, 212, 0.12);
+}
+.rm-col-title-15131 {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #5eead4; margin: 10px 0 8px;
+}
+.rm-list-15131 { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.rm-row-15131 { display: flex; align-items: baseline; gap: 9px; font-size: 12.5px; line-height: 1.38; color: rgba(232,248,245,0.88); }
+.rm-ver-15131 {
+  flex: 0 0 auto; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.3); white-space: nowrap;
+}
+.rm-ver-15131.done { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.45); color: #a7f3d0; }
+.rm-ver-15131.next { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.42); color: #fde68a; }
+</style>
+
+
+<style id="v1514-hub-css">
+#statusRibbon1514 {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 15px; margin: 12px 0 6px; border-radius: 16px;
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  background: rgba(15, 23, 26, 0.72);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  font-size: 12px; font-variant-numeric: tabular-nums;
+}
+#statusRibbon1514[data-band="dawn"] { box-shadow: inset 0 0 28px rgba(165, 243, 252, 0.08); border-color: rgba(125, 211, 252, 0.34); }
+#statusRibbon1514[data-band="day"] { box-shadow: inset 0 0 28px rgba(94, 234, 212, 0.07); }
+#statusRibbon1514[data-band="golden"] { box-shadow: inset 0 0 32px rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.4); }
+#statusRibbon1514[data-band="night"] { box-shadow: inset 0 0 28px rgba(56, 189, 248, 0.09); border-color: rgba(94, 234, 212, 0.2); }
+html[data-theme="oled"] #statusRibbon1514 { background: #030506; box-shadow: none; }
+#splitStudio1514 {
+  position: fixed; inset: 0; z-index: 99950; display: flex; flex-direction: column;
+  background: #060e10;
+}
+#splitStudio1514[hidden] { display: none !important; }
+.split-bar-1514 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 14px; border-bottom: 1px solid rgba(94, 234, 212, 0.22); background: rgba(9, 16, 19, 0.96);
+}
+.split-grid-1514 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: rgba(94, 234, 212, 0.16); }
+.split-grid-1514 iframe { width: 100%; height: 100%; border: 0; background: #081214; }
+@media (max-width: 899px) { .split-grid-1514 { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
+@keyframes hubRadarSpin1514 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.hub-radar-sweep-1514 { transform-origin: 22px 22px; animation: hubRadarSpin1514 4.8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .hub-radar-sweep-1514 { animation: none; } }
+.sky-dome-card-1514 {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 14px 18px; margin: 12px 0; border-radius: 20px;
+  border: 1px solid rgba(94, 234, 212, 0.18); background: rgba(15, 23, 26, 0.72);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+html[data-theme="oled"] .sky-dome-card-1514 { background: #030506; border-color: rgba(94, 234, 212, 0.28); }
+</style>
+
+
+<style id="v1518-s23ultra-css">
+/* OrnOps x WeatherOps v15.1.8 — Samsung Galaxy S23 Ultra & Android Chrome Hardening */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+img, video, svg, canvas {
+  max-width: 100%;
+}
+button, a, summary, [role="button"], .oo16-chip, .oo16-tab, .oo16-btn, .nav-btn, .oo17-preset {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#atmosFx1514 {
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+#wallboard1516, #ooPackModal1516, #oo17OverlayModal, #splitStudio1514 {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overscroll-behavior: contain;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-right: max(12px, env(safe-area-inset-right));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+  box-sizing: border-box;
+}
+.oo16-body {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 20px)) !important;
+}
+.oo16-bar {
+  bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px)) !important;
+  max-width: calc(100vw - max(20px, env(safe-area-inset-left) + env(safe-area-inset-right) + 12px)) !important;
+  -webkit-overflow-scrolling: touch;
+}
+.oo16-mhead, .oo16-tabs {
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+#hapDiagLine1515, .oo16-sub, .oo16-item, .wcx17-body, .woc16-desc, .oo17-snap {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#featuredClips1515 video, .oo17-stage {
+  max-width: 100%;
+  height: auto;
+}
+table {
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  .oo16-btn, .oo16-tab, .oo16-close, .wb16-exit, #wallboardBtn1516, #ooWallboardBtn1516, .oo17-preset {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .oo16-chip {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .oo16-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .oo16-tabs::-webkit-scrollbar { display: none; }
+  .oo16-tab { flex: 0 0 auto; white-space: nowrap; }
+  .oo16-grid { grid-template-columns: 1fr !important; }
+  .wb16-main { grid-template-columns: 1fr !important; gap: 12px !important; }
+  #splitStudio1514 .split-grid, #splitStudio1514 iframe { max-width: 100% !important; }
+  #woComfortCard1516, #woWindCtx1517 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .woc16-score, .woc16-sub, .wcx17-dir, .wcx17-sub {
+    text-align: left !important;
+  }
+  #statusRibbon1514 {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  header, .topbar, .mobile-bar, #woMobSubbar {
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+  .sidebar, aside, .drawer, [role="dialog"] {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sidebar, aside.open, .drawer.open {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  #wallboard1516 {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    overflow-y: auto;
+  }
+  .wb16-big { font-size: clamp(28px, 6vw, 44px) !important; }
+}
+</style>
+</head>
+<body>
+  <canvas id="ambientDots" aria-hidden="true"></canvas>
+  <div id="cursorAura" aria-hidden="true"></div>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M8 16h8"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">OrnOps × WeatherOps · Suite Hub</div>
+          <div class="brand-sub" id="melbClock">Buninyong, VIC · —</div>
+        </div>
+      </div>
+      <div class="tb-right">
+        <span class="badge" id="topHeatBadge">Heat Watch: —</span>
+        <span class="user-pill" id="userPill"></span>
+        <button id="wallboardBtn1516" type="button" style="border:1px solid rgba(111,209,184,.35);background:rgba(111,209,184,.12);color:#d7f5ee;border-radius:999px;padding:4px 11px;font:600 11.5px/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap;" title="Open OLED Bedside Wallboard Mode">Bedside Wallboard</button> <button class="cmd-trig-151" type="button" id="splitStudioBtn1514" aria-label="Open Split Studio">Split Studio</button>
+        <button class="cmd-trig-151" type="button" data-open-ambient aria-label="Open Ambient Audio Mixer">Ambient</button>
+        <button class="cmd-trig-151" type="button" id="atmosFxToggleBtn1514" aria-label="Toggle Atmosphere FX">Atmos FX: On</button>
+        <button class="cmd-trig-151" type="button" data-open-cmdpal aria-label="Open Smart Search">⌕ <kbd>⌘K</kbd></button>
+        <button class="pill-btn" id="loginOpenBtn" type="button" aria-label="Log in to Suite Hub">Log in</button>
+        <button class="pill-btn" id="signupOpenBtn" type="button" aria-label="Sign up for Suite Hub" style="border-color:rgba(94,234,212,0.45);color:#99f6e4;">Sign up</button>
+        <button class="pill-btn" id="lockBtn" type="button" style="display:none;">Lock / Sign out</button>
+        <button class="pill-btn" id="refreshBtn" type="button">↻ Refresh</button>
+        <button class="pill-btn" id="pathsToggleBtn" type="button" aria-expanded="false">Paths</button>
+        <button class="pill-btn" id="kioskBtn" type="button" title="Open fullscreen Field Kiosk wallboard">Kiosk</button>
+        <button class="pill-btn" id="widgetsBtn" type="button" title="Customize Suite Hub widgets">Widgets</button>
+        <button class="pill-btn" id="perfBtn" type="button" title="Toggle Battery & iPad Saver mode">Std</button>
+        <button class="pill-btn" id="themeBtn" type="button">Dark</button>
+      </div>
+    </header>
+    <div id="statusRibbon1514" data-band="night" aria-label="Live Buninyong status ribbon">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong id="ribBand1514" style="color:#5eead4;">Night</strong>
+        <span id="ribNest1514">Day 6 · Hatch Window Jan 1–3</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="ribMoon1514">Full Moon · 99%</span>
+        <span id="ribWx1514">Buninyong · — °C · AQI —</span>
+      </div>
+    </div>
+
+
+    <div id="era15Strip" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:9px 14px;border-radius:12px;background:rgba(10,24,28,0.88);border:1px solid rgba(111,209,184,0.24);font-size:12px;color:#cfe4df;">
+      <span><strong style="color:var(--accent,#6fd1b8);">v15.0 Era Live</strong> · Season <strong>2026–27</strong> · Nest #1 (Staghorn fern)</span>
+      <span id="era15Quick" style="opacity:.9;">Schema 15.0.0 · Unified Accent Sync</span>
+    </div>
+    <div id="widgetsPanel" style="display:none;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:rgba(12,26,30,0.92);border:1px solid rgba(111,209,184,0.28);font-size:12px;color:#cfe4df;flex-wrap:wrap;gap:14px;align-items:center;">
+      <strong style="color:#6fd1b8;">Suite Lab Widgets</strong>
+      <label style="cursor:pointer;"><input type="checkbox" id="wgOrnOps" checked> OrnOps card</label>
+      <label style="cursor:pointer;"><input type="checkbox" id="wgWeather" checked> WeatherOps card</label>
+      <label style="cursor:pointer;"><input type="checkbox" id="wgDots" checked> Ambient dots</label>
+    </div>
+    
+    
+    <section class="sky-dome-card-1514" aria-label="Southern Sky Mini-Dome and Radar Sweep">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <canvas id="skyMiniDome1514" width="160" height="92" style="border-radius:14px;border:1px solid rgba(94,234,212,0.2);background:#050b0e;"></canvas>
+        <div>
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5eead4;">Southern Sky Mini-Dome</div>
+          <div id="skyDomeLabel1514" style="font-size:14px;font-weight:700;margin:2px 0;">Buninyong (-37.65°, 143.88°)</div>
+          <div id="skyDomeSub1514" style="font-size:11.5px;opacity:.76;">Offline NOAA arc · Southern Cross · Lunar phase</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg id="hubRadarSweep1514" width="44" height="44" viewBox="0 0 44 44" aria-label="Animated WeatherOps radar sweep">
+          <circle cx="22" cy="22" r="20" fill="rgba(5,16,19,0.8)" stroke="rgba(94,234,212,0.34)" stroke-width="1.2"/>
+          <circle cx="22" cy="22" r="12" fill="none" stroke="rgba(94,234,212,0.16)" stroke-width="1"/>
+          <circle cx="22" cy="22" r="5" fill="rgba(94,234,212,0.5)"/>
+          <g class="hub-radar-sweep-1514"><path d="M22 22 L22 2 A20 20 0 0 1 39 12 Z" fill="rgba(45,212,191,0.34)"/></g>
+        </svg>
+        <div style="font-size:11.5px;opacity:.82;"><strong>Radar Sweep</strong><div style="opacity:.72;">Live WeatherOps ready</div></div>
+      </div>
+    </section>
+
+    <section class="bento-strip-15261" aria-label="Live suite glance">
+      <a class="bento-tile-15261" href="ornops/index.html#hatch14410" id="bentoNestTile">
+        <div class="bento-kicker-15261"><span>Nest #1 Watch</span><span>AEDT</span></div>
+        <div class="bento-val-15261" id="bentoNestVal">Day 5 · Incubating</div>
+        <div class="bento-sub-15261" id="bentoNestSub">Expected hatch Jan 1–3, 2027 · Dusk &amp; Kestrel</div>
+      </a>
+      <a class="bento-tile-15261" href="weatherops/index.html" id="bentoWxTile">
+        <div class="bento-kicker-15261"><span>Buninyong Live</span><span id="bentoWxBadge">Open-Meteo</span></div>
+        <div class="bento-val-15261" id="bentoWxVal">— °C · AQI —</div>
+        <div class="bento-sub-15261" id="bentoWxSub">Tap for Atmosphere, Radar, AQ &amp; Hydrology</div>
+      </a>
+      <a class="bento-tile-15261" href="ornops/index.html#almanac1526" id="bentoAlmTile">
+        <div class="bento-kicker-15261"><span>Field Almanac</span><span>Southern</span></div>
+        <div class="bento-val-15261" id="bentoAlmVal">14h 46m daylight</div>
+        <div class="bento-sub-15261" id="bentoAlmSub">Full Moon · 99% lit · Sunrise 06:01</div>
+      </a>
+      <div class="bento-tile-15261" id="bentoQuickTile">
+        <div class="bento-kicker-15261"><span>Quick Jump</span><span>v15.1.8</span></div>
+        <div class="bento-pills-15261">
+          <a class="bento-pill-15261" href="ornops/index.html#almanac1526">Almanac</a>
+          <a class="bento-pill-15261" href="weatherops/index.html#aq">Air Quality</a>
+          <a class="bento-pill-15261" href="weatherops/index.html#radar">Radar Pro+</a>
+          <a class="bento-pill-15261" href="ornops/index.html#motion15">Motion Lab</a>
+        </div>
+        <div class="hub-theme-pills-15261" role="group" aria-label="Suite theme" id="hubThemePills">
+          <button type="button" class="hub-theme-pill-15261" data-hub-theme="dark">Dark</button>
+          <button type="button" class="hub-theme-pill-15261" data-hub-theme="midnight">Midnight</button>
+          <button type="button" class="hub-theme-pill-15261" data-hub-theme="contrast">Contrast</button>
+          <button type="button" class="hub-theme-pill-15261" data-hub-theme="oled">OLED</button>
+          <button type="button" class="hub-theme-pill-15261" id="hubAuraCycleBtn1512" aria-label="Cycle Cursor Aura mode">Aura: Soft</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Suite applications">
+      <!-- CARD 1: ORNOPS NEST WATCH -->
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-grp">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/></svg>
+            </div>
+            <div>
+              <h2>OrnOps Nest Watch</h2>
+              <p class="card-sub">Dusk &amp; Kestrel · Nest #1 Command Deck</p>
+            </div>
+          </div>
+          <span class="ver">v15.1.8</span>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-num-row">
+            <div class="big-num" id="hatchNum">8d</div>
+            <div class="big-label" id="hatchLabel">to Jan 1–3, 2027 hatch window</div>
+          </div>
+
+          <div class="timeline" aria-label="Incubation and hatch timeline">
+            <div class="tl-track">
+              <div class="tl-fill" id="tlFill" style="width:20%;"></div>
+              <div class="tl-marker" id="tlMarker" style="left:20%;"></div>
+            </div>
+            <div class="tl-stops">
+              <div class="done"><strong>Dec 18</strong>Egg #1</div>
+              <div class="done"><strong>Dec 20</strong>Incubating</div>
+              <div class="done"><strong>Dec 23</strong>Check-in</div>
+              <div id="stopHatch"><strong>Jan 1–3</strong>Hatch</div>
+              <div id="stopFledge"><strong>Jan 13–17</strong>Fledge</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chip-row">
+          <span class="info-chip hi">3 eggs · Slot #4 open</span>
+          <span class="info-chip">Back-deck fern</span>
+          <span class="info-chip">Doggy door blocker</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="launch" id="ornopsLaunch" href="./ornops/index.html" data-app="OrnOps">Open OrnOps Nest Watch →</a>
+          <div class="quick-row">
+            <a class="q-chip" data-app="OrnOps" data-sub="logs" href="./ornops/index.html#logs">Logs</a>
+            <a class="q-chip" data-app="OrnOps" data-sub="tools" href="./ornops/index.html#tools">Tools</a>
+            <a class="q-chip" data-app="OrnOps" data-sub="reports" href="./ornops/index.html#reports">Reports</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: WEATHEROPS -->
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title-grp">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <div>
+              <h2>WeatherOps</h2>
+              <p class="card-sub">Project Atmosphere · Buninyong, VIC</p>
+            </div>
+          </div>
+          <span class="ver">v1.2</span>
+        </div>
+
+        <div class="hero-panel">
+          <div class="wx-top-row">
+            <div>
+              <div class="big-num" id="wxTemp">—°C</div>
+              <div class="big-label" id="wxCond">Checking Open-Meteo…</div>
+              <div style="font-size:11.5px;color:var(--faint);margin-top:2px;" id="wxFeels">Feels like —°C</div>
+            </div>
+            <div class="compass-wrap" aria-label="Wind bearing compass">
+              <svg viewBox="0 0 72 72" width="72" height="72">
+                <circle cx="36" cy="36" r="30" fill="none" stroke="rgba(111,209,184,0.22)" stroke-width="1.5"/>
+                <circle cx="36" cy="36" r="22" fill="none" stroke="rgba(111,209,184,0.12)" stroke-dasharray="3 3"/>
+                <text x="36" y="13" text-anchor="middle" fill="#6fd1b8" font-size="8" font-weight="700">N</text>
+                <text x="36" y="64" text-anchor="middle" fill="#627e7b" font-size="7.5">S</text>
+                <text x="61" y="38.5" text-anchor="middle" fill="#627e7b" font-size="7.5">E</text>
+                <text x="11" y="38.5" text-anchor="middle" fill="#627e7b" font-size="7.5">W</text>
+                <g id="compassNeedle" transform="rotate(0 36 36)" style="transition:transform 0.45s ease;">
+                  <line x1="36" y1="36" x2="36" y2="16" stroke="#6fd1b8" stroke-width="2.2" stroke-linecap="round"/>
+                  <polygon points="36,11 32.5,19 39.5,19" fill="#e8c468"/>
+                </g>
+                <circle cx="36" cy="36" r="3" fill="#6fd1b8"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="wx-metrics">
+            <div class="mini-stat"><span>Wind</span><strong id="wxWind">—</strong></div>
+            <div class="mini-stat"><span>Pressure</span><strong id="wxPres">—</strong></div>
+            <div class="mini-stat"><span>Cloud</span><strong id="wxCloud">—</strong></div>
+            <div class="mini-stat"><span>Rain %</span><strong id="wxRain">—</strong></div>
+          </div>
+
+          <div class="spark-box">
+            <div class="spark-head">
+              <span>12-hour temperature curve</span>
+              <span id="sparkLabel">Awaiting live feed</span>
+            </div>
+            <div id="wxSpark"></div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="launch" id="wxLaunch" href="./weatherops/index.html" data-app="WeatherOps">Open WeatherOps →</a>
+          <div class="quick-row">
+            <a class="q-chip" data-app="WeatherOps" data-sub="radar" href="./weatherops/index.html#radar">Radar</a>
+            <a class="q-chip" data-app="WeatherOps" data-sub="cloudlab" href="./weatherops/index.html#cloudlab">Cloud Lab</a>
+            <a class="q-chip" data-app="WeatherOps" data-sub="skylog" href="./weatherops/index.html#skylog">Sky Log</a>
+            <button class="q-chip" id="copyWxBtn" type="button" style="border-color:rgba(111,209,184,0.34);color:var(--accent);">Copy weather note</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    
+    <details id="suiteRoadmap15131" class="bento-tile-15261" style="padding:0;cursor:default;">
+      <summary>
+        <span>Roadmap · v15.1.8 → v15.2</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;"><span class="rm-badge-15131">13 Shipped · Live QA</span><span aria-hidden="true">▾</span></span>
+      </summary>
+      <div class="rm-body-15131">
+        <div>
+          <div class="rm-col-title-15131">Shipped (v15.1.8 — Latest)</div>
+          <ul class="rm-list-15131"><li><strong>v15.1.8 — Phase 1 Hatch Week Polish:</strong> Plain-English Wind Context Card, Pre-Hatch Readiness Checklist, One-Tap Daily Snapshot Card, Low-Light Frame Enhancer, and opt-in 2–5 kHz Pip Audio Highlighter.</li>
+<li><strong>v15.1.8 — Boxing Day &amp; Hatch Week Pack:</strong> Dec 25–26 Nest #1 log update (Day 5/6), Bedside Wallboard Mode, Disturbance &amp; Return-Time Tracker, Nest Comfort Index, Hands-Free Voice Log, Hatch Week Scrub Timeline, One-Click JSON/CSV/Print Backup.</li>
+<li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.8</span><span>Live Hatch Cam — split pip-watch, night-vision/loupe, 8-event AEDT auto-stamp log, check-in timer</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.2</span><span>Cursor Aura v3 unified across all 3 apps (Off / Soft / Strong)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.1</span><span>Zero-Bug QA Patch (#woMobSettingsBtn, Grand Archive timestamp fix, 14/14 Smart Search, Midnight chip)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1</span><span>Grand Archive (97 entries), Fire & Smoke+, Catchments+, Smart Search (Ctrl+K/⌘K), Offline Cache & Readiness</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.26.1</span><span>Obsidian Glass × Spatial Bento + OLED Midnight theme revamp</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.26</span><span>Field Almanac (Buninyong NOAA daylight curve, Southern Hemisphere lunar calendar, Hatch calendar)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.25.6</span><span>Multi-pattern Haptics (SuiteHaptics) & Feel/Chime profiles</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.25.1–.2</span><span>Live Open-Meteo Air Quality, Hydrology Centre & Fire Weather (0 "NOT INTEGRATED" cards)</span></li></ul>
+        </div>
+        <div>
+          <div class="rm-col-title-15131" style="color:#fbbf24;">Up Next (Road to v15.2 · Hatch &amp; Fledge)</div>
+          <ul class="rm-list-15131"><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.8</span><span>Atmosphere &amp; Immersion Pack (Atmos FX, Status Ribbon, Split Studio, Sky Dome, Ambient Mixer)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.8</span><span>Featured Nest Clips gallery + Android Haptics v2 fix (stronger durations, diagnostics, 80ms test)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 next">v15.1.8</span><span>Offline Maps+ (Cached Buninyong ridge & radar tiles)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 next">v15.1.8</span><span>Season Export (Printable PDF/HTML nest keepsake)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 next">v15.2</span><span>Fledge Edition (First-flight tracker, stats & full polish)</span></li></ul>
+        </div>
+      </div>
+    </details>
+
+    <section class="paths-panel" id="pathsPanel" aria-label="Folder path settings">
+      <div class="paths-grid">
+        <div>
+          <label for="ornopsPath">OrnOps path</label>
+          <input id="ornopsPath" type="text" placeholder="./ornops/index.html">
+          <div class="quick-row" style="margin-top:6px;">
+            <button class="q-chip" type="button" data-set-o="./ornops/index.html">Unified (/ornops)</button>
+            <button class="q-chip" type="button" data-set-o="https://phenomenal-starburst-dd6516.netlify.app">Live Netlify</button>
+            <button class="q-chip" type="button" data-set-o="./OrnOps_v14.3.6_weatherops_link/index.html">weatherops_link</button>
+            <button class="q-chip" type="button" data-set-o="./OrnOps_v14.3.6_qa_149/index.html">qa_149</button>
+            <button class="q-chip" type="button" data-set-o="./OrnOps/index.html">ornops</button>
+          </div>
+        </div>
+        <div>
+          <label for="wxPath">WeatherOps path</label>
+          <input id="wxPath" type="text" placeholder="./weatherops/index.html">
+          <div class="quick-row" style="margin-top:6px;">
+            <button class="q-chip" type="button" data-set-w="./weatherops/index.html">Unified (/weatherops)</button>
+            <button class="q-chip" type="button" data-set-w="https://peppy-twilight-d3e97b.netlify.app">Live Netlify</button>
+            <button class="q-chip" type="button" data-set-w="./WeatherOps_v1.2_Atmosphere/index.html">v1.2</button>
+            <button class="q-chip" type="button" data-set-w="./WeatherOps_v1.1_Atmosphere/index.html">v1.1</button>
+            <button class="q-chip" type="button" data-set-w="./WeatherOps/index.html">weatherops</button>
+          </div>
+        </div>
+      </div>
+      <div class="paths-actions">
+        <span style="font-size:12px;color:var(--accent);" id="pathsMsg"></span>
+        <div style="display:flex;gap:7px;">
+          <button class="pill-btn" id="pathsResetBtn" type="button">Reset defaults</button>
+          <button class="pill-btn" id="pathsSaveBtn" type="button" style="border-color:var(--accent);color:var(--accent);">Save paths</button>
+        </div>
+      </div>
+      <div class="paths-account" id="pathsAccount">
+        <div class="paths-account-title">Local Account &amp; Passcode</div>
+        <div class="acct-grid">
+          <input id="acctCurPass" type="password" placeholder="Current passcode" autocomplete="current-password">
+          <input id="acctNewPass" type="password" placeholder="New passcode (min 4)" autocomplete="new-password">
+          <input id="acctNewConfirm" type="password" placeholder="Confirm new passcode" autocomplete="new-password">
+        </div>
+        <div class="paths-actions" style="margin-top:8px;">
+          <span style="font-size:12px;color:var(--muted);" id="acctMsg"></span>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="pill-btn" id="acctRemoveBtn" type="button" style="color:#f7a29b;border-color:rgba(247,162,155,0.34);">Remove lock</button>
+            <button class="pill-btn" id="acctChangeBtn" type="button" style="border-color:var(--accent);color:var(--accent);">Change passcode</button>
+          </div>
+        </div>
+        <div class="auth-reset-box" id="acctRemoveConfirm">
+          <div>Remove the local Suite Hub account and unlock immediately?</div>
+          <div class="auth-reset-actions">
+            <button class="pill-btn" id="acctRemoveCancel" type="button">Cancel</button>
+            <button class="pill-btn" id="acctRemoveYes" type="button" style="color:#f7a29b;border-color:rgba(247,162,155,0.45);">Yes, remove lock</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">Same-tab suite launcher · Open-Meteo CC BY 4.0 · Local settings only</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+    <div class="auth-card" id="authCard">
+      <button class="auth-close-btn" id="authCloseBtn" type="button" aria-label="Close sign in dialog">×</button>
+      <div class="auth-head">
+        <div class="logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <div>
+          <div class="auth-title" id="authHeading">Create Suite Hub Account</div>
+          <div class="auth-sub" id="authSub">Set up a local username and passcode for this device.</div>
+        </div>
+      </div>
+      <form id="authForm" autocomplete="off">
+        <div class="auth-field">
+          <label for="authUser">Display name / Username</label>
+          <input id="authUser" type="text" placeholder="e.g. Henry" maxlength="40" autocomplete="username">
+        </div>
+        <div class="auth-field">
+          <label for="authPass">Passcode</label>
+          <input id="authPass" type="password" placeholder="Minimum 4 characters" autocomplete="current-password">
+        </div>
+        <div class="auth-field" id="authConfirmWrap">
+          <label for="authConfirm">Confirm passcode</label>
+          <input id="authConfirm" type="password" placeholder="Re-enter passcode" autocomplete="new-password">
+        </div>
+        <label class="auth-check" for="authRemember">
+          <input id="authRemember" type="checkbox" checked>
+          <span>Remember this device</span>
+        </label>
+        <div class="auth-err" id="authErr" role="alert"></div>
+        <button class="auth-submit" id="authSubmitBtn" type="submit">Create account</button>
+      </form>
+      <div class="auth-links" id="authForgotWrap" style="display:none;">
+        <button class="auth-link-btn" id="authForgotBtn" type="button">Forgot passcode? Reset local account</button>
+      </div>
+      <div class="auth-reset-box" id="authResetBox">
+        <div>This clears only the local Suite Hub lock on this device. Your OrnOps and WeatherOps data stay untouched.</div>
+        <div class="auth-reset-actions">
+          <button class="pill-btn" id="authResetCancel" type="button">Cancel</button>
+          <button class="pill-btn" id="authResetConfirm" type="button" style="color:#f7a29b;border-color:rgba(247,162,155,0.45);">Reset account</button>
+        </div>
+      </div>
+      <div class="auth-foot">Local device lock only · Not server-side security</div>
+    </div>
+  </div>
+
+
+  <script>
+  (function () {
+    'use strict';
+
+    const STORE_KEY = 'myapps_launcher_v2';
+    const DEF_O = './ornops/index.html';
+    const DEF_W = './weatherops/index.html';
+    const LEGACY_O = ['https://phenomenal-starburst-dd6516.netlify.app', './OrnOps_v14.3.6_weatherops_link/index.html', './OrnOps_v14.3.6_qa_149/index.html', './OrnOps/index.html'];
+    const LEGACY_W = ['https://peppy-twilight-d3e97b.netlify.app', './WeatherOps_v1.2_Atmosphere/index.html', './WeatherOps_v1.1_Atmosphere/index.html', './WeatherOps/index.html'];
+    const THEMES = { dark: '#081214', midnight: '#070f1d', contrast: '#060606', oled: '#000000' };
+    const ORDER = ['dark', 'midnight', 'contrast', 'oled'];
+    const LABELS = { dark: 'Dark', midnight: 'Midnight', contrast: 'Contrast', oled: 'OLED' };
+    const WMO = {
+      0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Rime fog',
+      51:'Light drizzle',53:'Drizzle',55:'Dense drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',
+      80:'Light showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Storm w/ hail',99:'Severe storm'
+    };
+
+    const mem = new Map();
+    const safeStorage = {
+      get(k) {
+        try {
+          const s = typeof window !== 'undefined' ? window.localStorage : null;
+          if (s && typeof s.getItem === 'function') {
+            const v = s.getItem(k);
+            if (v !== null && v !== undefined) return v;
+          }
+        } catch (e) {}
+        return mem.has(k) ? mem.get(k) : null;
+      },
+      set(k, v) {
+        const str = String(v);
+        mem.set(k, str);
+        try {
+          const s = typeof window !== 'undefined' ? window.localStorage : null;
+          if (s && typeof s.setItem === 'function') { s.setItem(k, str); return true; }
+        } catch (e) {}
+        return false;
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const isSafePath = (u) => {
+      const s = String(u || '').trim();
+      return !!s && !/^(javascript|data|vbscript|blob):/i.test(s);
+    };
+    const cleanPath = (u, fb) => (isSafePath(u) ? String(u).trim() : fb);
+    const degCompass = (d) => {
+      if (!Number.isFinite(Number(d))) return '—';
+      const dirs = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+      return dirs[Math.round((((Number(d) % 360) + 360) % 360) / 22.5) % 16];
+    };
+
+    function loadState() {
+      const raw = safeStorage.get(STORE_KEY);
+      if (!raw) return { theme: 'dark', ornops: DEF_O, weatherops: DEF_W };
+      try {
+        const p = JSON.parse(raw);
+        const rawO = cleanPath(p.ornops, DEF_O);
+        const rawW = cleanPath(p.weatherops, DEF_W);
+        const o = LEGACY_O.includes(rawO) ? DEF_O : rawO;
+        const w = LEGACY_W.includes(rawW) ? DEF_W : rawW;
+        const st = safeStorage.get('suitehub_theme_v1'); const next = { theme: THEMES[st] ? st : (THEMES[p.theme] ? p.theme : 'dark'), ornops: o, weatherops: w };
+        if (o !== rawO || w !== rawW) safeStorage.set(STORE_KEY, JSON.stringify(next));
+        return next;
+      } catch (e) { return { theme: 'dark', ornops: DEF_O, weatherops: DEF_W }; }
+    }
+
+    let state = loadState();
+    let lastWeatherNote = 'Buninyong · Weather snapshot unavailable (offline)';
+    let toastTimer = null;
+
+    function saveState() { safeStorage.set(STORE_KEY, JSON.stringify(state)); }
+    function showToast(msg) {
+      const t = $('toast'); if (!t) return;
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
+    }
+
+    function applyTheme(t) {
+      state.theme = THEMES[t] ? t : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', THEMES[state.theme]);
+      $('themeBtn').textContent = LABELS[state.theme];
+      safeStorage.set('suitehub_theme_v1', state.theme);
+      saveState();
+    }
+    function applyPerf(mode) {
+      const m = mode === 'saver' ? 'saver' : 'standard';
+      document.documentElement.setAttribute('data-perf', m);
+      safeStorage.set('suitehub_perf_v1', m);
+      const pb = $('perfBtn');
+      if (pb) pb.textContent = m === 'saver' ? 'iPad Saver' : 'Std';
+    }
+    function bindPerf() {
+      const pb = $('perfBtn');
+      if (pb) pb.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-perf') === 'saver' ? 'saver' : 'standard';
+        applyPerf(cur === 'saver' ? 'standard' : 'saver');
+      });
+      applyPerf(safeStorage.get('suitehub_perf_v1') || 'standard');
+    }
+    bindPerf();
+    (function applySuiteAccent1506(){
+  const MAP = { mint: '#6fd1b8', cyan: '#38bdf8', amber: '#fbbf24', rose: '#fb7185', lavender: '#c084fc' };
+  try {
+    const k = localStorage.getItem('suitehub_accent_v1') || 'mint';
+    const hex = MAP[k] || MAP.mint;
+    const r = document.documentElement;
+    r.style.setProperty('--accent', hex);
+    r.style.setProperty('--mint', hex);
+  } catch (e) {}
+})();
+
+    (function initSuiteWidgets14429() {
+      const K = 'suitehub_widgets_v1';
+      let w = { ornops: true, weather: true, dots: true };
+      try { const r = safeStorage.get(K); if (r) w = Object.assign(w, JSON.parse(r)); } catch (e) {}
+      const applyW = () => {
+        const cards = document.querySelectorAll('.grid > article.card');
+        if (cards[0]) cards[0].style.display = w.ornops ? '' : 'none';
+        if (cards[1]) cards[1].style.display = w.weather ? '' : 'none';
+        const ad = $('ambientDots');
+        if (ad) ad.style.display = w.dots ? '' : 'none';
+        if ($('wgOrnOps')) $('wgOrnOps').checked = !!w.ornops;
+        if ($('wgWeather')) $('wgWeather').checked = !!w.weather;
+        if ($('wgDots')) $('wgDots').checked = !!w.dots;
+        safeStorage.set(K, JSON.stringify(w));
+      };
+      const wb = $('widgetsBtn'), wp = $('widgetsPanel');
+      if (wb && wp) wb.addEventListener('click', () => { wp.style.display = wp.style.display === 'none' ? 'flex' : 'none'; });
+      [['wgOrnOps','ornops'],['wgWeather','weather'],['wgDots','dots']].forEach(([id, key]) => {
+        const el = $(id); if (el) el.addEventListener('change', () => { w[key] = el.checked; applyW(); });
+      });
+      applyW();
+    })();
+
+
+    function applyLinks() {
+      const o = cleanPath(state.ornops, DEF_O);
+      const w = cleanPath(state.weatherops, DEF_W);
+      $('ornopsLaunch').href = o;
+      $('wxLaunch').href = w;
+      $('ornopsPath').value = o;
+      $('wxPath').value = w;
+      document.querySelectorAll('[data-app="OrnOps"][data-sub]').forEach((el) => {
+        el.href = `${o}#${el.getAttribute('data-sub')}`;
+      });
+      document.querySelectorAll('[data-app="WeatherOps"][data-sub]').forEach((el) => {
+        el.href = `${w}#${el.getAttribute('data-sub')}`;
+      });
+    }
+
+    function updateClock() {
+      const d = new Date();
+      try {
+        const str = d.toLocaleString('en-AU', {
+          timeZone: 'Australia/Melbourne', weekday: 'short', day: 'numeric', month: 'short',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        });
+        $('melbClock').textContent = `Buninyong, VIC · ${str} Melb`;
+      } catch (e) {
+        $('melbClock').textContent = `Buninyong, VIC · ${d.toISOString().slice(11,16)}`;
+      }
+    }
+
+    function updateTimeline() {
+      let todayStr = new Date().toISOString().slice(0, 10);
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Australia/Melbourne', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(new Date());
+        const get = (t) => (parts.find((p) => p.type === t) || {}).value || '01';
+        todayStr = `${get('year')}-${get('month')}-${get('day')}`;
+      } catch (e) {}
+      const dayMs = 86400000;
+      const startMs = new Date('2026-12-18T12:00:00Z').getTime();
+      const hatchMs = new Date('2027-01-01T12:00:00Z').getTime();
+      const fledgeMs = new Date('2027-01-17T12:00:00Z').getTime();
+      const nowMs = new Date(`${todayStr}T12:00:00Z`).getTime();
+
+      const pct = Math.max(4, Math.min(98, ((nowMs - startMs) / (fledgeMs - startMs)) * 100));
+      $('tlFill').style.width = `${pct.toFixed(1)}%`;
+      $('tlMarker').style.left = `${pct.toFixed(1)}%`;
+
+      const diff = Math.round((hatchMs - nowMs) / dayMs);
+      if (diff > 0) {
+        $('hatchNum').textContent = `${diff}d`;
+        $('hatchLabel').textContent = 'to Jan 1–3, 2027 hatch window';
+      } else if (diff >= -2) {
+        $('hatchNum').textContent = `Day ${1 - diff}`;
+        $('hatchLabel').textContent = 'hatch window active!';
+        $('stopHatch').classList.add('done');
+      } else {
+        $('hatchNum').textContent = `Day ${1 - diff}`;
+        $('hatchLabel').textContent = 'post-hatch · fledge watch';
+        $('stopHatch').classList.add('done');
+        if (nowMs >= fledgeMs) $('stopFledge').classList.add('done');
+      }
+    }
+
+    function renderSparkline(vals, isOffline) {
+      const box = $('wxSpark');
+      const W = 380, H = 48, p = 6;
+      const mn = Math.min.apply(null, vals) - 1;
+      const mx = Math.max.apply(null, vals) + 1;
+      const x = (i) => p + (i / Math.max(1, vals.length - 1)) * (W - p * 2);
+      const y = (v) => p + (H - p * 2) - ((v - mn) / Math.max(0.5, mx - mn)) * (H - p * 2);
+      const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      const area = `${x(0).toFixed(1)},${(H - p).toFixed(1)} ${pts} ${x(vals.length - 1).toFixed(1)},${(H - p).toFixed(1)}`;
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+        <polygon points="${area}" fill="${isOffline ? 'rgba(146,173,169,0.08)' : 'rgba(111,209,184,0.14)'}"/>
+        <polyline points="${pts}" fill="none" stroke="${isOffline ? '#6f8987' : '#6fd1b8'}" stroke-width="2" ${isOffline ? 'stroke-dasharray="4 4"' : ''} stroke-linejoin="round"/>
+        <circle cx="${x(0).toFixed(1)}" cy="${y(vals[0]).toFixed(1)}" r="2.8" fill="${isOffline ? '#6f8987' : '#6fd1b8'}"/>
+      </svg>`;
+    }
+
+    function computeHeatWatch(c) {
+      const t = Number(c.temperature_2m), g = Number(c.wind_gusts_10m), r = Number(c.precipitation || 0);
+      if (t >= 37 || g >= 60) return { level: 'Severe', cls: 'badge badge-severe' };
+      if (t >= 33 || g >= 42 || r >= 6) return { level: 'Caution', cls: 'badge badge-caution' };
+      if (t >= 29 || g >= 30 || r >= 2) return { level: 'Watch', cls: 'badge badge-watch' };
+      return { level: 'Low', cls: 'badge' };
+    }
+
+    async function loadWeather() {
+      $('wxCond').textContent = 'Refreshing Open-Meteo…';
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=-37.651&longitude=143.884'
+        + '&current=temperature_2m,apparent_temperature,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m'
+        + '&hourly=temperature_2m,precipitation_probability&timezone=Australia%2FMelbourne&forecast_days=2';
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const j = await res.json();
+        const c = j && j.current, h = j && j.hourly;
+        if (!c) throw new Error('Empty');
+        const cond = WMO[Number(c.weather_code)] || 'Variable';
+        const dir = degCompass(c.wind_direction_10m);
+        const hw = computeHeatWatch(c);
+        $('topHeatBadge').className = hw.cls;
+        $('topHeatBadge').textContent = `Heat Watch: ${hw.level}`;
+        $('wxTemp').textContent = `${Math.round(Number(c.temperature_2m))}°C`;
+        $('wxCond').textContent = cond;
+        $('wxFeels').textContent = `Feels like ${Math.round(Number(c.apparent_temperature))}°C`;
+        $('wxWind').textContent = `${dir} ${Math.round(Number(c.wind_speed_10m))}/${Math.round(Number(c.wind_gusts_10m))}`;
+        $('wxPres').textContent = `${Math.round(Number(c.pressure_msl))} hPa`;
+        $('wxCloud').textContent = `${Math.round(Number(c.cloud_cover))}%`;
+        $('compassNeedle').setAttribute('transform', `rotate(${Math.round(Number(c.wind_direction_10m) || 0)} 36 36)`);
+
+        const curK = String(c.time || '').slice(0, 13);
+        let hi = h && Array.isArray(h.time) ? h.time.findIndex((t) => String(t).slice(0, 13) >= curK) : 0;
+        if (hi < 0) hi = 0;
+        const rainP = h && h.precipitation_probability ? Math.round(Number(h.precipitation_probability[hi] || 0)) : 0;
+        $('wxRain').textContent = `${rainP}%`;
+        const temps = h && Array.isArray(h.temperature_2m) ? h.temperature_2m.slice(hi, hi + 12).map(Number).filter(Number.isFinite) : [];
+        if (temps.length >= 2) {
+          renderSparkline(temps, false);
+          $('sparkLabel').textContent = `${Math.round(Math.min.apply(null, temps))}° → ${Math.round(Math.max.apply(null, temps))}°`;
+        }
+        lastWeatherNote = `Buninyong · ${Math.round(Number(c.temperature_2m))}°C, ${dir} ${Math.round(Number(c.wind_speed_10m))} km/h (gusts ${Math.round(Number(c.wind_gusts_10m))}), ${Math.round(Number(c.pressure_msl))} hPa, Cloud ${Math.round(Number(c.cloud_cover))}% · Heat Watch: ${hw.level}`;
+      } catch (e) {
+        $('wxTemp').textContent = 'Offline';
+        $('wxCond').textContent = 'Live snapshot unavailable';
+        $('wxFeels').textContent = 'Tap Refresh when connected';
+        $('sparkLabel').textContent = 'Offline placeholder curve';
+        renderSparkline([14, 15, 16, 18, 19, 20, 19, 17, 16, 15, 14, 13], true);
+      }
+    }
+
+    function copyNote() {
+      const txt = lastWeatherNote;
+      const done = () => showToast('Copied weather note for OrnOps.');
+      let clip = null;
+      try { clip = (typeof navigator !== 'undefined' && navigator.clipboard) ? navigator.clipboard : null; } catch (e) {}
+      if (clip && typeof clip.writeText === 'function') {
+        clip.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+        return;
+      }
+      fallbackCopy(txt, done);
+    }
+    function fallbackCopy(txt, done) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showToast(txt); }
+      document.body.removeChild(ta);
+    }
+
+    function bind() {
+      $('themeBtn').addEventListener('click', () => {
+        applyTheme(ORDER[(ORDER.indexOf(state.theme) + 1) % ORDER.length]);
+      });
+      $('refreshBtn').addEventListener('click', () => { updateClock(); updateTimeline(); loadWeather(); });
+      $('copyWxBtn').addEventListener('click', copyNote);
+
+      $('pathsToggleBtn').addEventListener('click', () => {
+        const open = $('pathsPanel').classList.toggle('open');
+        $('pathsToggleBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-set-o]').forEach((b) => b.addEventListener('click', () => { $('ornopsPath').value = b.getAttribute('data-set-o'); }));
+      document.querySelectorAll('[data-set-w]').forEach((b) => b.addEventListener('click', () => { $('wxPath').value = b.getAttribute('data-set-w'); }));
+      $('pathsSaveBtn').addEventListener('click', () => {
+        const o = $('ornopsPath').value.trim(), w = $('wxPath').value.trim();
+        if (!isSafePath(o) || !isSafePath(w)) { $('pathsMsg').textContent = 'Rejected unsafe or empty path.'; return; }
+        state.ornops = o; state.weatherops = w; saveState(); applyLinks();
+        $('pathsMsg').textContent = 'Paths saved.'; setTimeout(() => { $('pathsMsg').textContent = ''; }, 2400);
+      });
+      $('pathsResetBtn').addEventListener('click', () => {
+        state.ornops = DEF_O; state.weatherops = DEF_W; saveState(); applyLinks();
+        $('pathsMsg').textContent = 'Defaults restored.'; setTimeout(() => { $('pathsMsg').textContent = ''; }, 2400);
+      });
+    }
+
+    function initAmbientEffects() {
+      try {
+        const reduced = (document.documentElement.getAttribute('data-perf') === 'saver') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        if (reduced) return;
+
+        // Floating upward ambient dots (lightweight canvas, capped at 36)
+        const canvas = $('ambientDots');
+        const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+        if (canvas && ctx) {
+          let w = 0, h = 0, rafId = 0, running = true;
+          const COUNT = 36;
+          const dots = [];
+          const palette = [
+            '111,209,184', // mint
+            '88,186,178',  // teal
+            '190,235,226', // soft seafoam
+            '255,255,255'  // soft white
+          ];
+          const resetDot = (d, randomY) => {
+            d.x = Math.random() * (w || 1280);
+            d.y = randomY ? Math.random() * (h || 720) : (h || 720) + 12 + Math.random() * 40;
+            d.r = 1.0 + Math.random() * 1.9;
+            d.vy = 0.16 + Math.random() * 0.36;
+            d.swayAmp = 0.14 + Math.random() * 0.32;
+            d.swayFreq = 0.004 + Math.random() * 0.008;
+            d.phase = Math.random() * Math.PI * 2;
+            d.maxAlpha = 0.16 + Math.random() * 0.32;
+            d.color = palette[Math.floor(Math.random() * palette.length)];
+            return d;
+          };
+          const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            w = window.innerWidth || 1280;
+            h = window.innerHeight || 720;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          resize();
+          for (let i = 0; i < COUNT; i++) dots.push(resetDot({}, true));
+          window.addEventListener('resize', resize, { passive: true });
+
+          const tick = () => {
+            if (!running) return;
+            ctx.clearRect(0, 0, w, h);
+            const isContrast = document.documentElement.getAttribute('data-theme') === 'contrast';
+            const alphaScale = isContrast ? 0.55 : 1;
+            for (let i = 0; i < dots.length; i++) {
+              const d = dots[i];
+              d.y -= d.vy;
+              d.phase += d.swayFreq;
+              d.x += Math.sin(d.phase) * d.swayAmp;
+              if (d.y < -18) resetDot(d, false);
+              if (d.x < -16) d.x = w + 16;
+              if (d.x > w + 16) d.x = -16;
+              const life = 1 - Math.max(0, Math.min(1, d.y / h));
+              const fade = life < 0.12 ? life / 0.12 : (life > 0.85 ? (1 - life) / 0.15 : 1);
+              const a = d.maxAlpha * fade * alphaScale;
+              if (a <= 0.01) continue;
+              ctx.beginPath();
+              ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(${d.color},${a.toFixed(3)})`;
+              ctx.fill();
+            }
+            rafId = requestAnimationFrame(tick);
+          };
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+              running = false;
+              if (rafId) cancelAnimationFrame(rafId);
+            } else if (!running) {
+              running = true;
+              rafId = requestAnimationFrame(tick);
+            }
+          });
+          rafId = requestAnimationFrame(tick);
+        }
+
+        // Smooth mouse-following aura (fine pointer / hover devices only)
+        const aura = $('cursorAura');
+        const hasFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (aura && hasFinePointer) {
+          let tx = -999, ty = -999, cx = -999, cy = -999, active = false, auraRaf = 0;
+          const moveAura = () => {
+            cx += (tx - cx) * 0.12;
+            cy += (ty - cy) * 0.12;
+            aura.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+            if (Math.abs(tx - cx) > 0.35 || Math.abs(ty - cy) > 0.35 || active) {
+              auraRaf = requestAnimationFrame(moveAura);
+            } else {
+              auraRaf = 0;
+            }
+          };
+          window.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            tx = e.clientX; ty = e.clientY;
+            if (!active) {
+              active = true;
+              if (cx < -500) { cx = tx; cy = ty; }
+              aura.style.opacity = '1';
+            }
+            if (!auraRaf) auraRaf = requestAnimationFrame(moveAura);
+          }, { passive: true });
+          const hideAura = () => {
+            active = false;
+            aura.style.opacity = '0';
+          };
+          document.addEventListener('pointerleave', hideAura);
+          window.addEventListener('blur', hideAura);
+        }
+      } catch (e) {}
+    }
+
+
+    // ---------- Local Auth Gate (zero backend, salted SHA-256) ----------
+    const AUTH_KEY = 'suitehub_auth_v1';
+    const SESS_KEY = 'suitehub_session_v1';
+    const sessMem = new Map();
+    const safeSession = {
+      get(k) {
+        try { return window.sessionStorage.getItem(k); }
+        catch (e) { return sessMem.has(k) ? sessMem.get(k) : null; }
+      },
+      set(k, v) {
+        try { window.sessionStorage.setItem(k, v); }
+        catch (e) { sessMem.set(k, String(v)); }
+      },
+      del(k) {
+        try { window.sessionStorage.removeItem(k); }
+        catch (e) { sessMem.delete(k); }
+      }
+    };
+
+    function randomSaltHex(len) {
+      const n = len || 16;
+      const bytes = new Uint8Array(n);
+      try {
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (let i = 0; i < n; i++) bytes[i] = Math.floor(Math.random() * 256);
+        }
+      } catch (e) {
+        for (let i = 0; i < n; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function fallbackHashHex(str) {
+      // Deterministic salted digest fallback when crypto.subtle is unavailable (e.g. non-secure file:// contexts)
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length, h3 = 0x9e3779b9 ^ str.length, h4 = 0x85ebca6b ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 2654435761);
+        h2 = Math.imul(h2 ^ c, 1597334677);
+        h3 = Math.imul(h3 ^ (c + i), 2246822507);
+        h4 = Math.imul(h4 ^ (c * 31), 3266489909);
+      }
+      const hex = (x) => (x >>> 0).toString(16).padStart(8, '0');
+      return 'fb:' + hex(h1) + hex(h2) + hex(h3) + hex(h4) + hex(h1 ^ h3) + hex(h2 ^ h4);
+    }
+
+    async function hashPasscode(salt, passcode) {
+      const input = String(salt) + ':' + String(passcode);
+      try {
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+          const buf = new TextEncoder().encode(input);
+          const digest = await window.crypto.subtle.digest('SHA-256', buf);
+          return 's256:' + Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      return fallbackHashHex(input);
+    }
+
+    function readAuth() {
+      const raw = safeStorage.get(AUTH_KEY);
+      if (!raw) return null;
+      try {
+        const p = JSON.parse(raw);
+        if (!p || !p.user || !p.salt || !p.hash) return null;
+        return p;
+      } catch (e) { return null; }
+    }
+
+    function writeAuth(rec) { safeStorage.set(AUTH_KEY, JSON.stringify(rec)); }
+    function clearAuth() {
+      try { window.localStorage.removeItem(AUTH_KEY); } catch (e) { mem.delete(AUTH_KEY); }
+      safeSession.del(SESS_KEY);
+    }
+
+    function shakeAuthCard() {
+      const card = $('authCard');
+      if (!card) return;
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+
+    let authModalMode = 'signin';
+    function renderAuthHeader(rec, unlocked) {
+      const pill = $('userPill');
+      const lockBtn = $('lockBtn');
+      const loginBtn = $('loginOpenBtn');
+      const signupBtn = $('signupOpenBtn');
+      if (rec && unlocked) {
+        pill.textContent = `Hi, ${rec.user}`;
+        pill.classList.add('show');
+        lockBtn.style.display = 'inline-flex';
+        if (loginBtn) loginBtn.style.display = 'none';
+        if (signupBtn) signupBtn.style.display = 'none';
+      } else {
+        pill.textContent = '';
+        pill.classList.remove('show');
+        lockBtn.style.display = 'none';
+        if (loginBtn) loginBtn.style.display = 'inline-flex';
+        if (signupBtn) signupBtn.style.display = 'inline-flex';
+      }
+      const acctSection = $('pathsAccount');
+      if (acctSection) acctSection.style.display = rec ? 'block' : 'none';
+    }
+
+    function openAuthGate(mode) {
+      authModalMode = mode === 'create' ? 'create' : 'signin';
+      const overlay = $('authOverlay');
+      const isCreate = authModalMode === 'create';
+      $('authHeading').textContent = isCreate ? 'Create Suite Hub Account' : 'Sign in to Suite Hub';
+      $('authSub').textContent = isCreate
+        ? 'Set up a local username and passcode for this device.'
+        : 'Enter your local username and passcode to unlock.';
+      $('authConfirmWrap').style.display = isCreate ? 'block' : 'none';
+      $('authSubmitBtn').textContent = isCreate ? 'Create account' : 'Sign in';
+      $('authForgotWrap').style.display = isCreate ? 'none' : 'flex';
+      $('authResetBox').classList.remove('open');
+      $('authErr').textContent = '';
+      $('authPass').value = '';
+      $('authConfirm').value = '';
+      if (isCreate) {
+        $('authUser').value = '';
+      } else {
+        const rec = readAuth();
+        $('authUser').value = rec ? rec.user : '';
+      }
+      $('authRemember').checked = true;
+      overlay.classList.add('open');
+      setTimeout(() => {
+        try { (isCreate ? $('authUser') : $('authPass')).focus(); } catch (e) {}
+      }, 60);
+    }
+
+    function closeAuthGate() {
+      $('authOverlay').classList.remove('open');
+      $('authResetBox').classList.remove('open');
+    }
+
+    function initAuth() {
+      const rec = readAuth();
+      const sessionUnlocked = safeSession.get(SESS_KEY) === '1';
+      if (rec && (sessionUnlocked || rec.remember === true)) {
+        safeSession.set(SESS_KEY, '1');
+        renderAuthHeader(rec, true);
+      } else {
+        renderAuthHeader(rec, false);
+      }
+      closeAuthGate();
+
+      const loginBtn = $('loginOpenBtn');
+      const signupBtn = $('signupOpenBtn');
+      const closeBtn = $('authCloseBtn');
+      const overlayEl = $('authOverlay');
+      if (loginBtn) loginBtn.addEventListener('click', () => openAuthGate('signin'));
+      if (signupBtn) signupBtn.addEventListener('click', () => openAuthGate('create'));
+      if (closeBtn) closeBtn.addEventListener('click', closeAuthGate);
+      if (overlayEl) overlayEl.addEventListener('click', (ev) => {
+        if (ev.target === overlayEl) closeAuthGate();
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && overlayEl && overlayEl.classList.contains('open')) {
+          closeAuthGate();
+        }
+      });
+
+      $('lockBtn').addEventListener('click', () => {
+        const cur = readAuth();
+        if (cur) { cur.remember = false; writeAuth(cur); }
+        safeSession.del(SESS_KEY);
+        renderAuthHeader(cur, false);
+        closeAuthGate();
+        showToast('Signed out of Suite Hub.');
+      });
+
+      $('authForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = $('authErr');
+        err.textContent = '';
+        const existing = readAuth();
+        const user = $('authUser').value.trim();
+        const pass = $('authPass').value;
+        const remember = !!$('authRemember').checked;
+
+        if (authModalMode === 'create' || !existing) {
+          const confirmPass = $('authConfirm').value;
+          if (!user) { err.textContent = 'Please enter a display name or username.'; shakeAuthCard(); return; }
+          if (pass.length < 4) { err.textContent = 'Passcode must be at least 4 characters.'; shakeAuthCard(); return; }
+          if (pass !== confirmPass) { err.textContent = 'Passcodes do not match.'; shakeAuthCard(); return; }
+          const salt = randomSaltHex(16);
+          const hash = await hashPasscode(salt, pass);
+          const next = { user, salt, hash, remember, createdAt: new Date().toISOString() };
+          writeAuth(next);
+          safeSession.set(SESS_KEY, '1');
+          renderAuthHeader(next, true);
+          closeAuthGate();
+          showToast(`Welcome, ${user}!`);
+          return;
+        }
+
+        if (!user || user.toLowerCase() !== String(existing.user).toLowerCase()) {
+          err.textContent = 'Incorrect username or passcode.';
+          shakeAuthCard();
+          return;
+        }
+        const candidate = await hashPasscode(existing.salt, pass);
+        if (candidate !== existing.hash) {
+          err.textContent = 'Incorrect username or passcode.';
+          shakeAuthCard();
+          return;
+        }
+        existing.remember = remember;
+        writeAuth(existing);
+        safeSession.set(SESS_KEY, '1');
+        renderAuthHeader(existing, true);
+        closeAuthGate();
+        showToast(`Signed in as ${existing.user}.`);
+      });
+
+      $('authForgotBtn').addEventListener('click', () => {
+        $('authResetBox').classList.toggle('open');
+      });
+      $('authResetCancel').addEventListener('click', () => {
+        $('authResetBox').classList.remove('open');
+      });
+      $('authResetConfirm').addEventListener('click', () => {
+        clearAuth();
+        renderAuthHeader(null, false);
+        openAuthGate('create');
+        showToast('Local account reset.');
+      });
+
+      $('acctChangeBtn').addEventListener('click', async () => {
+        const msg = $('acctMsg');
+        const curRec = readAuth();
+        if (!curRec) { msg.textContent = 'No local account active.'; return; }
+        const curP = $('acctCurPass').value;
+        const newP = $('acctNewPass').value;
+        const confP = $('acctNewConfirm').value;
+        const curHash = await hashPasscode(curRec.salt, curP);
+        if (curHash !== curRec.hash) {
+          msg.style.color = '#f7a29b';
+          msg.textContent = 'Current passcode is incorrect.';
+          return;
+        }
+        if (newP.length < 4) {
+          msg.style.color = '#f7a29b';
+          msg.textContent = 'New passcode must be at least 4 characters.';
+          return;
+        }
+        if (newP !== confP) {
+          msg.style.color = '#f7a29b';
+          msg.textContent = 'New passcodes do not match.';
+          return;
+        }
+        curRec.salt = randomSaltHex(16);
+        curRec.hash = await hashPasscode(curRec.salt, newP);
+        writeAuth(curRec);
+        $('acctCurPass').value = '';
+        $('acctNewPass').value = '';
+        $('acctNewConfirm').value = '';
+        msg.style.color = 'var(--accent)';
+        msg.textContent = 'Passcode updated.';
+        setTimeout(() => { msg.textContent = ''; }, 2600);
+      });
+
+      $('acctRemoveBtn').addEventListener('click', () => {
+        $('acctRemoveConfirm').classList.toggle('open');
+      });
+      $('acctRemoveCancel').addEventListener('click', () => {
+        $('acctRemoveConfirm').classList.remove('open');
+      });
+      $('acctRemoveYes').addEventListener('click', () => {
+        clearAuth();
+        $('acctRemoveConfirm').classList.remove('open');
+        $('pathsPanel').classList.remove('open');
+        $('pathsToggleBtn').setAttribute('aria-expanded', 'false');
+        renderAuthHeader(null, false);
+        openAuthGate('create');
+        showToast('Local lock removed.');
+      });
+    }
+
+    try {
+      applyTheme(state.theme);
+      applyLinks();
+      updateClock();
+      setInterval(updateClock, 30000);
+      updateTimeline();
+      renderSparkline([14, 15, 16, 18, 19, 20, 19, 17, 16, 15, 14, 13], true);
+      bind();
+      initAmbientEffects();
+      initAuth();
+      loadWeather();
+    } catch (err) {
+      try { document.body.textContent = 'Launcher error: ' + (err && err.message ? err.message : String(err)); } catch (e) {}
+    }
+  })();
+  </script>
+<div id="kioskOverlay" style="display:none;position:fixed;inset:0;z-index:9990;background:#050b0e;color:#eef6f4;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:16px;">
+  <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent,#6fd1b8);font-weight:700;">OrnOps × WeatherOps · Field Kiosk · Buninyong VIC</div>
+  <div id="kioskClock" style="font-size:clamp(46px,10vw,96px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;">--:--</div>
+  <div id="kioskPanel" style="font-size:clamp(18px,3vw,28px);color:#cde4df;font-weight:600;">Hatch Window: Jan 1–3, 2027 · Nest #1 (3 eggs)</div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px;">
+    <select id="kioskCycleSel" class="pill-btn" aria-label="Auto-cycle dash views"><option value="0">Cycle: Off</option><option value="15">Cycle: 15s</option><option value="30">Cycle: 30s</option><option value="60">Cycle: 60s</option></select>
+    <button type="button" class="pill-btn" id="kioskOledBtn">OLED Dim: OFF</button>
+    <button type="button" class="pill-btn" id="kioskExitBtn" style="border-color:var(--accent,#6fd1b8);color:var(--accent,#6fd1b8);">Exit Kiosk</button>
+  </div>
+</div>
+<script>
+(function initKiosk15012(){
+  let cTimer=null, cycTimer=null, viewIdx=0, dim=false;
+  const views=()=>{
+    const hNum=(document.getElementById('hatchNum')||{}).textContent||'—';
+    const wTmp=(document.getElementById('wxTemp')||{}).textContent||'—';
+    const wWnd=(document.getElementById('wxWind')||{}).textContent||'—';
+    return [`Hatch Window: ${hNum} to Jan 1–3, 2027 · Nest #1 (3 eggs)`,`Buninyong Weather: ${wTmp} · Wind ${wWnd}`,'Season 2026–27 · Dusk & Kestrel · 97 Archive Logs'];
+  };
+  const tick=()=>{
+    const el=document.getElementById('kioskClock'); if(!el)return;
+    try{el.textContent=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' AEDT';}
+    catch{el.textContent=new Date().toISOString().slice(11,19);}
+  };
+  const stop=()=>{if(cTimer){clearInterval(cTimer);cTimer=null;}if(cycTimer){clearInterval(cycTimer);cycTimer=null;}};
+  const kb=document.getElementById('kioskBtn'), ko=document.getElementById('kioskOverlay'), ex=document.getElementById('kioskExitBtn'), ob=document.getElementById('kioskOledBtn'), cs=document.getElementById('kioskCycleSel'), kp=document.getElementById('kioskPanel');
+  if(kb&&ko)kb.addEventListener('click',()=>{ko.style.display='flex';tick();cTimer=setInterval(tick,1000);});
+  if(ex&&ko)ex.addEventListener('click',()=>{ko.style.display='none';stop();});
+  if(ob&&ko)ob.addEventListener('click',()=>{dim=!dim;ko.style.opacity=dim?'0.62':'1';ko.style.background=dim?'#000':'#050b0e';ob.textContent='OLED Dim: '+(dim?'ON':'OFF');});
+  if(cs&&kp)cs.addEventListener('change',()=>{if(cycTimer){clearInterval(cycTimer);cycTimer=null;}const sec=Number(cs.value)||0;if(sec>0)cycTimer=setInterval(()=>{const arr=views();viewIdx=(viewIdx+1)%arr.length;kp.textContent=arr[viewIdx];},sec*1000);});
+})();
+</script>
+
+<script id="v15020HubScript">
+(function(){
+  const LAYOUT_KEY = 'suitehub_layout_v1';
+  function getLayout(){ try { const v = localStorage.getItem(LAYOUT_KEY); return (v==='compact'||v==='storm')?v:'default'; } catch(e){ return 'default'; } }
+  function applyLayout(v){
+    document.body.classList.remove('layout-default','layout-compact','layout-storm');
+    document.body.classList.add('layout-' + v);
+    try { localStorage.setItem(LAYOUT_KEY, v); } catch(e){}
+    document.querySelectorAll('[data-hub-layout]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-hub-layout')===v));
+  }
+  function calcStorageKB(){
+    let total = 0;
+    try { for (let i=0; i<localStorage.length; i++){ const k=localStorage.key(i)||''; total += k.length + (localStorage.getItem(k)||'').length; } } catch(e){}
+    return (total * 2 / 1024).toFixed(1);
+  }
+  function mountBar(){
+    if (document.getElementById('v1520QaBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'v1520QaBar';
+    bar.className = 'v1520-bar';
+    bar.setAttribute('role','region');
+    bar.setAttribute('aria-label','Suite v15.1.8 QA status and layout presets');
+    const swStatus = ('serviceWorker' in navigator) ? 'SW ready' : 'Offline HTML';
+    bar.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">'
+      + '<span class="v1520-badge" aria-label="Zero-error QA badge">✓ Zero-Error QA · v15.1.8</span>'
+      + '<span id="v1520Stats">Storage: ' + calcStorageKB() + ' KB · ' + swStatus + '</span>'
+      + '</div>'
+      + '<div style="display:flex;gap:6px;align-items:center;" aria-label="Custom layout presets">'
+      + '<span style="opacity:.75;">Layout:</span>'
+      + '<button type="button" class="v1520-preset-btn" data-hub-layout="default" aria-label="Default layout preset">Default</button>'
+      + '<button type="button" class="v1520-preset-btn" data-hub-layout="compact" aria-label="Compact iPad layout preset">Compact iPad</button>'
+      + '<button type="button" class="v1520-preset-btn" data-hub-layout="storm" aria-label="Storm Chaser layout preset">Storm Chaser</button>'
+      + '</div>';
+    document.body.appendChild(bar);
+    bar.querySelectorAll('[data-hub-layout]').forEach(btn=>{
+      btn.addEventListener('click', ()=>applyLayout(btn.getAttribute('data-hub-layout')));
+    });
+    applyLayout(getLayout());
+  }
+  window.addEventListener('storage', (e)=>{ if (e.key === LAYOUT_KEY) applyLayout(getLayout()); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountBar);
+  else mountBar();
+})();
+</script>
+
+
+<script id="suiteHapticsV15256">
+(function(){
+  const HAP_ON_KEY = 'suitehub_haptics_v1';
+  const HAP_PROF_KEY = 'suitehub_haptic_profile_v1';
+  const HAP_QUIET_MUTE_KEY = 'suitehub_haptics_quiet_mute_v1';
+  const SFX_PROF_KEY = 'suitehub_sfx_profile_v1';
+  let lastDetent = 0;
+  let lastResult = 'idle';
+
+  // Tuned v15.1.8 durations so Android linear/ERM motors actually feel every pulse
+  const PATTERNS = {
+    off:     { tap:0, nav:0, toggle:0, detent:0, success:0, warning:0, error:0, milestone:0 },
+    soft:    { tap:18, nav:18, toggle:22, detent:12, success:[20,38,26], warning:[26,45,26], error:[32,42,32], milestone:[20,30,22,30,34] },
+    crisp:   { tap:28, nav:30, toggle:34, detent:16, success:[28,36,42], warning:[38,44,38], error:[46,42,38], milestone:[28,30,32,30,48] },
+    dynamic: { tap:30, nav:34, toggle:[26,30,38], detent:18, success:[32,36,52], warning:[42,48,34,48,46], error:[55,44,40], milestone:[32,30,42,30,55] },
+    pulse:   { tap:[45,30,45], nav:[50,30,50], toggle:[55,34,62], detent:22, success:[52,38,72], warning:[60,48,60,48,60], error:[72,48,72], milestone:[50,35,62,35,75] }
+  };
+  const SFX_PROFILES = {
+    default:   { label:'Default',   scale:1.0,  type:'sine',     palette:['#82cbae','#a4d9c4','#d2ece2'], count:7 },
+    minimal:   { label:'Minimal',   scale:0.88, type:'sine',     palette:['#94a3b8','#cbd5e1','#5eead4'], count:4 },
+    botanical: { label:'Botanical', scale:1.12, type:'triangle', palette:['#34d399','#86efac','#fef08a'], count:9 },
+    telemetry: { label:'Telemetry', scale:1.28, type:'sine',     palette:['#38bdf8','#5eead4','#a78bfa'], count:6 }
+  };
+
+  function isSupported(){
+    return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+  }
+  function isReduced(){
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch(e){ return false; }
+  }
+  function isQuietMuteOn(){
+    try { return localStorage.getItem(HAP_QUIET_MUTE_KEY) === '1'; } catch(e){ return false; }
+  }
+  function isQuietNow(){
+    try {
+      const hr = Number(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Melbourne', hour: '2-digit', hour12: false }).format(new Date()));
+      return hr >= 22 || hr < 7;
+    } catch(e){ return false; }
+  }
+  function isEnabled(){
+    try {
+      const v = localStorage.getItem(HAP_ON_KEY);
+      if (v === '0' || v === 'false') return false;
+      return true;
+    } catch(e){ return true; }
+  }
+  function setEnabled(on){
+    try { localStorage.setItem(HAP_ON_KEY, on ? '1' : '0'); } catch(e){}
+    updateDiagUI();
+  }
+  function getProfile(){
+    try {
+      const v = localStorage.getItem(HAP_PROF_KEY);
+      if (v && PATTERNS[v]) return v;
+    } catch(e){}
+    return 'dynamic';
+  }
+  function setProfile(p){
+    const key = PATTERNS[p] ? p : 'dynamic';
+    try { localStorage.setItem(HAP_PROF_KEY, key); } catch(e){}
+    if (key === 'off') setEnabled(false);
+    else if (!isEnabled()) setEnabled(true);
+    updateDiagUI();
+    return key;
+  }
+  function getSfxProfile(){
+    try {
+      const v = localStorage.getItem(SFX_PROF_KEY);
+      if (v && SFX_PROFILES[v]) return v;
+    } catch(e){}
+    return 'default';
+  }
+  function setSfxProfile(p){
+    const key = SFX_PROFILES[p] ? p : 'default';
+    try { localStorage.setItem(SFX_PROF_KEY, key); } catch(e){}
+    return key;
+  }
+  function getDiagnostics(){
+    const api = isSupported() ? 'Supported' : 'Not supported (iOS/Safari)';
+    const enabled = isEnabled() && getProfile() !== 'off';
+    return { api, enabled, profile: getProfile(), quietMute: isQuietMuteOn(), quietNow: isQuietNow(), lastResult };
+  }
+  function updateDiagUI(){
+    try {
+      const el = document.getElementById('hapDiagLine1515');
+      if (!el) return;
+      const d = getDiagnostics();
+      el.textContent = 'API: ' + d.api + ' · Enabled: ' + (d.enabled ? 'Yes' : 'No') + ' · Profile: ' + d.profile + ' · Last: ' + d.lastResult;
+    } catch(e){}
+  }
+  function trigger(eventKind, force){
+    const kind = eventKind || 'tap';
+    if (!isSupported()) { lastResult = 'blocked(unsupported)'; updateDiagUI(); return false; }
+    if (!force) {
+      if (!isEnabled()) { lastResult = 'blocked(disabled)'; updateDiagUI(); return false; }
+      if (getProfile() === 'off') { lastResult = 'blocked(profile-off)'; updateDiagUI(); return false; }
+      if (isReduced()) { lastResult = 'blocked(reduced-motion)'; updateDiagUI(); return false; }
+      if (isQuietMuteOn() && isQuietNow()) { lastResult = 'blocked(quiet-hours)'; updateDiagUI(); return false; }
+    }
+    if (kind === 'detent'){
+      const now = Date.now();
+      if (now - lastDetent < 80) return false;
+      lastDetent = now;
+    }
+    const prof = getProfile();
+    const table = PATTERNS[prof === 'off' ? 'dynamic' : prof] || PATTERNS.dynamic;
+    const pat = table[kind] != null ? table[kind] : table.tap;
+    if (!pat) return false;
+    try {
+      const ok = navigator.vibrate(pat);
+      lastResult = ok ? ('vibrated(' + (Array.isArray(pat) ? pat.join(',') : pat) + 'ms)') : 'blocked(browser-rejected)';
+      updateDiagUI();
+      return !!ok;
+    } catch(e){
+      lastResult = 'blocked(error)';
+      updateDiagUI();
+      return false;
+    }
+  }
+  function testStrongBuzz(){
+    if (!isSupported()) { lastResult = 'blocked(unsupported)'; updateDiagUI(); return false; }
+    try {
+      const ok = navigator.vibrate(80);
+      lastResult = ok ? 'vibrated(80ms)' : 'blocked(browser-rejected)';
+      updateDiagUI();
+      return !!ok;
+    } catch(e){
+      lastResult = 'blocked(error)';
+      updateDiagUI();
+      return false;
+    }
+  }
+  function getPattern(prof, kind){
+    const t = PATTERNS[prof] || PATTERNS.dynamic;
+    return t[kind] != null ? t[kind] : 0;
+  }
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('click', function(e){
+      const b = e.target && e.target.closest ? e.target.closest('#hapStrongBuzzBtn1515') : null;
+      if (b) testStrongBuzz();
+    });
+  }
+  window.SuiteHaptics = {
+    isSupported, isEnabled, setEnabled, getProfile, setProfile, getSfxProfile, setSfxProfile,
+    trigger, testStrongBuzz, getDiagnostics, getPattern, isReduced, updateDiagUI,
+    profiles: Object.keys(PATTERNS),
+    events: ['tap','nav','toggle','detent','success','warning','error','milestone'],
+    sfxProfiles: SFX_PROFILES
+  };
+  setTimeout(updateDiagUI, 150);
+})();
+</script>
+
+
+<script>
+(function(){
+  'use strict';
+  const THEME_KEY = 'suitehub_theme_v1';
+  const VALID = ['dark', 'midnight', 'contrast', 'oled'];
+  function syncPills(t){
+    document.querySelectorAll('[data-hub-theme]').forEach(btn => {
+      const on = btn.getAttribute('data-hub-theme') === t;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setHubTheme(t){
+    if (!VALID.includes(t)) return;
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(THEME_KEY, t); } catch(_){}
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'oled' ? '#000000' : t === 'midnight' ? '#070f1d' : t === 'contrast' ? '#060606' : '#081214');
+    syncPills(t);
+    try { if (window.SuiteHaptics && window.SuiteHaptics.trigger) window.SuiteHaptics.trigger('toggle'); } catch(_){}
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-hub-theme]') : null;
+    if (btn) setHubTheme(btn.getAttribute('data-hub-theme'));
+  });
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    syncPills(VALID.includes(saved) ? saved : (document.documentElement.getAttribute('data-theme') || 'dark'));
+    if (saved === 'oled') setHubTheme('oled');
+  } catch(_){}
+
+  // Live Nest #1 incubation day & hatch countdown (Australia/Melbourne)
+  try {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Melbourne', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+    const y = Number((parts.find(p => p.type === 'year') || {}).value);
+    const m = Number((parts.find(p => p.type === 'month') || {}).value);
+    const d = Number((parts.find(p => p.type === 'day') || {}).value);
+    const todayUtc = Date.UTC(y, m - 1, d);
+    const incStart = Date.UTC(2026, 11, 20);
+    const hatchStart = Date.UTC(2027, 0, 1);
+    const incDay = Math.max(0, Math.round((todayUtc - incStart) / 86400000));
+    const daysToHatch = Math.round((hatchStart - todayUtc) / 86400000);
+    const nv = document.getElementById('bentoNestVal');
+    const ns = document.getElementById('bentoNestSub');
+    if (nv) nv.textContent = incDay >= 1 ? `Day ${incDay} · Incubating` : 'Pre-Incubation';
+    if (ns) ns.textContent = daysToHatch > 0 ? `${daysToHatch}d to hatch window (Jan 1–3) · Dusk & Kestrel` : 'Expected hatch window active · Dusk & Kestrel';
+
+    // Offline Southern Hemisphere lunar phase for Bento tile
+    const synodic = 29.53058867;
+    const epoch = Date.UTC(2000, 0, 6, 18, 14, 0);
+    const age = (((now.getTime() - epoch) / 86400000) % synodic + synodic) % synodic;
+    const illum = Math.round(((1 - Math.cos(2 * Math.PI * age / synodic)) / 2) * 100);
+    const pName = age < 1.8 ? 'New Moon' : age < 5.5 ? 'Waxing Crescent' : age < 9.2 ? 'First Quarter' : age < 12.9 ? 'Waxing Gibbous' : age < 16.6 ? 'Full Moon' : age < 20.3 ? 'Waning Gibbous' : age < 24.0 ? 'Last Quarter' : age < 27.7 ? 'Waning Crescent' : 'New Moon';
+    const almSub = document.getElementById('bentoAlmSub');
+    if (almSub) almSub.textContent = `${pName} · ${illum}% lit · Sunrise 06:01`;
+  } catch(_){}
+
+  // Optional live Buninyong weather + AQI pull for Bento tile (offline-safe)
+  try {
+    if (typeof fetch === 'function') {
+      Promise.allSettled([
+        fetch('https://api.open-meteo.com/v1/forecast?latitude=-37.651&longitude=143.884&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Australia%2FMelbourne').then(r => r.json()),
+        fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=-37.651&longitude=143.884&current=european_aqi,pm2_5&timezone=Australia%2FMelbourne').then(r => r.json())
+      ]).then(([wxR, aqR]) => {
+        const w = wxR.status === 'fulfilled' && wxR.value && wxR.value.current ? wxR.value.current : null;
+        const a = aqR.status === 'fulfilled' && aqR.value && aqR.value.current ? aqR.value.current : null;
+        const bv = document.getElementById('bentoWxVal');
+        const bs = document.getElementById('bentoWxSub');
+        const bb = document.getElementById('bentoWxBadge');
+        if (bv && (w || a)) {
+          const t = w && w.temperature_2m != null ? `${Number(w.temperature_2m).toFixed(1)}°C` : '—°C';
+          const aqi = a && a.european_aqi != null ? `AQI ${Math.round(a.european_aqi)}` : 'AQI —';
+          bv.textContent = `${t} · ${aqi}`;
+        }
+        if (bs && w) {
+          bs.textContent = `RH ${Math.round(w.relative_humidity_2m || 0)}% · Wind ${Math.round(w.wind_speed_10m || 0)} km/h · Open-Meteo`;
+        }
+        if (bb && (w || a)) bb.textContent = 'LIVE';
+      }).catch(()=>{});
+    }
+  } catch(_){}
+})();
+</script>
+
+
+<style id="v151-cmdpal-css">
+.cmd-trig-151 {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.24);
+  background: rgba(15, 23, 26, 0.72);
+  color: #ccfbf1;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cmd-trig-151:hover { border-color: rgba(94, 234, 212, 0.5); background: rgba(45, 212, 191, 0.14); }
+.cmd-trig-151 kbd { font-family: inherit; font-size: 10px; opacity: 0.75; border: 1px solid rgba(94,234,212,0.22); border-radius: 4px; padding: 0 4px; }
+#cmdPal151 {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 24px;
+  background: rgba(3, 8, 10, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+#cmdPal151[hidden] { display: none !important; }
+.cmd-box-151 {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 22px;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  background: rgba(11, 18, 21, 0.94);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #e9f5f3;
+}
+html[data-theme="oled"] .cmd-box-151 { background: #020405; border-color: rgba(94, 234, 212, 0.4); }
+.cmd-head-151 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(94, 234, 212, 0.14);
+}
+.cmd-inp-151 {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f3faf9;
+  font-size: 15px;
+  font-weight: 500;
+}
+.cmd-inp-151::placeholder { color: rgba(168, 198, 193, 0.6); }
+.cmd-esc-151 {
+  appearance: none;
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  background: rgba(255,255,255,0.04);
+  color: #9ec0ba;
+  border-radius: 7px;
+  font-size: 11px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+.cmd-list-151 {
+  max-height: 52vh;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cmd-item-151 {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 13.5px;
+}
+.cmd-item-151.active, .cmd-item-151:hover {
+  background: rgba(45, 212, 191, 0.16);
+  color: #ccfbf1;
+}
+.cmd-tag-151 {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  color: #5eead4;
+  white-space: nowrap;
+}
+.cmd-empty-151 { padding: 20px 14px; text-align: center; opacity: 0.65; font-size: 13px; }
+</style>
+<div id="cmdPal151" hidden role="dialog" aria-modal="true" aria-label="Smart Search command palette">
+  <div class="cmd-box-151">
+    <div class="cmd-head-151">
+      <span aria-hidden="true" style="color:#5eead4;font-size:15px;">⌕</span>
+      <input id="cmdInp151" class="cmd-inp-151" type="search" placeholder="Jump to any OrnOps route, WeatherOps tool, or app…" autocomplete="off">
+      <button id="cmdClose151" class="cmd-esc-151" type="button">Esc</button>
+    </div>
+    <div id="cmdList151" class="cmd-list-151" role="listbox"></div>
+  </div>
+</div>
+<script id="v151-cmdpal-js">
+(function(){
+  'use strict';
+  const APP = 'hub';
+  const HUB = 'index.html';
+  const OO = 'ornops/index.html';
+  const WO = 'weatherops/index.html';
+
+  const ITEMS = [
+    // Cross-app switching
+    { title: 'Suite Hub Launcher', group: 'App', keys: 'hub home launcher bento', app: 'hub', href: HUB },
+    { title: 'OrnOps Nest Watch', group: 'App', keys: 'ornops nest bird dusk kestrel', app: 'ornops', href: OO || '#overview' },
+    { title: 'WeatherOps Atmosphere', group: 'App', keys: 'weatherops atmosphere forecast', app: 'weatherops', href: WO || '#ops' },
+    // OrnOps routes (all 39 + Grand Archive)
+    { title: 'Grand Archive (97 entries)', group: 'OrnOps', keys: 'archive search logs history 97', app: 'ornops', route: 'grandarchive151' },
+    { title: 'Overview', group: 'OrnOps', keys: 'home dashboard nest live', app: 'ornops', route: 'overview' },
+    { title: 'Field Almanac', group: 'OrnOps', keys: 'almanac solar sunrise sunset moon daylight', app: 'ornops', route: 'almanac1526' },
+    { title: 'Live Hatch Cam', group: 'OrnOps', keys: 'live hatch cam pip watch blink clip egg wobble peep crack', app: 'ornops', route: 'hatchcam1513' },
+    { title: 'Hatch Prep', group: 'OrnOps', keys: 'hatch countdown pip jan', app: 'ornops', route: 'hatch14410' },
+    { title: 'Pair & Feed', group: 'OrnOps', keys: 'pair feed kestrel dusk shifts', app: 'ornops', route: 'pairfeed14412' },
+    { title: 'Fledgling', group: 'OrnOps', keys: 'fledge fledgling chicks growth', app: 'ornops', route: 'fledge14414' },
+    { title: 'Motion Lab', group: 'OrnOps', keys: 'motion lab activity', app: 'ornops', route: 'motion15' },
+    { title: 'Bird ID Lab', group: 'OrnOps', keys: 'bird id species lab', app: 'ornops', route: 'birdid15' },
+    { title: 'Journal+', group: 'OrnOps', keys: 'journal notes diary', app: 'ornops', route: 'journal15' },
+    { title: 'Clip Studio', group: 'OrnOps', keys: 'clip studio video', app: 'ornops', route: 'clipstudio14419' },
+    { title: 'Field Audio', group: 'OrnOps', keys: 'audio field sound spectrogram', app: 'ornops', route: 'audio14416' },
+    { title: 'Season Recap', group: 'OrnOps', keys: 'recap season stats curve', app: 'ornops', route: 'recap1442' },
+    { title: '3D Nest Studio', group: 'OrnOps', keys: '3d nest studio', app: 'ornops', route: 'studio' },
+    { title: 'Wildlife Motion Studio', group: 'OrnOps', keys: 'wildlife motion', app: 'ornops', route: 'wildlife' },
+    { title: 'Egg Development', group: 'OrnOps', keys: 'egg development embryo', app: 'ornops', route: 'development' },
+    { title: 'Biology Laboratory', group: 'OrnOps', keys: 'biology lab', app: 'ornops', route: 'biology' },
+    { title: 'Environment Simulator', group: 'OrnOps', keys: 'environment sim', app: 'ornops', route: 'environment' },
+    { title: 'Scene Director', group: 'OrnOps', keys: 'scene director', app: 'ornops', route: 'scenes14' },
+    { title: 'Ambient Audio', group: 'OrnOps', keys: 'ambient audio', app: 'ornops', route: 'audio14' },
+    { title: 'Habitat Atlas', group: 'OrnOps', keys: 'habitat atlas map', app: 'ornops', route: 'habitat' },
+    { title: 'Habitat Evolution', group: 'OrnOps', keys: 'habitat evolution', app: 'ornops', route: 'habitat144' },
+    { title: 'Sky & Lighting', group: 'OrnOps', keys: 'sky lighting', app: 'ornops', route: 'atmosphere' },
+    { title: 'Field Guide', group: 'OrnOps', keys: 'guide reference', app: 'ornops', route: 'guide' },
+    { title: 'Weather (OrnOps)', group: 'OrnOps', keys: 'weather', app: 'ornops', route: 'weather' },
+    { title: 'Observations', group: 'OrnOps', keys: 'observations log', app: 'ornops', route: 'observations' },
+    { title: 'Timeline', group: 'OrnOps', keys: 'timeline playback', app: 'ornops', route: 'playback' },
+    { title: 'Evidence & Calendar', group: 'OrnOps', keys: 'evidence calendar', app: 'ornops', route: 'evidence' },
+    { title: 'Saved Evidence', group: 'OrnOps', keys: 'saved evidence collection', app: 'ornops', route: 'collection' },
+    { title: 'Evidence Comparison', group: 'OrnOps', keys: 'compare evidence', app: 'ornops', route: 'compare14' },
+    { title: 'Research Collections', group: 'OrnOps', keys: 'research collections sets', app: 'ornops', route: 'sets13' },
+    { title: 'Research Intelligence', group: 'OrnOps', keys: 'intelligence research', app: 'ornops', route: 'intelligence143' },
+    { title: 'Reports', group: 'OrnOps', keys: 'reports export', app: 'ornops', route: 'reports' },
+    { title: 'Analytics', group: 'OrnOps', keys: 'analytics stats', app: 'ornops', route: 'analytics' },
+    { title: 'Integration Hub', group: 'OrnOps', keys: 'integration hub', app: 'ornops', route: 'integration' },
+    { title: 'Nests & Seasons', group: 'OrnOps', keys: 'nests seasons manage', app: 'ornops', route: 'nests' },
+    { title: 'Graphics Centre', group: 'OrnOps', keys: 'graphics settings theme oled', app: 'ornops', route: 'graphics13' },
+    { title: 'Notebook Integrity', group: 'OrnOps', keys: 'integrity backup check', app: 'ornops', route: 'integrity13' },
+    { title: 'Suite Sync', group: 'OrnOps', keys: 'sync share checkpoints', app: 'ornops', route: 'sync14417' },
+    { title: 'Additive Import', group: 'OrnOps', keys: 'import merge', app: 'ornops', route: 'merge14' },
+    { title: 'More Tools', group: 'OrnOps', keys: 'tools more', app: 'ornops', route: 'tools' },
+    // WeatherOps views
+    { title: 'Operations Centre', group: 'WeatherOps', keys: 'ops dashboard overview weather', app: 'weatherops', view: 'ops' },
+    { title: 'Air Quality', group: 'WeatherOps', keys: 'air quality aqi pm2.5 smoke', app: 'weatherops', view: 'air' },
+    { title: 'Hydrology Centre · Catchments+', group: 'WeatherOps', keys: 'hydrology flood rain basins yarrowee ballarat moorabool', app: 'weatherops', view: 'hydro' },
+    { title: 'Fire Weather · Smoke Drift', group: 'WeatherOps', keys: 'fire ffdi smoke plume heat stress', app: 'weatherops', view: 'fire' },
+    { title: 'Radar Intelligence', group: 'WeatherOps', keys: 'radar storm rain archive', app: 'weatherops', view: 'radar' },
+    { title: 'Cloud Dynamics Laboratory', group: 'WeatherOps', keys: 'cloud dynamics lab 3d webgl', app: 'weatherops', view: 'cloudlab' },
+    { title: 'Aviation / METAR', group: 'WeatherOps', keys: 'aviation metar ballarat density altitude', app: 'weatherops', view: 'ops' },
+    { title: 'Sky Log', group: 'WeatherOps', keys: 'sky log diary', app: 'weatherops', view: 'skylog' },
+    { title: 'Atmospheric Laboratory', group: 'WeatherOps', keys: 'atmosphere lab skew-t sounding thermodynamic', app: 'weatherops', view: 'atmos' },
+    { title: 'Forecast Centre', group: 'WeatherOps', keys: 'forecast 7-day hourly outlook rain temp', app: 'weatherops', view: 'forecast' },
+    { title: 'Severe Weather', group: 'WeatherOps', keys: 'severe storm warning cape gust alert', app: 'weatherops', view: 'severe' },
+    { title: 'Satellite Operations', group: 'WeatherOps', keys: 'satellite himawari ir visible cloud', app: 'weatherops', view: 'satellite' },
+    { title: 'Knowledge Centre', group: 'WeatherOps', keys: 'knowledge guide docs reference', app: 'weatherops', view: 'knowledge' },
+    { title: 'Nest Watch Bridge', group: 'WeatherOps', keys: 'nest watch ornops bridge dusk kestrel', app: 'weatherops', view: 'nestwatch' },
+    { title: 'Settings & Offline Readiness', group: 'WeatherOps', keys: 'settings offline cache haptics theme oled', app: 'weatherops', view: 'system' },
+  ];
+
+  const pal = document.getElementById('cmdPal151');
+  const inp = document.getElementById('cmdInp151');
+  const list = document.getElementById('cmdList151');
+  const closeBtn = document.getElementById('cmdClose151');
+  let filtered = ITEMS.slice();
+  let sel = 0;
+
+  function hapt(k){ try { if (window.SuiteHaptics && window.SuiteHaptics.trigger) window.SuiteHaptics.trigger(k); } catch(_){} }
+
+  function render(){
+    const q = (inp.value || '').trim().toLowerCase();
+    filtered = q
+      ? ITEMS.filter(it => (it.title + ' ' + it.group + ' ' + it.keys).toLowerCase().includes(q))
+      : ITEMS.slice(0, 18);
+    if (sel >= filtered.length) sel = Math.max(0, filtered.length - 1);
+    if (!filtered.length) {
+      list.innerHTML = '<div class="cmd-empty-151">No matching routes or modules.</div>';
+      return;
+    }
+    list.innerHTML = filtered.map((it, i) =>
+      `<button type="button" class="cmd-item-151${i===sel?' active':''}" data-cmd-idx="${i}" role="option" aria-selected="${i===sel?'true':'false'}">` +
+      `<span>${it.title}</span><span class="cmd-tag-151">${it.group}</span></button>`
+    ).join('');
+  }
+
+  function runItem(it){
+    if (!it) return;
+    hapt('nav');
+    close();
+    if (it.app === 'ornops' && it.route) {
+      if (APP === 'ornops') {
+        const nav = document.querySelector(`[data-page="${it.route}"], [data-route="${it.route}"], a[href="#${it.route}"]`);
+        if (nav) { nav.click(); return; }
+        location.hash = '#' + it.route;
+        if (typeof window.go === 'function') window.go(it.route);
+      } else {
+        location.href = (OO || '../ornops/index.html') + '#' + it.route;
+      }
+      return;
+    }
+    if (it.app === 'weatherops' && it.view) {
+      if (APP === 'weatherops') {
+        const nav = document.querySelector(`.sidebar .nav-btn[data-nav="${it.view}"], .sidebar .nav-btn[data-view="${it.view}"]`);
+        if (nav) { nav.click(); return; }
+        if (typeof window.switchView === 'function') window.switchView(it.view);
+      } else {
+        location.href = (WO || '../weatherops/index.html') + '#' + it.view;
+      }
+      return;
+    }
+    if (it.href) location.href = it.href;
+  }
+
+  function open(){
+    if (!pal) return;
+    pal.hidden = false;
+    inp.value = '';
+    sel = 0;
+    render();
+    hapt('tap');
+    setTimeout(() => { try { inp.focus(); } catch(_){} }, 20);
+  }
+  function close(){
+    if (!pal) return;
+    pal.hidden = true;
+  }
+
+  window.openCmdPal151 = open;
+  window.closeCmdPal151 = close;
+
+  if (inp) {
+    inp.addEventListener('input', () => { sel = 0; render(); });
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(filtered.length - 1, sel + 1); render(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); render(); }
+      else if (e.key === 'Enter') { e.preventDefault(); runItem(filtered[sel]); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(); }
+    });
+  }
+  if (list) list.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('[data-cmd-idx]') : null;
+    if (b) runItem(filtered[Number(b.getAttribute('data-cmd-idx'))]);
+  });
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (pal) pal.addEventListener('click', (e) => { if (e.target === pal) close(); });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (pal && pal.hidden) open(); else close();
+    } else if (e.key === 'Escape' && pal && !pal.hidden) {
+      close();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('[data-open-cmdpal]') : null;
+    if (t) open();
+  });
+})();
+</script>
+
+<style id="v1512-aura-css">
+#cursorAura { display: none !important; }
+.aura-v3-orb-1512 {
+  position: fixed; left: 0; top: 0; border-radius: 50%;
+  pointer-events: none; z-index: 0; opacity: 0;
+  transition: opacity 0.45s ease;
+  mix-blend-mode: screen; will-change: transform;
+}
+html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
+.aura-setting-1512 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.aura-chip-1512 {
+  appearance: none;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.aura-chip-1512.active {
+  background: rgba(94, 234, 212, 0.22);
+  border-color: rgba(94, 234, 212, 0.6);
+  color: #ccfbf1;
+}
+</style>
+<script id="v1512-cursor-aura-v3">
+/* Cursor aura v3 (v15.1.8 unified) — layered 3D glow behind UI, Obsidian Glass panels catch the light. Settings: Off/Soft/Strong */
+(function(){
+  try {
+    var KEY = 'suitehub_aura_v1';
+    var VALID = ['off', 'soft', 'strong'];
+    function getMode(){
+      try {
+        var v = localStorage.getItem(KEY);
+        return VALID.indexOf(v) !== -1 ? v : 'soft';
+      } catch(e){ return 'soft'; }
+    }
+    function setMode(m){
+      if (VALID.indexOf(m) === -1) m = 'soft';
+      try { localStorage.setItem(KEY, m); } catch(e){}
+      apply();
+      syncControls();
+      try { if (window.SuiteHaptics && window.SuiteHaptics.trigger) window.SuiteHaptics.trigger('toggle'); } catch(e){}
+    }
+    function layer(blur){
+      var d = document.createElement('div');
+      d.className = 'aura-v3-orb-1512';
+      d.setAttribute('aria-hidden','true');
+      d.style.cssText = 'position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .45s ease;mix-blend-mode:screen;will-change:transform;filter:blur(' + blur + 'px);';
+      if (document.body && document.body.appendChild) document.body.appendChild(d);
+      return d;
+    }
+    var halo = layer(46), core = layer(10);
+    var w = (typeof innerWidth === 'number' ? innerWidth : 1024);
+    var h = (typeof innerHeight === 'number' ? innerHeight : 768);
+    var tx = w/2, ty = h/2, x = tx, y = ty, hx = tx, hy = ty, shown = false, size = 360;
+    function enabled(){
+      var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return getMode() !== 'off' && !coarse && !reduced;
+    }
+    function apply(){
+      if (!enabled()) {
+        halo.style.display = core.style.display = 'none';
+        shown = false;
+        clearPanelGlow();
+        return;
+      }
+      halo.style.display = core.style.display = 'block';
+      var strong = getMode() === 'strong';
+      size = strong ? 500 : 380;
+      halo.style.width = halo.style.height = size + 'px';
+      core.style.width = core.style.height = Math.round(size*0.45) + 'px';
+      halo.style.background = 'radial-gradient(circle,rgba(94,234,212,' + (strong?'.32':'.20') + ') 0%,rgba(45,212,191,' + (strong?'.14':'.08') + ') 38%,transparent 68%)';
+      core.style.background = 'radial-gradient(circle,rgba(163,240,224,' + (strong?'.28':'.17') + ') 0%,transparent 62%)';
+      if (shown) halo.style.opacity = core.style.opacity = '1';
+    }
+    var glowing = [];
+    function clearPanelGlow(){
+      glowing.forEach(function(el){ if (el && el.style) el.style.boxShadow = ''; });
+      glowing = [];
+    }
+    function panelGlow(){
+      if (!enabled() || !shown || !document.querySelectorAll) return;
+      var els = document.querySelectorAll('.panel, .card, .bento-tile-15261, .ga-card-151, .paths-panel');
+      var next = [];
+      els.forEach(function(el){
+        if (!el.getBoundingClientRect) return;
+        var r = el.getBoundingClientRect();
+        if (r.width === 0 || r.bottom < 0 || r.top > h) return;
+        var cx = Math.max(r.left, Math.min(x, r.right));
+        var cy = Math.max(r.top, Math.min(y, r.bottom));
+        var dist = Math.hypot(x - cx, y - cy);
+        var reach = size * 0.78;
+        if (dist < reach) {
+          var strength = 1 - dist / reach;
+          var dx = (cx - x) / 14, dy = (cy - y) / 14;
+          el.style.boxShadow = dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px ' + Math.round(28*strength+6) + 'px rgba(94,234,212,' + (0.28*strength).toFixed(3) + ')';
+          next.push(el);
+        } else if (el.style.boxShadow) {
+          el.style.boxShadow = '';
+        }
+      });
+      glowing = next;
+    }
+    function onMove(e){
+      if (!e || typeof e.clientX !== 'number') return;
+      tx = e.clientX; ty = e.clientY;
+      if (!shown && enabled()) {
+        shown = true;
+        halo.style.opacity = core.style.opacity = '1';
+      }
+    }
+    if (typeof addEventListener === 'function') {
+      addEventListener('pointermove', onMove, { passive: true });
+      addEventListener('mousemove', onMove, { passive: true });
+    }
+    if (document.documentElement && document.documentElement.addEventListener) {
+      document.documentElement.addEventListener('pointerleave', function(){
+        halo.style.opacity = core.style.opacity = '0';
+        shown = false;
+        clearPanelGlow();
+      });
+    }
+    if (typeof requestAnimationFrame === 'function') {
+      (function loop(){
+        x += (tx - x) * 0.14; y += (ty - y) * 0.14;
+        hx += (tx - hx) * 0.045; hy += (ty - hy) * 0.045;
+        var vel = Math.min(1, Math.hypot(tx-x, ty-y) / 160);
+        var scale = 1 + vel * 0.18;
+        core.style.transform = 'translate(' + (x - size*0.225) + 'px,' + (y - size*0.225) + 'px) scale(' + scale.toFixed(3) + ')';
+        halo.style.transform = 'translate(' + (hx - size/2) + 'px,' + (hy - size/2) + 'px) scale(' + (1 + vel*0.3).toFixed(3) + ')';
+        panelGlow();
+        requestAnimationFrame(loop);
+      })();
+    }
+    function syncControls(){
+      var mode = getMode();
+      if (!document.querySelectorAll) return;
+      document.querySelectorAll('[data-aura-mode]').forEach(function(b){
+        var on = b.getAttribute('data-aura-mode') === mode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var pill = document.getElementById('hubAuraCycleBtn1512');
+      if (pill) pill.textContent = 'Aura: ' + mode.charAt(0).toUpperCase() + mode.slice(1);
+    }
+    if (document.addEventListener) {
+      document.addEventListener('click', function(e){
+        var b = e.target && e.target.closest ? e.target.closest('[data-aura-mode]') : null;
+        if (b) { setMode(b.getAttribute('data-aura-mode')); return; }
+        var p = e.target && e.target.closest ? e.target.closest('#hubAuraCycleBtn1512') : null;
+        if (p) {
+          var idx = VALID.indexOf(getMode());
+          setMode(VALID[(idx + 1) % VALID.length]);
+        }
+      });
+    }
+    if (window.addEventListener) {
+      window.addEventListener('storage', function(e){ if (e.key === KEY) { apply(); syncControls(); } });
+    }
+    window.SuiteAuraV3 = { getMode: getMode, setMode: setMode, isEnabled: enabled, triggerMove: onMove, isShown: function(){ return shown; } };
+    apply();
+    syncControls();
+  } catch(e) {}
+})();
+</script>
+<style id="v1514-atmos-css">
+#atmosFx1514 {
+  position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh;
+  pointer-events: none; z-index: 0; opacity: 0.72;
+  transition: opacity 0.4s ease;
+}
+</style>
+<canvas id="atmosFx1514" aria-hidden="true"></canvas>
+<script id="v1514-atmos-js">
+(function(){
+  'use strict';
+  const KEY = 'suitehub_atmos_fx_v1';
+  const canvas = document.getElementById('atmosFx1514');
+  let mode = 'night', weather = 'clear', raf = 0, parts = [];
+
+  function getEnabled(){
+    try {
+      if (localStorage.getItem(KEY) === '0') return false;
+      if (localStorage.getItem('suitehub_perf_v1') === '1') return false;
+      if (document.documentElement.getAttribute('data-theme') === 'oled') return false;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    } catch(_){}
+    return true;
+  }
+  function detectBand(){
+    try {
+      const hr = Number(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Melbourne', hour: '2-digit', hour12: false }).format(new Date()));
+      if (hr >= 5 && hr < 8) return 'dawn';
+      if (hr >= 8 && hr < 18) return 'day';
+      if (hr >= 18 && hr < 21) return 'golden';
+    } catch(_){}
+    return 'night';
+  }
+  function sync(){
+    if (!canvas) return;
+    const on = getEnabled();
+    canvas.style.display = on ? 'block' : 'none';
+    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (on && !raf && typeof requestAnimationFrame === 'function') loop();
+  }
+  function initParts(w, h){
+    parts = [];
+    const cnt = weather === 'rain' ? 42 : mode === 'night' ? 36 : 24;
+    for (let i = 0; i < cnt; i++) {
+      parts.push({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.6,
+        vx: weather === 'wind' ? 1.4 + Math.random()*1.2 : weather === 'rain' ? -0.4 : (Math.random()-0.5)*0.22,
+        vy: weather === 'rain' ? 5.5 + Math.random()*2.5 : (Math.random()-0.5)*0.16,
+        a: 0.14 + Math.random()*0.42
+      });
+    }
+  }
+  function loop(){
+    if (!canvas || !getEnabled()) { raf = 0; return; }
+    const ctx = canvas.getContext ? canvas.getContext('2d') : null;
+    if (!ctx) return;
+    const w = canvas.width = window.innerWidth || 1024;
+    const h = canvas.height = window.innerHeight || 768;
+    if (!parts.length) initParts(w, h);
+    ctx.clearRect(0, 0, w, h);
+    const col = mode === 'golden' ? '251,191,36' : mode === 'dawn' ? '165,243,252' : weather === 'rain' ? '125,211,252' : '163,240,224';
+    for (const p of parts) {
+      p.x = (p.x + p.vx + w) % w;
+      p.y = (p.y + p.vy + h) % h;
+      ctx.beginPath();
+      if (weather === 'rain') {
+        ctx.strokeStyle = `rgba(${col},${(p.a*0.55).toFixed(2)})`;
+        ctx.lineWidth = 1;
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - 2, p.y + 11);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = `rgba(${col},${p.a.toFixed(2)})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  mode = detectBand();
+  window.SuiteAtmosFX1514 = {
+    isEnabled: getEnabled,
+    setEnabled(on){
+      try { localStorage.setItem(KEY, on ? '1' : '0'); } catch(_){}
+      sync();
+      const b = document.getElementById('atmosFxToggleBtn1514');
+      if (b) b.textContent = on ? 'Atmos FX: On' : 'Atmos FX: Off';
+    },
+    getMode(){ return mode; },
+    setWeather(wx){ weather = wx || 'clear'; parts = []; sync(); },
+    sync
+  };
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(() => sync()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+  if (window.addEventListener) {
+    window.addEventListener('storage', e => { if (e.key === KEY || e.key === 'suitehub_perf_v1') sync(); });
+  }
+  document.addEventListener('click', e => {
+    const btn = e.target && e.target.closest ? e.target.closest('#atmosFxToggleBtn1514') : null;
+    if (btn) window.SuiteAtmosFX1514.setEnabled(localStorage.getItem(KEY) === '0');
+  });
+  sync();
+})();
+</script>
+<style id="v1514-ambient-css">
+#ambientDrawer1514 {
+  position: fixed; right: 16px; bottom: 16px; z-index: 99920; width: min(340px, calc(100vw - 32px));
+  border-radius: 20px; padding: 14px 16px;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  background: rgba(10, 18, 21, 0.94);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 56px rgba(0,0,0,0.65); color: #e8faf6;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 12.5px;
+}
+html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: rgba(94, 234, 212, 0.42); }
+#ambientDrawer1514[hidden] { display: none !important; }
+.amb-row-1514 { display: grid; grid-template-columns: 108px 1fr 34px; align-items: center; gap: 8px; margin: 7px 0; }
+.amb-pill-1514 {
+  appearance: none; border: 1px solid rgba(94, 234, 212, 0.26);
+  background: rgba(45, 212, 191, 0.08); color: #ccfbf1;
+  border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.amb-pill-1514.active { background: rgba(94, 234, 212, 0.24); border-color: rgba(94, 234, 212, 0.65); }
+</style>
+<div id="ambientDrawer1514" hidden role="dialog" aria-label="Ambient Audio Mixer">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+    <strong>Ambient Audio Mixer</strong>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="amb-pill-1514" id="ambMuteBtn1514">Start</button>
+      <button type="button" class="amb-pill-1514" id="ambCloseBtn1514" aria-label="Close mixer">×</button>
+    </div>
+  </div>
+  <div class="amb-row-1514"><label for="ambRain1514">Soft Rain</label><input type="range" id="ambRain1514" min="0" max="100" value="35"><span id="ambRainVal1514">35%</span></div>
+  <div class="amb-row-1514"><label for="ambWind1514">Night Breeze</label><input type="range" id="ambWind1514" min="0" max="100" value="25"><span id="ambWindVal1514">25%</span></div>
+  <div class="amb-row-1514"><label for="ambCrick1514">Evening Crickets</label><input type="range" id="ambCrick1514" min="0" max="100" value="18"><span id="ambCrickVal1514">18%</span></div>
+  <div class="amb-row-1514"><label for="ambDawn1514">Dawn Tone</label><input type="range" id="ambDawn1514" min="0" max="100" value="12"><span id="ambDawnVal1514">12%</span></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;flex-wrap:wrap;">
+    <span style="font-size:11px;opacity:.75;">Sleep Timer:</span>
+    <div style="display:flex;gap:4px;">
+      <button type="button" class="amb-pill-1514 active" data-amb-sleep="0">Off</button>
+      <button type="button" class="amb-pill-1514" data-amb-sleep="15">15m</button>
+      <button type="button" class="amb-pill-1514" data-amb-sleep="30">30m</button>
+      <button type="button" class="amb-pill-1514" data-amb-sleep="60">60m</button>
+    </div>
+  </div>
+</div>
+<script id="v1514-ambient-js">
+(function(){
+  'use strict';
+  let ctx = null, master = null, gains = {}, playing = false, muted = true, sleepTimer = null, sleepMins = 0;
+  const vols = { rain: 0.35, wind: 0.25, crick: 0.18, dawn: 0.12 };
+
+  function hapt(k){ try { if (window.SuiteHaptics && window.SuiteHaptics.trigger) window.SuiteHaptics.trigger(k); } catch(_){} }
+  function ensureAudio(){
+    if (ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+
+    // Pink noise buffer
+    const len = ctx.sampleRate * 2;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    let b0=0,b1=0,b2=0;
+    for (let i=0;i<len;i++){
+      const w = Math.random()*2-1;
+      b0 = 0.997*b0 + w*0.029; b1 = 0.985*b1 + w*0.032; b2 = 0.95*b2 + w*0.048;
+      d[i] = (b0+b1+b2+w*0.02)*0.4;
+    }
+    // Soft Rain
+    const rSrc = ctx.createBufferSource(); rSrc.buffer = buf; rSrc.loop = true;
+    const rF = ctx.createBiquadFilter(); rF.type = 'lowpass'; rF.frequency.value = 880;
+    gains.rain = ctx.createGain(); gains.rain.gain.value = vols.rain * 0.4;
+    rSrc.connect(rF); rF.connect(gains.rain); gains.rain.connect(master); rSrc.start();
+
+    // Night Breeze
+    const wSrc = ctx.createBufferSource(); wSrc.buffer = buf; wSrc.loop = true;
+    const wF = ctx.createBiquadFilter(); wF.type = 'bandpass'; wF.frequency.value = 340; wF.Q.value = 2.0;
+    gains.wind = ctx.createGain(); gains.wind.gain.value = vols.wind * 0.45;
+    wSrc.connect(wF); wF.connect(gains.wind); gains.wind.connect(master); wSrc.start();
+
+    // Evening Crickets (gentle harmonic pulse)
+    const cOsc = ctx.createOscillator(); cOsc.type = 'sine'; cOsc.frequency.value = 3950;
+    const cLfo = ctx.createOscillator(); cLfo.frequency.value = 3.2;
+    const cLfoG = ctx.createGain(); cLfoG.gain.value = 0.04;
+    gains.crick = ctx.createGain(); gains.crick.gain.value = 0;
+    cLfo.connect(cLfoG); cLfoG.connect(gains.crick.gain);
+    cOsc.connect(gains.crick); gains.crick.connect(master); cOsc.start(); cLfo.start();
+
+    // Dawn Tone (warm low pad)
+    const dOsc = ctx.createOscillator(); dOsc.type = 'sine'; dOsc.frequency.value = 174;
+    gains.dawn = ctx.createGain(); gains.dawn.gain.value = vols.dawn * 0.14;
+    dOsc.connect(gains.dawn); gains.dawn.connect(master); dOsc.start();
+    return true;
+  }
+  function syncBtn(){
+    const b = document.getElementById('ambMuteBtn1514');
+    if (b) b.textContent = (!playing || muted) ? 'Start' : 'Mute';
+  }
+  function start(){
+    if (ensureAudio() && ctx.state === 'suspended') { try { ctx.resume(); } catch(_){} }
+    playing = true; muted = false;
+    if (master && ctx) master.gain.setTargetAtTime(0.75, ctx.currentTime, 0.25);
+    syncBtn(); hapt('toggle');
+  }
+  function stop(){
+    muted = true; playing = false;
+    if (master && ctx) master.gain.setTargetAtTime(0, ctx.currentTime, 0.2);
+    syncBtn(); hapt('tap');
+  }
+  function setChannel(name, pct){
+    const v = Math.max(0, Math.min(1, Number(pct) / 100));
+    vols[name] = v;
+    if (gains[name] && ctx) {
+      const mul = name === 'dawn' ? 0.14 : 0.42;
+      gains[name].gain.setTargetAtTime(v * mul, ctx.currentTime, 0.08);
+    }
+  }
+  function setSleepTimer(mins){
+    sleepMins = Number(mins) || 0;
+    if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = null; }
+    if (sleepMins > 0) {
+      sleepTimer = setTimeout(() => { stop(); }, sleepMins * 60000);
+    }
+    if (document.querySelectorAll) {
+      document.querySelectorAll('[data-amb-sleep]').forEach(el => {
+        el.classList.toggle('active', Number(el.getAttribute('data-amb-sleep')) === sleepMins);
+      });
+    }
+    hapt('tap');
+  }
+  window.SuiteAmbientMixer1514 = {
+    isPlaying: () => playing && !muted,
+    getSleepMins: () => sleepMins,
+    start, stop,
+    toggleMute(){ if (!playing || muted) start(); else stop(); },
+    setChannel, setSleepTimer
+  };
+
+  document.addEventListener('click', e => {
+    const t = e.target && e.target.closest ? e.target.closest('[data-open-ambient]') : null;
+    if (t) { const d = document.getElementById('ambientDrawer1514'); if (d) d.hidden = !d.hidden; hapt('tap'); return; }
+    if (e.target && e.target.id === 'ambCloseBtn1514') { const d = document.getElementById('ambientDrawer1514'); if (d) d.hidden = true; return; }
+    if (e.target && e.target.id === 'ambMuteBtn1514') { window.SuiteAmbientMixer1514.toggleMute(); return; }
+    const sl = e.target && e.target.closest ? e.target.closest('[data-amb-sleep]') : null;
+    if (sl) setSleepTimer(sl.getAttribute('data-amb-sleep'));
+  });
+  [['ambRain1514','rain','ambRainVal1514'],['ambWind1514','wind','ambWindVal1514'],['ambCrick1514','crick','ambCrickVal1514'],['ambDawn1514','dawn','ambDawnVal1514']].forEach(([id,k,vid]) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => {
+      setChannel(k, el.value);
+      const vl = document.getElementById(vid);
+      if (vl) vl.textContent = el.value + '%';
+    });
+  });
+})();
+</script>
+
+<div id="splitStudio1514" hidden role="dialog" aria-label="Split Studio workspace">
+  <div class="split-bar-1514">
+    <strong style="font-size:13px;color:#5eead4;">Split Studio · OrnOps Live Hatch Cam + WeatherOps Live</strong>
+    <button type="button" class="cmd-trig-151" id="splitStudioClose1514">Exit Split Studio</button>
+  </div>
+  <div class="split-grid-1514">
+    <iframe title="OrnOps Live Hatch Cam" src="ornops/index.html#hatchcam1513"></iframe>
+    <iframe title="WeatherOps Atmosphere" src="weatherops/index.html"></iframe>
+  </div>
+</div>
+<script id="v1514-hub-js">
+(function(){
+  'use strict';
+  function getBand(hr){
+    if (hr >= 5 && hr < 8) return { id: 'dawn', label: 'Dawn' };
+    if (hr >= 8 && hr < 18) return { id: 'day', label: 'Day' };
+    if (hr >= 18 && hr < 21) return { id: 'golden', label: 'Golden Hour' };
+    return { id: 'night', label: 'Night' };
+  }
+  window.getMelbTimeBand1514 = getBand;
+
+  // Dynamic Status Ribbon
+  try {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Melbourne', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', hour12:false }).formatToParts(now);
+    const y = Number((parts.find(p=>p.type==='year')||{}).value);
+    const m = Number((parts.find(p=>p.type==='month')||{}).value);
+    const d = Number((parts.find(p=>p.type==='day')||{}).value);
+    const hr = Number((parts.find(p=>p.type==='hour')||{}).value);
+    const band = getBand(hr);
+    const rib = document.getElementById('statusRibbon1514');
+    if (rib) rib.setAttribute('data-band', band.id);
+    const rb = document.getElementById('ribBand1514');
+    if (rb) rb.textContent = band.label + ' · AEDT';
+    const day = Math.max(0, Math.round((Date.UTC(y, m-1, d) - Date.UTC(2026, 11, 20)) / 86400000));
+    const rn = document.getElementById('ribNest1514');
+    if (rn) rn.textContent = `Day ${day} · Hatch Window Jan 1–3`;
+    const epoch = Date.UTC(2000, 0, 6, 18, 14, 0), syn = 29.53058867;
+    const age = (((now.getTime() - epoch)/86400000)%syn + syn)%syn;
+    const illum = Math.round(((1 - Math.cos(2*Math.PI*age/syn))/2)*100);
+    const pname = age<1.8?'New Moon':age<5.5?'Waxing Crescent':age<9.2?'First Quarter':age<12.9?'Waxing Gibbous':age<16.6?'Full Moon':age<20.3?'Waning Gibbous':age<24?'Last Quarter':'Waning Crescent';
+    const rm = document.getElementById('ribMoon1514');
+    if (rm) rm.textContent = `${pname} · ${illum}% lit`;
+    // Sync live wx readout from bento tile if populated later
+    setTimeout(() => {
+      const bv = document.getElementById('bentoWxVal');
+      const rw = document.getElementById('ribWx1514');
+      if (bv && rw && bv.textContent && !bv.textContent.includes('—')) rw.textContent = 'Buninyong · ' + bv.textContent;
+    }, 1800);
+  } catch(_){}
+
+  // Southern Sky Mini-Dome Canvas
+  function drawSkyDome(){
+    const c = document.getElementById('skyMiniDome1514');
+    if (!c || !c.getContext) return false;
+    const ctx = c.getContext('2d');
+    const w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    // Horizon arc
+    ctx.strokeStyle = 'rgba(94,234,212,0.34)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(w/2, h - 10, 66, Math.PI, 0, false);
+    ctx.stroke();
+    // Horizon line
+    ctx.beginPath(); ctx.moveTo(10, h-10); ctx.lineTo(w-10, h-10); ctx.stroke();
+    // Southern Cross (Crux) stars
+    const crux = [[116, 26], [126, 36], [116, 48], [107, 36], [122, 42]];
+    ctx.fillStyle = '#e0f2fe';
+    for (const [sx, sy] of crux) { ctx.beginPath(); ctx.arc(sx, sy, 1.5, 0, Math.PI*2); ctx.fill(); }
+    // Current sun/moon marker on arc
+    const hr = new Date().getHours();
+    const isDay = hr >= 6 && hr < 21;
+    const t = isDay ? Math.max(0, Math.min(1, (hr - 6) / 15)) : 0.35;
+    const ang = Math.PI - t * Math.PI;
+    const mx = w/2 + Math.cos(ang)*66, my = (h - 10) - Math.sin(ang)*66;
+    ctx.fillStyle = isDay ? '#fbbf24' : '#e2f4f0';
+    ctx.beginPath(); ctx.arc(mx, my, 5.5, 0, Math.PI*2); ctx.fill();
+    return true;
+  }
+  window.drawSkyMiniDome1514 = drawSkyDome;
+  drawSkyDome();
+
+  // Split Studio toggle
+  const openB = document.getElementById('splitStudioBtn1514');
+  const closeB = document.getElementById('splitStudioClose1514');
+  const sp = document.getElementById('splitStudio1514');
+  function setSplit(on){
+    if (!sp) return;
+    sp.hidden = !on;
+    try { if (window.SuiteHaptics && window.SuiteHaptics.trigger) window.SuiteHaptics.trigger('toggle'); } catch(_){}
+  }
+  window.setSplitStudio1514 = setSplit;
+  if (openB) openB.addEventListener('click', () => setSplit(true));
+  if (closeB) closeB.addEventListener('click', () => setSplit(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sp && !sp.hidden) setSplit(false); });
+})();
+</script>
+
+
+<style id="v1516-hub-css">
+#wallboard1516{position:fixed;inset:0;z-index:99990;background:#000;color:#d6e4e0;display:none;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,44px);font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;box-sizing:border-box}
+#wallboard1516.open{display:flex}
+.wb16-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wb16-brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6c8b84;font-weight:700}
+.wb16-exit{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#c7d8d3;border-radius:999px;padding:8px 16px;font:600 13px/1 system-ui,sans-serif;cursor:pointer}
+.wb16-exit:hover{background:rgba(255,255,255,.14);color:#fff}
+.wb16-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(16px,3vw,32px);align-items:center;max-width:1040px;width:100%;margin:auto}
+.wb16-card{background:#050707;border:1px solid rgba(111,209,184,.14);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.wb16-lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#648079;margin-bottom:8px;font-weight:700}
+.wb16-big{font-size:clamp(38px,7vw,68px);font-weight:700;line-height:1;letter-spacing:-.03em;color:#d6ebe6;font-variant-numeric:tabular-nums}
+.wb16-sub{margin-top:10px;font-size:14px;color:#7e9993;line-height:1.45}
+.wb16-pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid rgba(111,209,184,.28);color:#8be2cc;background:rgba(111,209,184,.08)}
+.wb16-pill.watch{border-color:rgba(232,196,104,.38);color:#f0cf7b;background:rgba(232,196,104,.1)}
+.wb16-pill.stress{border-color:rgba(240,120,110,.45);color:#f5a098;background:rgba(240,120,110,.12)}
+.wb16-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#4f6661;flex-wrap:wrap}
+</style>
+<div id="wallboard1516" role="dialog" aria-modal="true" aria-label="Bedside Wallboard Mode">
+  <div class="wb16-top">
+    <div class="wb16-brand">OrnOps × WeatherOps · Bedside OLED · v15.1.8</div>
+    <button type="button" class="wb16-exit" id="wb16Exit">Exit</button>
+  </div>
+  <div class="wb16-main">
+    <div class="wb16-card">
+      <div class="wb16-lbl">Nest #1 Incubation · Buninyong</div>
+      <div class="wb16-big" id="wb16Day">Day 6</div>
+      <div class="wb16-sub" id="wb16DaySub">of 12 · 3 smooth intact eggs · Hatch Jan 1–3, 2027</div>
+    </div>
+    <div class="wb16-card">
+      <div class="wb16-lbl">Buninyong Weather (Live / Cached)</div>
+      <div class="wb16-big" id="wb16Temp">—°C</div>
+      <div class="wb16-sub" id="wb16Wind">Wind — · Humidity —</div>
+      <div class="wb16-pill" id="wb16Comfort">Comfort: —</div>
+    </div>
+    <div class="wb16-card">
+      <div class="wb16-lbl" id="wb16SolarLbl">Next Dawn / Dusk (AEDT)</div>
+      <div class="wb16-big" id="wb16Countdown">--:--:--</div>
+      <div class="wb16-sub" id="wb16SolarSub">Offline NOAA solar calculation (-37.651, 143.884)</div>
+    </div>
+  </div>
+  <div class="wb16-foot">
+    <span id="wb16Clock">AEDT --:--:--</span>
+    <span>Fledge est. Jan 13–17, 2027 · Press Esc or tap Exit</span>
+  </div>
+</div>
+<script id="v1516-hub-js">
+(function(){
+  'use strict';
+  const LAT = -37.651, LON = 143.884, TZ = 'Australia/Melbourne';
+  const WX_KEY = 'wo_last_wx_v1516';
+  let timer = null;
+
+  function melbParts(d){
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: TZ, year:'numeric', month:'2-digit', day:'2-digit',
+      hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+    });
+    const m = {};
+    fmt.formatToParts(d || new Date()).forEach(p => { if (p.type !== 'literal') m[p.type] = Number(p.value); });
+    if (m.hour === 24) m.hour = 0;
+    return m;
+  }
+
+  function incDay(d){
+    const p = melbParts(d || new Date());
+    const todayUTC = Date.UTC(p.year, p.month - 1, p.day);
+    const startUTC = Date.UTC(2026, 11, 20);
+    return Math.round((todayUTC - startUTC) / 86400000);
+  }
+
+  function noaaSolarMinutes(y, mo, day, zenithDeg, isRise){
+    const N = Math.floor((Date.UTC(y, mo - 1, day) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+    const lngHour = LON / 15;
+    const t = N + ((isRise ? 6 : 18) - lngHour) / 24;
+    const rad = Math.PI / 180, deg = 180 / Math.PI;
+    const M = (0.9856 * t) - 3.289;
+    let L = (M + (1.916 * Math.sin(M * rad)) + (0.020 * Math.sin(2 * M * rad)) + 282.634) % 360;
+    if (L < 0) L += 360;
+    let RA = deg * Math.atan(0.91764 * Math.tan(L * rad));
+    RA = (RA + 360) % 360;
+    RA += Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90;
+    RA /= 15;
+    const sinDec = 0.39782 * Math.sin(L * rad);
+    const cosDec = Math.cos(Math.asin(sinDec));
+    const cosH = (Math.cos(zenithDeg * rad) - (sinDec * Math.sin(LAT * rad))) / (cosDec * Math.cos(LAT * rad));
+    if (cosH > 1 || cosH < -1) return null;
+    const H = (isRise ? (360 - deg * Math.acos(cosH)) : (deg * Math.acos(cosH))) / 15;
+    const T = H + RA - (0.06571 * t) - 6.622;
+    let UT = (T - lngHour) % 24;
+    if (UT < 0) UT += 24;
+    // AEDT in Dec/Jan is UTC+11
+    let loc = (UT + 11) % 24;
+    return loc * 60;
+  }
+
+  function fmtHM(totalMin){
+    const m = Math.round(((totalMin % 1440) + 1440) % 1440);
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+
+  function fmtHMS(sec){
+    const s = Math.max(0, Math.floor(sec));
+    return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map(v => String(v).padStart(2, '0')).join(':');
+  }
+
+  function comfortScore(temp, hum, wind){
+    if (temp == null || isNaN(temp)) return null;
+    const h = (hum == null || isNaN(hum)) ? 50 : hum;
+    const w = (wind == null || isNaN(wind)) ? 10 : wind;
+    let score = 92;
+    if (temp > 26) score -= (temp - 26) * 5.2;
+    if (temp > 30) score -= (temp - 30) * 6.5;
+    if (temp < 14) score -= (14 - temp) * 3.0;
+    if (h < 30) score -= (30 - h) * 0.45;
+    if (temp >= 25 && h > 65) score -= (h - 65) * 0.55;
+    if (temp >= 24 && w >= 6 && w <= 22) score += 5;
+    if (w > 28) score -= (w - 28) * 1.1;
+    score = Math.max(0, Math.min(100, Math.round(score)));
+    const band = score >= 75 ? 'Ideal' : (score >= 45 ? 'Watch' : 'Heat Stress');
+    return { score, band };
+  }
+
+  function renderWx(){
+    let wx = null;
+    try { wx = JSON.parse(localStorage.getItem(WX_KEY) || 'null'); } catch(e){}
+    const tEl = document.getElementById('wb16Temp');
+    const wEl = document.getElementById('wb16Wind');
+    const cEl = document.getElementById('wb16Comfort');
+    if (!tEl || !wEl || !cEl) return;
+    if (wx && typeof wx.temp === 'number') {
+      tEl.textContent = wx.temp.toFixed(1) + '°C';
+      wEl.textContent = 'Wind ' + (wx.wind != null ? Math.round(wx.wind) + ' km/h' : '—') + ' · RH ' + (wx.humidity != null ? Math.round(wx.humidity) + '%' : '—');
+      const ci = comfortScore(wx.temp, wx.humidity, wx.wind);
+      if (ci) {
+        cEl.textContent = 'Staghorn Comfort: ' + ci.score + '/100 · ' + ci.band;
+        cEl.className = 'wb16-pill' + (ci.band === 'Watch' ? ' watch' : ci.band === 'Heat Stress' ? ' stress' : '');
+      }
+    } else {
+      tEl.textContent = 'Offline';
+      wEl.textContent = 'Open WeatherOps once to cache live Buninyong data';
+      cEl.textContent = 'Comfort: awaiting weather cache';
+      cEl.className = 'wb16-pill watch';
+    }
+  }
+
+  function tick(){
+    const now = new Date();
+    const p = melbParts(now);
+    const day = incDay(now);
+    const dayEl = document.getElementById('wb16Day');
+    const daySub = document.getElementById('wb16DaySub');
+    if (dayEl) dayEl.textContent = day >= 0 ? ('Day ' + day) : ('T' + day + 'd');
+    if (daySub) daySub.textContent = 'of 12 · 3 smooth intact eggs · Hatch Jan 1–3, 2027';
+
+    const clk = document.getElementById('wb16Clock');
+    if (clk) clk.textContent = 'AEDT ' + String(p.hour).padStart(2,'0') + ':' + String(p.minute).padStart(2,'0') + ':' + String(p.second).padStart(2,'0');
+
+    const nowSec = p.hour * 3600 + p.minute * 60 + p.second;
+    const dawn = noaaSolarMinutes(p.year, p.month, p.day, 96, true);
+    const rise = noaaSolarMinutes(p.year, p.month, p.day, 90.833, true);
+    const set  = noaaSolarMinutes(p.year, p.month, p.day, 90.833, false);
+    const dusk = noaaSolarMinutes(p.year, p.month, p.day, 96, false);
+
+    let lbl = 'Next Civil Dusk', targetSec = dusk * 60, note = '';
+    if (nowSec < dawn * 60) { lbl = 'Next Civil Dawn'; targetSec = dawn * 60; note = 'Dawn ' + fmtHM(dawn) + ' · Sunrise ' + fmtHM(rise); }
+    else if (nowSec < dusk * 60) { lbl = 'Next Civil Dusk'; targetSec = dusk * 60; note = 'Sunset ' + fmtHM(set) + ' · Dusk ' + fmtHM(dusk); }
+    else {
+      const tmr = new Date(now.getTime() + 86400000);
+      const pt = melbParts(tmr);
+      const dawnT = noaaSolarMinutes(pt.year, pt.month, pt.day, 96, true);
+      lbl = 'Next Civil Dawn';
+      targetSec = 86400 + dawnT * 60;
+      note = 'Tomorrow Dawn ' + fmtHM(dawnT) + ' AEDT';
+    }
+    const sLbl = document.getElementById('wb16SolarLbl');
+    const sCd = document.getElementById('wb16Countdown');
+    const sSub = document.getElementById('wb16SolarSub');
+    if (sLbl) sLbl.textContent = lbl + ' (AEDT)';
+    if (sCd) sCd.textContent = fmtHMS(targetSec - nowSec);
+    if (sSub) sSub.textContent = note + ' · Offline NOAA';
+  }
+
+  function openWB(){
+    const el = document.getElementById('wallboard1516');
+    if (!el) return;
+    el.classList.add('open');
+    renderWx();
+    tick();
+    if (timer) clearInterval(timer);
+    timer = setInterval(tick, 1000);
+    if (window.SuiteHaptics && typeof window.SuiteHaptics.tap === 'function') window.SuiteHaptics.tap('soft');
+    // Best-effort live fetch if online
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=-37.651&longitude=143.884&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m&timezone=Australia%2FMelbourne')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && d.current) {
+          const rec = {
+            temp: Number(d.current.temperature_2m),
+            humidity: Number(d.current.relative_humidity_2m),
+            wind: Number(d.current.wind_speed_10m),
+            gust: Number(d.current.wind_gusts_10m),
+            updatedAt: new Date().toISOString(),
+            source: 'open-meteo'
+          };
+          try { localStorage.setItem(WX_KEY, JSON.stringify(rec)); } catch(e){}
+          renderWx();
+        }
+      }).catch(()=>{});
+  }
+
+  function closeWB(){
+    const el = document.getElementById('wallboard1516');
+    if (el) el.classList.remove('open');
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function bind(){
+    const b = document.getElementById('wallboardBtn1516');
+    const ex = document.getElementById('wb16Exit');
+    if (b && !b._b16) { b._b16 = 1; b.addEventListener('click', openWB); }
+    if (ex && !ex._b16) { ex._b16 = 1; ex.addEventListener('click', closeWB); }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeWB();
+    });
+  }
+  window.SuiteWallboard1516 = { open: openWB, close: closeWB };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+
+</body>
+</html>
