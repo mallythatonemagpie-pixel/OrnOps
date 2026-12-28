@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v16.1.0 — Procedural Spatial Audio Engine (Default OFF) */
+/* OrnOps x WeatherOps v17.0.0.30 — Procedural Spatial Audio Engine (Default OFF) */
 (function(){
   'use strict';
   let ctx = null, master = null, panner = null, active = false, muted = false;
@@ -81,7 +81,7 @@
 
     // Evening Crickets (gentle soft pulse bursts)
     cricketTimer = setInterval(() => {
-      if (!active || muted || ch.crickets <= 0.02 || !ctx) return;
+      if (document.hidden || !active || muted || ch.crickets <= 0.02 || !ctx) return;
       const t = ctx.currentTime;
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
@@ -96,7 +96,7 @@
 
     // Dawn Chime (soft harmonic bell pulse)
     dawnTimer = setInterval(() => {
-      if (!active || muted || ch.dawn <= 0.02 || !ctx) return;
+      if (document.hidden || !active || muted || ch.dawn <= 0.02 || !ctx) return;
       const t = ctx.currentTime;
       const notes = [523.25, 659.25, 783.99, 987.77];
       const f = notes[Math.floor(Math.random() * notes.length)];

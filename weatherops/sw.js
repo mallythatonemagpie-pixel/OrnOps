@@ -1,11 +1,11 @@
 'use strict';
-// v17.0.0.25: PWA 2.0 — cache only known packaged dependencies for this release.
+// v17.0.0.30: Tester Lab 2.0 (Performance / Data assurance / Tactile / PWA 2.0 shell retained) — cache only known packaged dependencies for this release.
 // Install tolerates missing optional binaries (PNG icons / dusk.webp may be
 // absent on text-only deploys); the app shell itself must cache or install fails.
 const SCOPE = new URL(self.registration.scope);
-const CACHE_BASE = "weatherops-tester-v17.0.0.25";
+const CACHE_BASE = "weatherops-tester-v17.0.0.30";
 const CACHE = CACHE_BASE + ':' + SCOPE.pathname;
-const ASSETS = ["index.html", "update-client.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "../assets/env-intel.js?v=17.0.0.25", "../assets/heat-advisory.js?v=17.0.0.25", "../assets/high-refresh.js?v=17.0.0.25", "../assets/horizon.css?v=17.0.0.25", "../assets/nav2.css?v=17.0.0.25", "../assets/nav2.js?v=17.0.0.25", "../assets/pwa2.js?v=17.0.0.25", "../assets/dusk.webp", "../assets/motion.js?v=17.0.0.25", "../assets/sfx.js?v=17.0.0.25", "../assets/tester-env.js?v=17.0.0.25", "../assets/whats-new.js?v=17.0.0.25", "update-client.js?v=17.0.0.25"].map(name => new URL(name, SCOPE).href);
+const ASSETS = ["index.html", "update-client.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "../assets/env-intel.js?v=17.0.0.30", "../assets/heat-advisory.js?v=17.0.0.30", "../assets/high-refresh.js?v=17.0.0.30", "../assets/horizon.css?v=17.0.0.30", "../assets/nav2.css?v=17.0.0.30", "../assets/nav2.js?v=17.0.0.30", "../assets/pwa2.js?v=17.0.0.30", "../assets/tactile.css?v=17.0.0.30", "../assets/tactile.js?v=17.0.0.30", "../assets/tester-lab.css?v=17.0.0.30", "../assets/tester-lab.js?v=17.0.0.30", "../assets/perf.js?v=17.0.0.30", "../assets/data-assurance.js?v=17.0.0.30", "../assets/dusk.webp", "../assets/motion.js?v=17.0.0.30", "../assets/sfx.js?v=17.0.0.30", "../assets/tester-env.js?v=17.0.0.30", "../assets/whats-new.js?v=17.0.0.30", "update-client.js?v=17.0.0.30"].map(name => new URL(name, SCOPE).href);
 const INDEX = new URL('index.html', SCOPE).href;
 const INDEX_PATH = new URL('index.html', SCOPE).pathname;
 const SHELL = new Set(ASSETS);
