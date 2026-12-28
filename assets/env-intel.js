@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v16.2.0 — Environmental Intelligence Risk Engine & Eco Mode */
+/* OrnOps x WeatherOps v17.0.0.30 — Environmental Intelligence Risk Engine & Eco Mode */
 (function(){
   'use strict';
   const WX_KEY = 'wo_last_wx_v1516';
@@ -112,6 +112,7 @@
     document.head.appendChild(st);
   }
 
+  let lastCardSig = '';
   function renderCard(host){
     if (!host) return;
     let card = document.getElementById('ei162Card');
@@ -126,6 +127,14 @@
     const age=wx?.updatedAt?Date.now()-Date.parse(wx.updatedAt):NaN;
     if(wx?.region!=='Buninyong'||!Number.isFinite(age)||age<0||age>3600000)wx=null;
     const a = assess(wx);
+    /* v17.0.0.28: the 6s refresh used to rebuild the whole card DOM and
+       rebind its button even when nothing had changed. Skip identical
+       renders; a changed reading or eco toggle still re-renders. */
+    const sig = [wx && wx.updatedAt, a.vpd, a.ffdi, a.score, a.comfortLabel,
+      a.pills.heat, a.pills.wind, a.pills.fire, a.pills.comfort,
+      a.advisory, getEco() ? '1' : '0'].join('|');
+    if (sig === lastCardSig && card.firstChild) return;
+    lastCardSig = sig;
     card.innerHTML =
       '<div class="ei162-head">' +
         '<span class="ei162-kicker">Environmental Intelligence · v16.2.0 (VPD ' + a.vpd + ' kPa · FFDI~' + a.ffdi + ')</span>' +
@@ -153,7 +162,10 @@
       if (woWind && woWind.parentNode) woWind.parentNode.insertBefore(wrap, woWind.nextSibling);
       else woOps.insertBefore(wrap, woOps.firstChild);
       renderCard(wrap);
-      setInterval(() => renderCard(wrap), 6000);
+      setInterval(() => { if (!document.hidden) renderCard(wrap); }, 6000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) renderCard(wrap);
+      });
     }
     // Also expose cleanly on Suite Hub or OrnOps if mounted manually
     window.EnvIntel162 = { assess, renderCard, getEco, setEco, computeVPD, computeFFDIProxy };

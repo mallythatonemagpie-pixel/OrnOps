@@ -1,10 +1,24 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+<script id="v170029-error-log">/* v17.0.0.30 Tester Lab 2.0: early error capture (capped ring buffer, this tab session only). */
+(function(){'use strict';try{if(window.__suiteErr29)return;var KEY='suitehub_errlog29_v1',CAP=30,list=[];
+try{var raw=sessionStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(Array.isArray(p))list=p.slice(-CAP);}}catch(e){}
+var store={list:list,cap:CAP,key:KEY};store.push=function(entry){try{list.push(entry);while(list.length>CAP)list.shift();
+try{sessionStorage.setItem(KEY,JSON.stringify(list));}catch(e){}
+try{window.dispatchEvent(new CustomEvent('suitehub:error29'));}catch(e){}}catch(e){}};
+window.__suiteErr29=store;
+window.addEventListener('error',function(e){var msg=(e&&e.message)||(e&&e.target&&(e.target.src||e.target.href))||'Unknown error';
+store.push({t:new Date().toISOString(),kind:(e&&e.target&&e.target!==window)?'resource':'error',msg:String(msg).slice(0,300),
+src:e&&e.filename?String(e.filename).slice(0,200)+':'+(e.lineno||0):''});},true);
+window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;
+store.push({t:new Date().toISOString(),kind:'rejection',msg:String((r&&r.message)||r||'Unhandled rejection').slice(0,300),src:''});});
+}catch(e){}})();
+</script>
 <meta name="referrer" content="no-referrer">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>OrnOps &amp; WeatherOps — Horizon · v17.0.0.25 · Tester Lab</title>
+  <title>OrnOps &amp; WeatherOps — Horizon · v17.0.0.30 · Tester Lab</title>
   <meta name="theme-color" content="#081214">
   <meta name="suite-pwa-root" content="1">
   <link rel="manifest" href="./manifest.webmanifest">
@@ -1166,8 +1180,10 @@ body.theme-light #ooQuickBar1516 {
   border-color: rgba(16, 74, 65, 0.28) !important;
 }
 </style>
-<link rel="stylesheet" href="./assets/horizon.css?v=17.0.0.25">
-<link rel="stylesheet" href="./assets/nav2.css?v=17.0.0.25">
+<link rel="stylesheet" href="./assets/horizon.css?v=17.0.0.30">
+<link rel="stylesheet" href="./assets/nav2.css?v=17.0.0.30">
+<link rel="stylesheet" href="./assets/tactile.css?v=17.0.0.30">
+<link rel="stylesheet" href="./assets/tester-lab.css?v=17.0.0.30">
 <link rel="icon" type="image/svg+xml" href="./ornops/icon.svg">
 </head>
 <body>
@@ -1204,7 +1220,7 @@ body.theme-light #ooQuickBar1516 {
     </header>
 <section id="horizon" aria-label="Horizon workspace">
  <div class="hz-top">
-  <div class="hz-brand"><div class="hz-symbol" aria-hidden="true">H</div><div><div class="hz-wordmark">HORIZON</div><div class="hz-subtitle">OrnOps × WeatherOps · v17.0.0.25</div></div></div>
+  <div class="hz-brand"><div class="hz-symbol" aria-hidden="true">H</div><div><div class="hz-wordmark">HORIZON</div><div class="hz-subtitle">OrnOps × WeatherOps · v17.0.0.30</div></div></div>
   <div class="hz-controls"><a class="hz-action primary" href="./vr/index.html">Enter Horizon XR ↗</a><button class="hz-action" type="button" data-hz-action="theme">Cycle theme</button><a class="hz-action" href="#statusRibbon1514">Full instruments ↓</a></div>
  </div>
  <div class="hz-tabs" role="tablist" aria-label="Workspace">
@@ -1245,7 +1261,7 @@ body.theme-light #ooQuickBar1516 {
   <div class="hz-grid"><article class="hz-card"><div class="hz-meta">Preserved archive</div><div class="hz-metric">97 entries</div><p>Original embedded archive retained unchanged. Additional browser data is not counted here.</p><div class="hz-linklist"><a href="./ornops/index.html#grandarchive151">Grand archive <span>→</span></a><a href="./ornops/index.html#reports">Research reports <span>→</span></a><a href="./ornops/index.html#compare14">Evidence comparison <span>→</span></a></div></article><article class="hz-card"><h2>Analysis &amp; discovery</h2><div class="hz-linklist"><a href="./ornops/index.html#ornithology1520">Ornithological Intelligence <span>→</span></a><a href="./ornops/index.html#birds1521">Individual Bird Intelligence <span>→</span></a><a href="./ornops/index.html#brood1522">Breeding &amp; Brood Intelligence <span>→</span></a><a href="./ornops/index.html#analytics">Research analytics <span>→</span></a><a href="./ornops/index.html#almanac1526">Field almanac <span>→</span></a><a href="./ornops/index.html#sets13">Research collections <span>→</span></a><a href="./weatherops/index.html#skylog">Sky observation journal <span>→</span></a></div></article></div>
   <article class="hz-card"><h3>Data assurance</h3><p>Keep the original archive and export browser-stored records before replacing an installation.</p><div class="hz-linklist"><a href="./ornops/index.html#integrity13">Notebook integrity <span>→</span></a><a href="./ornops/index.html#settings">Notebook settings &amp; backup <span>→</span></a><a href="./weatherops/index.html#system">WeatherOps system diagnostics <span>→</span></a></div></article>
  </div>
- <div class="hz-foot"><span>Mobile & Research · v17.0.0.25</span><span>Original instruments retained below</span></div>
+ <div class="hz-foot"><span>Mobile & Research · v17.0.0.30</span><span>Original instruments retained below</span></div>
 </section>
 
     <div id="statusRibbon1514" data-band="night" aria-label="Live Buninyong status ribbon">
@@ -1309,7 +1325,7 @@ body.theme-light #ooQuickBar1516 {
         <div class="bento-sub-15261" id="bentoAlmSub">Full Moon · 99% lit · Sunrise 06:01</div>
       </a>
       <div class="bento-tile-15261" id="bentoQuickTile">
-        <div class="bento-kicker-15261"><span>Quick Jump</span><span>v17.0.0.25</span></div>
+        <div class="bento-kicker-15261"><span>Quick Jump</span><span>v17.0.0.30</span></div>
         <div class="bento-pills-15261">
           <a class="bento-pill-15261" href="ornops/index.html#almanac1526">Almanac</a>
           <a class="bento-pill-15261" href="weatherops/index.html#air">Air Quality</a>
@@ -1339,7 +1355,7 @@ body.theme-light #ooQuickBar1516 {
               <p class="card-sub">Dusk &amp; Kestrel · Nest #1 Command Deck</p>
             </div>
           </div>
-          <span class="ver">v17.0.0.25</span>
+          <span class="ver">v17.0.0.30</span>
         </div>
 
         <div class="hero-panel">
@@ -1454,8 +1470,8 @@ body.theme-light #ooQuickBar1516 {
       </summary>
       <div class="rm-body-15131">
         <div>
-          <div class="rm-col-title-15131">Shipped (v17.0.0.25 — Mobile & Research)</div>
-          <ul class="rm-list-15131"><li><strong>v17.0.0.25 — Horizon XR:</strong> Immersive WebXR operations room.</li><li><strong>v16.0.7 — Update assurance:</strong> Versioned update helper, installed-versus-hosted version diagnostics and improved draft handling.</li><li><strong>v16.0.6 — Haptic feedback:</strong> Shared trusted-tap vibrations, synchronized controls and test diagnostics.</li><li><strong>v16.0.5 — Automatic app updates:</strong> Foreground release checks, safe PWA activation and WeatherOps edge-swipe navigation.</li><li><strong>v16.0.4 — Sidebar organisation:</strong> OrnOps favourites-style primary navigation, six collapsible groups, search, and accessible active state.</li><li><strong>v16.0.3 — Touch navigation:</strong> OrnOps left-edge open and swipe-left close, with desktop layout preserved.</li><li><strong>v16.0.2 — Clean mobile header:</strong> Removed the dashboard navigation strip and moved Menu to the right of the OrnOps brand.</li><li><strong>v16.0.1 — Mobile drawer repair:</strong> Dedicated OrnOps Menu and independent drawer controls.</li><li><strong>v16.0.0 — Mobile &amp; Research:</strong> Full-width phone columns, repaired WeatherOps aviation panel placement, individual and brood evidence views.</li><li><strong>v15.2.0 — Ornithological Intelligence:</strong> Evidence Observatory, observation filtering, metadata review and species catalogue.</li><li><strong>v15.1.13 — Horizon Foundation:</strong> Unified Command, Nest, Weather and Research workspaces; original instruments retained.</li><li><strong>v15.1.12 — Engineering Assurance:</strong> Navigation, cache isolation, storage safety and privacy notices. Browser verification pending.</li><li><strong>v15.1.11 — Phase 1 Hatch Week Polish:</strong> Plain-English Wind Context Card, Pre-Hatch Readiness Checklist, One-Tap Daily Snapshot Card, Low-Light Frame Enhancer, and opt-in 2–5 kHz Pip Audio Highlighter.</li>
+          <div class="rm-col-title-15131">Shipped (v17.0.0.30 — Mobile & Research)</div>
+          <ul class="rm-list-15131"><li><strong>v17.0.0.30 — Release assurance:</strong> Phase 1 acceptance: full headless regression across all four pages at phone and desktop widths, offline shells completed and verified, data round-trip and quarantine verified. No new features.</li><li><strong>v17.0.0.29 — Tester Lab 2.0:</strong> Experimental feature controls for existing toggles with reset-to-defaults, read-only diagnostics (versions, service worker/caches, storage by group, error log, device status), and separate flagged TEST records excluded from genuine-only exports.</li><li><strong>v17.0.0.28 — Performance:</strong> Hidden-tab and eco pausing for particles/aura/atmosphere, capped small-screen particle counts, no per-frame canvas reallocation or storage reads, coalesced slider writes.</li><li><strong>v17.0.0.27 — Data assurance:</strong> Notebook integrity validator, checksummed backups with backward-compatible import, corrupt-data quarantine and recovery, genuine-vs-tester record separation.</li><li><strong>v17.0.0.26 — Tactile experience:</strong> Consistent haptics, shared sound volume/mute, press states and focus rings.</li><li><strong>v17.0.0.25 — Horizon XR:</strong> Immersive WebXR operations room.</li><li><strong>v16.0.7 — Update assurance:</strong> Versioned update helper, installed-versus-hosted version diagnostics and improved draft handling.</li><li><strong>v16.0.6 — Haptic feedback:</strong> Shared trusted-tap vibrations, synchronized controls and test diagnostics.</li><li><strong>v16.0.5 — Automatic app updates:</strong> Foreground release checks, safe PWA activation and WeatherOps edge-swipe navigation.</li><li><strong>v16.0.4 — Sidebar organisation:</strong> OrnOps favourites-style primary navigation, six collapsible groups, search, and accessible active state.</li><li><strong>v16.0.3 — Touch navigation:</strong> OrnOps left-edge open and swipe-left close, with desktop layout preserved.</li><li><strong>v16.0.2 — Clean mobile header:</strong> Removed the dashboard navigation strip and moved Menu to the right of the OrnOps brand.</li><li><strong>v16.0.1 — Mobile drawer repair:</strong> Dedicated OrnOps Menu and independent drawer controls.</li><li><strong>v16.0.0 — Mobile &amp; Research:</strong> Full-width phone columns, repaired WeatherOps aviation panel placement, individual and brood evidence views.</li><li><strong>v15.2.0 — Ornithological Intelligence:</strong> Evidence Observatory, observation filtering, metadata review and species catalogue.</li><li><strong>v15.1.13 — Horizon Foundation:</strong> Unified Command, Nest, Weather and Research workspaces; original instruments retained.</li><li><strong>v15.1.12 — Engineering Assurance:</strong> Navigation, cache isolation, storage safety and privacy notices. Browser verification pending.</li><li><strong>v15.1.11 — Phase 1 Hatch Week Polish:</strong> Plain-English Wind Context Card, Pre-Hatch Readiness Checklist, One-Tap Daily Snapshot Card, Low-Light Frame Enhancer, and opt-in 2–5 kHz Pip Audio Highlighter.</li>
 <li><strong>v15.1.11 — Boxing Day &amp; Hatch Week Pack:</strong> Dec 25–26 Nest #1 log update (Day 5/6), Bedside Wallboard Mode, Disturbance &amp; Return-Time Tracker, Nest Comfort Index, Hands-Free Voice Log, Hatch Week Scrub Timeline, One-Click JSON/CSV/Print Backup.</li>
 <li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.11</span><span>Live Hatch Cam — split pip-watch, night-vision/loupe, 8-event AEDT auto-stamp log, check-in timer</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.2</span><span>Cursor Aura v3 unified across all 3 apps (Off / Soft / Strong)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1.1</span><span>Zero-Bug QA Patch (#woMobSettingsBtn, Grand Archive timestamp fix, 14/14 Smart Search, Midnight chip)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.1</span><span>Grand Archive (97 entries), Fire & Smoke+, Catchments+, Smart Search (Ctrl+K/⌘K), Offline Cache & Readiness</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.26.1</span><span>Obsidian Glass × Spatial Bento + OLED Midnight theme revamp</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.26</span><span>Field Almanac (Buninyong NOAA daylight curve, Southern Hemisphere lunar calendar, Hatch calendar)</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.25.6</span><span>Multi-pattern Haptics (SuiteHaptics) & Feel/Chime profiles</span></li><li class="rm-row-15131"><span class="rm-ver-15131 done">v15.0.25.1–.2</span><span>Live Open-Meteo Air Quality, Hydrology Centre & Fire Weather (0 "NOT INTEGRATED" cards)</span></li></ul>
         </div>
@@ -1901,15 +1917,17 @@ body.theme-light #ooQuickBar1516 {
 
     function initAmbientEffects() {
       try {
-        const reduced = (document.documentElement.getAttribute('data-perf') === 'saver') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        let eco28 = false;
+        try { eco28 = localStorage.getItem('suitehub_eco_v1') === '1'; } catch (e) {}
+        const reduced = eco28 || (document.documentElement.getAttribute('data-perf') === 'saver') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         if (reduced) return;
 
         // Floating upward ambient dots (lightweight canvas, capped at 36)
         const canvas = $('ambientDots');
         const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
         if (canvas && ctx) {
-          let w = 0, h = 0, rafId = 0, running = true;
-          const COUNT = 36;
+          let w = 0, h = 0, rafId = 0, running = true, resizeTimer = 0;
+          const COUNT = (window.innerWidth && window.innerWidth < 600) ? 20 : 36;
           const dots = [];
           const palette = [
             '111,209,184', // mint
@@ -1931,15 +1949,20 @@ body.theme-light #ooQuickBar1516 {
           };
           const resize = () => {
             const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-            w = window.innerWidth || 1280;
-            h = window.innerHeight || 720;
+            const nw = window.innerWidth || 1280;
+            const nh = window.innerHeight || 720;
+            if (nw === w && nh === h) return;
+            w = nw; h = nh;
             canvas.width = Math.round(w * dpr);
             canvas.height = Math.round(h * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           };
           resize();
           for (let i = 0; i < COUNT; i++) dots.push(resetDot({}, true));
-          window.addEventListener('resize', resize, { passive: true });
+          window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(resize, 150);
+          }, { passive: true });
 
           const tick = () => {
             if (!running) return;
@@ -1990,10 +2013,11 @@ body.theme-light #ooQuickBar1516 {
             cx += (tx - cx) * k;
             cy += (ty - cy) * k;
             aura.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
-            if (Math.abs(tx - cx) > 0.35 || Math.abs(ty - cy) > 0.35 || active) {
+            if (active && (Math.abs(tx - cx) > 0.35 || Math.abs(ty - cy) > 0.35)) {
               auraRaf = requestAnimationFrame(moveAura);
             } else {
               auraRaf = 0;
+              lastAuraTs = 0;
             }
           };
           window.addEventListener('pointermove', (e) => {
@@ -2012,6 +2036,9 @@ body.theme-light #ooQuickBar1516 {
           };
           document.addEventListener('pointerleave', hideAura);
           window.addEventListener('blur', hideAura);
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden && auraRaf) { cancelAnimationFrame(auraRaf); auraRaf = 0; lastAuraTs = 0; }
+          });
         }
       } catch (e) {}
     }
@@ -2305,7 +2332,8 @@ body.theme-light #ooQuickBar1516 {
       applyTheme(state.theme);
       applyLinks();
       updateClock();
-      setInterval(updateClock, 30000);
+      setInterval(() => { if (!document.hidden) updateClock(); }, 30000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) updateClock(); });
       updateTimeline();
       renderSparkline([14, 15, 16, 18, 19, 20, 19, 17, 16, 15, 14, 13], true);
       bind();
@@ -2343,7 +2371,7 @@ body.theme-light #ooQuickBar1516 {
   };
   const stop=()=>{if(cTimer){clearInterval(cTimer);cTimer=null;}if(cycTimer){clearInterval(cycTimer);cycTimer=null;}};
   const kb=document.getElementById('kioskBtn'), ko=document.getElementById('kioskOverlay'), ex=document.getElementById('kioskExitBtn'), ob=document.getElementById('kioskOledBtn'), cs=document.getElementById('kioskCycleSel'), kp=document.getElementById('kioskPanel');
-  if(kb&&ko)kb.addEventListener('click',()=>{ko.style.display='flex';tick();cTimer=setInterval(tick,1000);});
+  if(kb&&ko)kb.addEventListener('click',()=>{ko.style.display='flex';tick();cTimer=setInterval(()=>{if(!document.hidden)tick();},1000);});
   if(ex&&ko)ex.addEventListener('click',()=>{ko.style.display='none';stop();});
   if(ob&&ko)ob.addEventListener('click',()=>{dim=!dim;ko.style.opacity=dim?'0.62':'1';ko.style.background=dim?'#000':'#050b0e';ob.textContent='OLED Dim: '+(dim?'ON':'OFF');});
   if(cs&&kp)cs.addEventListener('change',()=>{if(cycTimer){clearInterval(cycTimer);cycTimer=null;}const sec=Number(cs.value)||0;if(sec>0)cycTimer=setInterval(()=>{const arr=views();viewIdx=(viewIdx+1)%arr.length;kp.textContent=arr[viewIdx];},sec*1000);});
@@ -2371,10 +2399,10 @@ body.theme-light #ooQuickBar1516 {
     bar.id = 'v1520QaBar';
     bar.className = 'v1520-bar';
     bar.setAttribute('role','region');
-    bar.setAttribute('aria-label','Suite v17.0.0.25 build status and layout presets');
+    bar.setAttribute('aria-label','Suite v17.0.0.30 build status and layout presets');
     const swStatus = ('serviceWorker' in navigator) ? 'SW ready' : 'Offline HTML';
     bar.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">'
-      + '<span class="v1520-badge" aria-label="Ornithological Intelligence release">Mobile & Research · v17.0.0.25</span>'
+      + '<span class="v1520-badge" aria-label="Ornithological Intelligence release">Mobile & Research · v17.0.0.30</span>'
       + '<span id="v1520Stats">Storage: ' + calcStorageKB() + ' KB · ' + swStatus + '</span>'
       + '</div>'
       + '<div style="display:flex;gap:6px;align-items:center;" aria-label="Custom layout presets">'
@@ -2965,14 +2993,30 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
   try {
     var KEY = 'suitehub_aura_v1';
     var VALID = ['off', 'soft', 'strong'];
+    /* v17.0.0.28 performance: cache mode/eco instead of reading
+       localStorage on every animation frame. */
+    var modeCache = null, ecoCache = null;
     function getMode(){
+      if (modeCache) return modeCache;
       try {
         var v = localStorage.getItem(KEY);
-        return VALID.indexOf(v) !== -1 ? v : 'soft';
-      } catch(e){ return 'soft'; }
+        modeCache = VALID.indexOf(v) !== -1 ? v : 'soft';
+      } catch(e){ modeCache = 'soft'; }
+      return modeCache;
+    }
+    function ecoOn(){
+      try {
+        if (document.documentElement && document.documentElement.classList.contains('eco-mode-162')) return true;
+      } catch(e){}
+      if (ecoCache === null) {
+        try { ecoCache = localStorage.getItem('suitehub_eco_v1') === '1'; }
+        catch(e){ ecoCache = false; }
+      }
+      return ecoCache;
     }
     function setMode(m){
       if (VALID.indexOf(m) === -1) m = 'soft';
+      modeCache = m;
       try { localStorage.setItem(KEY, m); } catch(e){}
       apply();
       syncControls();
@@ -2993,7 +3037,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
     function enabled(){
       var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var cl = (document.documentElement && document.documentElement.getAttribute('data-cursor-layer')) || 'soft'; return getMode() !== 'off' && cl !== 'off' && !coarse && !reduced;
+      var cl = (document.documentElement && document.documentElement.getAttribute('data-cursor-layer')) || 'soft'; return getMode() !== 'off' && cl !== 'off' && !coarse && !reduced && !ecoOn();
     }
     function apply(){
       if (!enabled()) {
@@ -3011,13 +3055,15 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
       core.style.background = 'radial-gradient(circle,rgba(163,240,224,' + (strong?'.28':'.17') + ') 0%,transparent 62%)';
       if (shown) { var _cl = (document.documentElement && document.documentElement.getAttribute('data-cursor-layer')) || 'soft'; var _oled = document.documentElement && document.documentElement.getAttribute('data-theme') === 'oled'; var _op = _cl === 'over' ? '0.58' : (_cl === 'behind' ? (_oled ? '0.52' : '0.42') : (_oled ? '0.26' : '0.24')); halo.style.opacity = core.style.opacity = _op; }
     }
-    var glowing = [];
+    var glowing = [], glowX = null, glowY = null;
     function clearPanelGlow(){
       glowing.forEach(function(el){ if (el && el.style) el.style.boxShadow = ''; });
-      glowing = [];
+      glowing = []; glowX = null; glowY = null;
     }
     function panelGlow(){
       if (!enabled() || !shown || !document.querySelectorAll) return;
+      if (glowX !== null && Math.abs(x - glowX) < 0.5 && Math.abs(y - glowY) < 0.5) return;
+      glowX = x; glowY = y;
       var els = document.querySelectorAll('.panel, .card, .bento-tile-15261, .ga-card-151, .paths-panel');
       var next = [];
       els.forEach(function(el){
@@ -3041,7 +3087,9 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
     }
     function onMove(e){
       if (!e || typeof e.clientX !== 'number') return;
+      if (typeof document !== 'undefined' && document.hidden) return;
       tx = e.clientX; ty = e.clientY;
+      startLoop();
       if (!shown && enabled()) {
         shown = true;
         var _cl2 = (document.documentElement && document.documentElement.getAttribute('data-cursor-layer')) || 'soft'; var _oled2 = document.documentElement && document.documentElement.getAttribute('data-theme') === 'oled'; halo.style.opacity = core.style.opacity = _cl2 === 'over' ? '0.58' : (_cl2 === 'behind' ? (_oled2 ? '0.52' : '0.42') : (_oled2 ? '0.26' : '0.24'));
@@ -3058,9 +3106,39 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
         clearPanelGlow();
       });
     }
+    var rafId = 0, loopRunning = false;
+    function startLoop(){
+      if (loopRunning || typeof requestAnimationFrame !== 'function') return;
+      if (typeof document !== 'undefined' && document.hidden) return;
+      if (!enabled()) return;
+      loopRunning = true;
+      rafId = requestAnimationFrame(loop);
+    }
+    function stopLoop(){
+      loopRunning = false;
+      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden) stopLoop();
+        else if (shown) startLoop();
+      });
+    }
+    if (typeof addEventListener === 'function') {
+      addEventListener('scroll', function(){ glowX = null; glowY = null; if (shown) startLoop(); }, { passive: true });
+      addEventListener('resize', function(){
+        w = (typeof innerWidth === 'number' ? innerWidth : w);
+        h = (typeof innerHeight === 'number' ? innerHeight : h);
+        glowX = null; glowY = null;
+        if (shown) startLoop();
+      }, { passive: true });
+    }
     if (typeof requestAnimationFrame === 'function') {
       var _lastHaloTs = 0;
-      (function loop(ts){
+      function loop(ts){
+        rafId = 0;
+        if ((typeof document !== 'undefined' && document.hidden) || !enabled()) { loopRunning = false; return; }
         var _dt = _lastHaloTs ? Math.min(0.05, Math.max(0.001, (ts - _lastHaloTs) / 1000)) : (1/60);
         _lastHaloTs = ts || 0;
         if (!window.SuiteRefresh || window.SuiteRefresh.shouldDrawFrame(ts || 0)) {
@@ -3074,8 +3152,16 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
           halo.style.transform = 'translate3d(' + (hx - size/2).toFixed(2) + 'px,' + (hy - size/2).toFixed(2) + 'px,0) scale(' + (1 + vel*0.3).toFixed(3) + ')';
           panelGlow();
         }
-        requestAnimationFrame(loop);
-      })(0);
+        /* v17.0.0.28: stop once the halo has settled on the pointer;
+           onMove restarts the loop. Idle pages run zero aura frames. */
+        if (shown && (Math.abs(tx - hx) > 0.35 || Math.abs(ty - hy) > 0.35 ||
+            Math.abs(tx - x) > 0.35 || Math.abs(ty - y) > 0.35)) {
+          rafId = requestAnimationFrame(loop);
+        } else {
+          loopRunning = false;
+          _lastHaloTs = 0;
+        }
+      }
     }
     function syncControls(){
       var mode = getMode();
@@ -3100,7 +3186,11 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
       });
     }
     if (window.addEventListener) {
-      window.addEventListener('storage', function(e){ if (e.key === KEY) { apply(); syncControls(); } });
+      window.addEventListener('storage', function(e){
+        if (e.key === KEY) { modeCache = null; apply(); syncControls(); if (shown) startLoop(); }
+        if (e.key === 'suitehub_eco_v1') { ecoCache = null; apply(); if (!enabled()) stopLoop(); else if (shown) startLoop(); }
+      });
+      window.addEventListener('suitehub:eco', function(){ ecoCache = null; apply(); if (!enabled()) stopLoop(); else if (shown) startLoop(); });
     }
     window.SuiteAuraV3 = { getMode: getMode, setMode: setMode, apply: apply, isEnabled: enabled, triggerMove: onMove, isShown: function(){ return shown; } };
     apply();
@@ -3122,16 +3212,25 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
   const KEY = 'suitehub_atmos_fx_v1';
   const canvas = document.getElementById('atmosFx1514');
   let mode = 'night', weather = 'clear', raf = 0, parts = [];
+  /* v17.0.0.28 performance: cache the enabled state and canvas size.
+     Previously every frame re-read localStorage twice and reassigned
+     canvas.width/height, reallocating the bitmap ~60x per second. */
+  let enabledCache = null, sizeW = 0, sizeH = 0, resizeTimer = 0;
 
   function getEnabled(){
+    if (enabledCache !== null) return enabledCache;
+    enabledCache = true;
     try {
-      if (localStorage.getItem(KEY) === '0') return false;
-      if (['saver','1','true'].includes(localStorage.getItem('suitehub_perf_v1'))) return false;
-      if (document.documentElement.getAttribute('data-theme') === 'oled') return false;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      if (localStorage.getItem(KEY) === '0') enabledCache = false;
+      else if (['saver','1','true'].includes(localStorage.getItem('suitehub_perf_v1'))) enabledCache = false;
+      else if (localStorage.getItem('suitehub_eco_v1') === '1') enabledCache = false;
+      else if (document.documentElement.getAttribute('data-theme') === 'oled') enabledCache = false;
+      else if (document.documentElement.classList.contains('eco-mode-162')) enabledCache = false;
+      else if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) enabledCache = false;
     } catch(_){}
-    return true;
+    return enabledCache;
   }
+  function refreshEnabled(){ enabledCache = null; return getEnabled(); }
   function detectBand(){
     try {
       const hr = Number(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Melbourne', hour: '2-digit', hour12: false }).format(new Date()));
@@ -3143,14 +3242,16 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
   }
   function sync(){
     if (!canvas) return;
-    const on = getEnabled();
+    const on = refreshEnabled();
     canvas.style.display = on ? 'block' : 'none';
     if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
     if (on && !raf && typeof requestAnimationFrame === 'function') loop();
   }
   function initParts(w, h){
     parts = [];
-    const cnt = weather === 'rain' ? 42 : mode === 'night' ? 36 : 24;
+    const base = weather === 'rain' ? 42 : mode === 'night' ? 36 : 24;
+    const cnt = (window.innerWidth && window.innerWidth < 600)
+      ? Math.max(10, Math.ceil(base * 0.55)) : base;
     for (let i = 0; i < cnt; i++) {
       parts.push({
         x: Math.random() * w, y: Math.random() * h,
@@ -3162,11 +3263,17 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
     }
   }
   function loop(){
-    if (!canvas || !getEnabled()) { raf = 0; return; }
+    raf = 0;
+    if (!canvas || document.hidden || !getEnabled() ||
+        document.documentElement.classList.contains('eco-mode-162')) return;
     const ctx = canvas.getContext ? canvas.getContext('2d') : null;
     if (!ctx) return;
-    const w = canvas.width = window.innerWidth || 1024;
-    const h = canvas.height = window.innerHeight || 768;
+    const w = window.innerWidth || 1024;
+    const h = window.innerHeight || 768;
+    if (w !== sizeW || h !== sizeH) {
+      sizeW = w; sizeH = h;
+      canvas.width = w; canvas.height = h;
+    }
     if (!parts.length) initParts(w, h);
     ctx.clearRect(0, 0, w, h);
     const col = mode === 'golden' ? '251,191,36' : mode === 'dawn' ? '165,243,252' : weather === 'rain' ? '125,211,252' : '163,240,224';
@@ -3193,6 +3300,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
     isEnabled: getEnabled,
     setEnabled(on){
       try { localStorage.setItem(KEY, on ? '1' : '0'); } catch(_){}
+      enabledCache = null;
       sync();
       const b = document.getElementById('atmosFxToggleBtn1514');
       if (b) b.textContent = on ? 'Atmos FX: On' : 'Atmos FX: Off';
@@ -3205,11 +3313,20 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
     new MutationObserver(() => sync()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
   if (window.addEventListener) {
-    window.addEventListener('storage', e => { if (e.key === KEY || e.key === 'suitehub_perf_v1') sync(); });
+    window.addEventListener('storage', e => { if (e.key === KEY || e.key === 'suitehub_perf_v1' || e.key === 'suitehub_eco_v1') sync(); });
+    window.addEventListener('suitehub:eco', () => sync());
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(sync, 150);
+    }, { passive: true });
   }
   document.addEventListener('click', e => {
     const btn = e.target && e.target.closest ? e.target.closest('#atmosFxToggleBtn1514') : null;
     if (btn) window.SuiteAtmosFX1514.setEnabled(localStorage.getItem(KEY) === '0');
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = 0; }
+    else sync();
   });
   sync();
 })();
@@ -3490,7 +3607,7 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
 </style>
 <div id="wallboard1516" role="dialog" aria-modal="true" aria-label="Bedside Wallboard Mode">
   <div class="wb16-top">
-    <div class="wb16-brand">OrnOps × WeatherOps · Bedside OLED · v17.0.0.25</div>
+    <div class="wb16-brand">OrnOps × WeatherOps · Bedside OLED · v17.0.0.30</div>
     <button type="button" class="wb16-exit" id="wb16Exit">Exit</button>
   </div>
   <div class="wb16-main">
@@ -3660,7 +3777,7 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
     renderWx();
     tick();
     if (timer) clearInterval(timer);
-    timer = setInterval(tick, 1000);
+    timer = setInterval(() => { if (!document.hidden) tick(); }, 1000);
     if (window.SuiteHaptics && typeof window.SuiteHaptics.tap === 'function') window.SuiteHaptics.tap('soft');
     // Best-effort live fetch if online
     fetch('https://api.open-meteo.com/v1/forecast?latitude=-37.651&longitude=143.884&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m&timezone=Australia%2FMelbourne')
@@ -3737,26 +3854,30 @@ html[data-theme="oled"] #ambientDrawer1514 { background: #020405; border-color: 
   shell.querySelectorAll('[data-hz-wx]').forEach(el=>{const value=view[el.dataset.hzWx];if(value!==undefined&&el.textContent!==value)el.textContent=value;});
  }
  window.addEventListener('horizon:weather',renderWeather);
- renderWeather();setInterval(renderWeather,60000);
+ renderWeather();setInterval(()=>{if(!document.hidden)renderWeather();},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderWeather();});
 })();
 
 </script>
 <style id="ambient1609-style">#ambient1609{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:2;opacity:.42}#ambient1609-control{position:fixed;right:12px;bottom:88px;max-width:calc(100% - 24px);z-index:37;display:none}body[data-ambient1609="off"] #ambient1609{display:none}@media(prefers-reduced-motion:reduce){#ambient1609{display:none}}@media print{#ambient1609{display:none!important}}</style><script>
 (function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let eco28=false;try{eco28=localStorage.getItem('suitehub_eco_v1')==='1';}catch{}
 const cv=document.createElement('canvas');cv.id='ambient1609';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
 const c=cv.getContext('2d');if(!c)return;let w=0,h=0,dpr=1,mouse=[-9999,-9999],dots=[],frame=0,last=0,intensity='balanced';try{const v=localStorage.getItem('suitehub_ambient_particles_v1');if(['off','low','balanced','high'].includes(v))intensity=v;}catch{}
-function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);cv.width=w*dpr;cv.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:intensity==='off'?0:intensity==='low'?18:intensity==='high'?(w<600?45:95):(w<600?30:65)},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.6,v:6+Math.random()*17,a:.2+Math.random()*.45}));}
-function draw(t){if(document.hidden)return;const dt=Math.min(.06,Math.max(0,(t-last)/1000));last=t;c.clearRect(0,0,w,h);for(const p of dots){p.y-=p.v*dt;if(p.y<-5){p.y=h+5;p.x=Math.random()*w;}const dx=p.x-mouse[0],dy=p.y-mouse[1],d=Math.hypot(dx,dy),glow=d<110?1.6:1;c.fillStyle='rgba(114,217,180,'+Math.min(.85,p.a*glow)+')';c.beginPath();c.arc(p.x+(d<110?dx*.08:0),p.y+(d<110?dy*.08:0),p.r*glow,0,Math.PI*2);c.fill();}frame=requestAnimationFrame(draw);}
-addEventListener('resize',resize,{passive:true});addEventListener('pointermove',e=>{if(e.pointerType!=='touch')mouse=[e.clientX,e.clientY]},{passive:true});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);if(!document.hidden){last=0;frame=requestAnimationFrame(draw)}});function setIntensity(v){if(!['off','low','balanced','high'].includes(v))return;intensity=v;try{localStorage.setItem('suitehub_ambient_particles_v1',v);}catch{}resize();document.body.dataset.ambient1609=v;}document.addEventListener('change',e=>{if(e.target?.matches?.('[data-ambient-setting1609]'))setIntensity(e.target.value);});window.Ambient1609={get:()=>intensity,set:setIntensity};document.body.dataset.ambient1609=intensity;resize();frame=requestAnimationFrame(draw);
+function resize(force){const nw=innerWidth,nh=innerHeight;if(!force&&nw===w&&nh===h)return;w=nw;h=nh;dpr=Math.min(devicePixelRatio||1,1.5);cv.width=w*dpr;cv.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:(eco28||intensity==='off')?0:intensity==='low'?(w<600?12:18):intensity==='high'?(w<600?30:95):(w<600?20:65)},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.6,v:6+Math.random()*17,a:.2+Math.random()*.45}));cv.style.display=dots.length?'':'none';}
+function draw(t){frame=0;if(document.hidden||eco28||document.documentElement.classList.contains('eco-mode-162'))return;const dt=Math.min(.06,Math.max(0,(t-last)/1000));last=t;c.clearRect(0,0,w,h);for(const p of dots){p.y-=p.v*dt;if(p.y<-5){p.y=h+5;p.x=Math.random()*w;}const dx=p.x-mouse[0],dy=p.y-mouse[1],d=Math.hypot(dx,dy),glow=d<110?1.6:1;c.fillStyle='rgba(114,217,180,'+Math.min(.85,p.a*glow)+')';c.beginPath();c.arc(p.x+(d<110?dx*.08:0),p.y+(d<110?dy*.08:0),p.r*glow,0,Math.PI*2);c.fill();}frame=requestAnimationFrame(draw);}
+let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>resize(),150);},{passive:true});addEventListener('pointermove',e=>{if(e.pointerType!=='touch')mouse=[e.clientX,e.clientY]},{passive:true});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);frame=0;if(!document.hidden&&dots.length){last=0;frame=requestAnimationFrame(draw)}});const ecoSync28=()=>{resize(true);cancelAnimationFrame(frame);frame=0;if(dots.length&&!document.hidden){last=0;frame=requestAnimationFrame(draw);}};addEventListener('storage',e=>{if(e.key==='suitehub_eco_v1'){eco28=e.newValue==='1';ecoSync28();}});addEventListener('suitehub:eco',e=>{eco28=!!(e.detail&&e.detail.eco);ecoSync28();});function setIntensity(v){if(!['off','low','balanced','high'].includes(v))return;intensity=v;try{localStorage.setItem('suitehub_ambient_particles_v1',v);}catch{}resize(true);document.body.dataset.ambient1609=v;cancelAnimationFrame(frame);frame=0;if(dots.length&&!document.hidden){last=0;frame=requestAnimationFrame(draw);}}document.addEventListener('change',e=>{if(e.target?.matches?.('[data-ambient-setting1609]'))setIntensity(e.target.value);});window.Ambient1609={get:()=>intensity,set:setIntensity};document.body.dataset.ambient1609=intensity;resize();frame=requestAnimationFrame(draw);
 })();
-</script><script src="assets/whats-new.js?v=17.0.0.25"></script>
-<script src="assets/motion.js?v=17.0.0.25"></script>
-<script src="./assets/sfx.js?v=17.0.0.25"></script>
-<script src="./assets/high-refresh.js?v=17.0.0.25"></script>
-<script src="./assets/heat-advisory.js?v=17.0.0.25"></script>
-<script src="./assets/tester-env.js?v=17.0.0.25"></script>
-<script src="./assets/nav2.js?v=17.0.0.25"></script>
-<script src="./assets/pwa2.js?v=17.0.0.25"></script>
+</script><script src="assets/perf.js?v=17.0.0.30"></script>
+<script src="assets/whats-new.js?v=17.0.0.30"></script>
+<script src="assets/motion.js?v=17.0.0.30"></script>
+<script src="./assets/sfx.js?v=17.0.0.30"></script>
+<script src="./assets/high-refresh.js?v=17.0.0.30"></script>
+<script src="./assets/heat-advisory.js?v=17.0.0.30"></script>
+<script src="./assets/tester-env.js?v=17.0.0.30"></script>
+<script src="./assets/nav2.js?v=17.0.0.30"></script>
+<script src="./assets/pwa2.js?v=17.0.0.30"></script>
+<script src="./assets/tactile.js?v=17.0.0.30"></script>
+<script src="./assets/tester-lab.js?v=17.0.0.30"></script>
 </body>
 </html>

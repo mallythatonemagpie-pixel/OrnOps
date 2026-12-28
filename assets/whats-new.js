@@ -1,10 +1,40 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.0.0.25';
+  const CURRENT_VERSION = '17.0.0.30';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.0.0.30',date:'Dec 28, 2026',title:'Release assurance',items:[
+      'Phase 1 acceptance pass: every page, nav route and reachable control exercised headlessly at phone and desktop widths, plus boot checks at four widths — no startup or click errors, no horizontal overflow, no duplicate IDs.',
+      'Offline shell completed: the launcher service worker now also caches the Horizon stylesheet, the Dusk image and the app icon, so the installed launcher looks right with no connection. All three service workers verified installing, activating and serving their shells offline, including with the optional icon/image binaries missing.',
+      'Data verified end to end: the 28 Dec Dusk observations seed exactly once across reloads, the integrity validator passes clean, backup export, wipe and re-import round-trips identically, corrupt-notebook quarantine and recovery work, and TEST records stay separate from genuine records.',
+      'Version markers aligned to v17.0.0.30. No new features; Dusk and Kestrel records untouched.'
+    ]},
+    {ver:'17.0.0.29',date:'Dec 28, 2026',title:'Tester Lab 2.0',items:[
+      'Tester Lab 2.0 panel in the launcher quick-jump tile and the OrnOps/WeatherOps settings areas (also from the Tester Lab popover): experimental feature controls for the real existing toggles — Tester Mode, Blind-Watch, Horizon XR link, eco, performance saver, atmosphere FX, cursor aura, ambient particles, 60 Hz cap and sound mute — each labelled experimental/optional, persisted in the existing suitehub_* settings, with a reset-to-defaults button. Horizon XR gets a small diagnostics link only, no panel over the scene.',
+      'Read-only diagnostics: suite and per-app release versions, service-worker and cache status with sizes, localStorage usage by key group plus quota estimate, device/viewport/eco/reduced-motion status, and a capped recent-error log (copy/clear) captured from page load.',
+      'Separate TEST records: add a sample record that is obviously labelled TEST and flagged tester:true with a tester: ID, so the Data assurance validator counts it separately from genuine Dusk and Kestrel observations and the genuine-only export excludes it; delete-all removes only TEST records, with confirmation.',
+      'Version markers aligned to v17.0.0.29. Genuine Dusk and Kestrel records untouched.'
+    ]},
+    {ver:'17.0.0.28',date:'Dec 28, 2026',title:'Performance',items:[
+      'Performance pass: decorative particles, the cursor aura and atmosphere effects now pause completely when the tab is hidden and stop in eco mode or with reduced motion, instead of drawing frames nobody can see. Desktop look is unchanged; small screens get capped particle counts.',
+      'Less background churn: the atmosphere canvas no longer reallocates its bitmap every frame, aura/settings panels no longer re-read storage or rebuild unchanged cards on timers, and polling intervals that found nothing to do were removed.',
+      'Slider drags (volume, hatch-cam contrast/zoom) coalesce their storage writes and flush on release, and identical preference writes are skipped. Observation data and the notebook save path are untouched.',
+      'Version markers aligned to v17.0.0.28. Dusk and Kestrel records untouched.'
+    ]},
+    {ver:'17.0.0.27',date:'Dec 28, 2026',title:'Data assurance',items:[
+      'Data assurance panel in the OrnOps Data centre and Notebook integrity pages: read-only pass/warn/fail checks for record schema, duplicate IDs, date/time sanity, nest/season references and egg/chick counts. Nothing is auto-deleted; only deep-identical duplicate copies can be removed, with your explicit confirmation.',
+      'Backups now carry an exported-at time, record counts and a checksum, verified on restore, compare and additive import. Older backups without a checksum still import, and new backups still open in older builds.',
+      'If the stored notebook is ever corrupt, a copy is preserved under a timestamped quarantine key, the original is never overwritten, and a recovery notice offers the quarantined data for download.',
+      'Genuine and tester-flagged records are counted separately, with a genuine-only export. Version markers aligned to v17.0.0.27. Dusk and Kestrel records untouched.'
+    ]},
+    {ver:'17.0.0.26',date:'Dec 28, 2026',title:'Tactile experience',items:[
+      'Tactile experience: haptics now pause in eco mode as well as reduced motion, and Horizon XR gained the same subtle nav/toggle/confirm buzzes as the rest of the suite (same shared on/off setting).',
+      'Sound settings are shared everywhere: one volume and mute, remembered across launcher, OrnOps and WeatherOps, with a Tactile & sound panel in each app\'s settings.',
+      'Consistent press feedback and visible keyboard focus rings across all four pages; existing mouse/aura effects unchanged.',
+      'Version markers aligned to v17.0.0.26. No observation data changed; Dusk and Kestrel records untouched.'
+    ]},
     {ver:'17.0.0.25',date:'Dec 28, 2026',title:'PWA 2.0 & nest observations logged',items:[
       'Progressive Web App 2.0: the suite launcher is now installable with its own offline shell, both apps gained richer manifests with shortcuts, and WeatherOps has proper install icons.',
       'Offline and updates are tougher: a missing optional icon or image can no longer break installation, offline deep links fall back to the cached app, and the launcher offers a reload when a new build is staged.',

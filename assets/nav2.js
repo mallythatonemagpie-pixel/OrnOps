@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.0.0.25 — Navigation 2.0
+/* OrnOps x WeatherOps v17.0.0.30 — Navigation 2.0
    Additive, guarded enhancement layer. Existing drawers, edge-swipe gestures,
    routes and buttons are left exactly as they are; this adds expandable
    categories, Esc-to-close, aria-expanded sync, focus polish and a launcher
@@ -245,8 +245,10 @@
     try { launcherDrawer(); } catch (e) {}
     try { vrPolish(); } catch (e) {}
     try { escClose(); } catch (e) {}
-    /* OrnOps builds #side after boot scripts; retry briefly until present. */
-    if (!$('#side') && !$('#sidebar') && !$('header.topbar')) return;
+    /* OrnOps builds #side after boot scripts; retry briefly until present.
+       v17.0.0.28: pages with neither sidebar (the launcher) have nothing
+       to poll for — previously this fired every 300ms for ~6s there. */
+    if (!$('#side') && !$('#sidebar')) return;
     var tries = 0;
     var iv = setInterval(function () {
       tries++;

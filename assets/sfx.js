@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.0.0.25 — Unified Web Audio SFX Engine */
+/* OrnOps x WeatherOps v17.0.0.30 — Unified Web Audio SFX Engine */
 (function(){
   'use strict';
   const SFX_KEY = 'weatherops_sfx_v15';
@@ -6,6 +6,8 @@
   const QUIET_KEY = 'suitehub_quiet_v1';
   const QUIET_MUTE_KEY = 'suitehub_sfx_quiet_mute_v1'; // defaults OFF ('0')
   const SET_KEY = 'weatherops_settings_v15';
+  const VOL_KEY = 'suitehub_sfx_volume_v1'; // v17.0.0.28 shared volume (0..1)
+  const MUTE_KEY = 'suitehub_sfx_mute_v1'; // v17.0.0.28 shared mute ('1' = muted)
 
   let ctx = null;
   let lastTapMs = 0;
@@ -59,11 +61,35 @@
   }
   function getVolume(){
     try {
+      const raw = localStorage.getItem(VOL_KEY);
+      const shared = Number(raw);
+      if (raw !== null && Number.isFinite(shared) && shared >= 0 && shared <= 1) return shared;
+    } catch(e){}
+    try {
       const r = JSON.parse(localStorage.getItem(SET_KEY) || '{}');
       const v = Number(r.volume);
       if (Number.isFinite(v) && v >= 0.1 && v <= 1) return v;
     } catch(e){}
     return 0.85;
+  }
+  function setVolume(v){
+    const n = Math.max(0, Math.min(1, Number(v)));
+    if (!Number.isFinite(n)) return getVolume();
+    try { localStorage.setItem(VOL_KEY, String(n)); } catch(e){}
+    try { // keep the legacy WeatherOps settings volume in sync
+      const r = JSON.parse(localStorage.getItem(SET_KEY) || '{}');
+      r.volume = Math.max(0.1, n);
+      localStorage.setItem(SET_KEY, JSON.stringify(r));
+    } catch(e){}
+    updateDiagUI();
+    return n;
+  }
+  function isMuted(){
+    try { return localStorage.getItem(MUTE_KEY) === '1'; } catch(e){ return false; }
+  }
+  function setMuted(on){
+    try { localStorage.setItem(MUTE_KEY, on ? '1' : '0'); } catch(e){}
+    updateDiagUI();
   }
   function ensureCtx(){
     try {
@@ -79,7 +105,7 @@
   }
   function scheduleNotes(ac, kind){
     const prof = PROFILES[getProfile()] || PROFILES.default;
-    const vol = Math.max(0.15, Math.min(1, getVolume())) * prof.gain;
+    const vol = Math.max(0, Math.min(1, getVolume())) * prof.gain;
     const now = ac.currentTime + 0.004;
     const specs = {
       nav:     [{f:460, d:0.08, g:0.12*vol, t:'sine'},     {f:587.33, d:0.09, g:0.10*vol, t:'sine', o:0.038}],
@@ -112,6 +138,8 @@
   }
   function play(kind, force){
     if (!force && !getEnabled()) return false;
+    if (!force && isMuted()) return false;
+    if (!force && getVolume() <= 0) return false;
     if (!force && isQuietMuteOn() && isQuietNow()) return false;
     if (!force && kind === 'detent') {
       const n = Date.now();
@@ -141,7 +169,9 @@
       enabled: getEnabled(),
       profile: getProfile(),
       quietMuted: isQuietMuteOn() && isQuietNow(),
-      text: `AudioContext: ${state} · Enabled: ${getEnabled() ? 'On' : 'Off'} · Profile: ${PROFILES[getProfile()].label} · ${q}`
+      volume: getVolume(),
+      muted: isMuted(),
+      text: `AudioContext: ${state} · Enabled: ${getEnabled() ? 'On' : 'Off'} · Profile: ${PROFILES[getProfile()].label} · Volume: ${Math.round(getVolume()*100)}%${isMuted() ? ' · Muted' : ''} · ${q}`
     };
   }
   function updateDiagUI(){
@@ -161,6 +191,7 @@
     ) : null;
     if (!t) return;
     if (t.matches('#sfxToggleBtn, #sfxTestChimeBtn, [data-sfx-test], .sfx-test-btn')) return;
+    if (t.closest && t.closest('#tactile26Panel')) return;
     const now = Date.now();
     if (now - lastTapMs < 65) return;
     lastTapMs = now;
@@ -178,10 +209,10 @@
   });
 
   window.addEventListener('storage', e => {
-    if ([SFX_KEY, SFX_PROF_KEY, QUIET_MUTE_KEY].includes(e.key)) updateDiagUI();
+    if ([SFX_KEY, SFX_PROF_KEY, QUIET_MUTE_KEY, VOL_KEY, MUTE_KEY].includes(e.key)) updateDiagUI();
   });
 
-  window.SuiteSFX = { play, test, diag, getEnabled, setEnabled, getProfile, setProfile, isQuietMuteOn, updateDiagUI, ensureCtx };
+  window.SuiteSFX = { play, test, diag, getEnabled, setEnabled, getProfile, setProfile, isQuietMuteOn, getVolume, setVolume, isMuted, setMuted, updateDiagUI, ensureCtx };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateDiagUI);
   else updateDiagUI();
 })();

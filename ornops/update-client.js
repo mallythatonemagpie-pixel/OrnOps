@@ -1,4 +1,4 @@
-/* Suite v17.0.0.25 — same-origin PWA update controller. No telemetry, no remote version provider. */
+/* Suite v17.0.0.30 — same-origin PWA update controller. No telemetry, no remote version provider. */
 (function(root){
 'use strict';
 function registerSuiteAutoUpdate1605(options={}){

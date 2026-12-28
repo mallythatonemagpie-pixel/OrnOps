@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps TESTER LAB v17.0.0.25 — Isolated Tester Environment, Inline Header Pill & Cursor Layer Setting */
+/* OrnOps x WeatherOps TESTER LAB v17.0.0.30 — Isolated Tester Environment, Inline Header Pill & Cursor Layer Setting */
 (function(){
   'use strict';
   const PREFIX = 'tester_';
@@ -401,7 +401,7 @@
     const d = new Date();
     return {
       app: 'OrnOps x WeatherOps Tester Lab',
-      version: '17.0.0.25',
+      version: '17.0.0.30',
       exportedAt: d.toISOString(),
       keyCount: Object.keys(data).length,
       keys: data
@@ -554,7 +554,7 @@
     pop.innerHTML =
       `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">` +
         `<div style="display:flex;align-items:center;gap:7px;">` +
-          `<strong style="color:#fde68a;font-size:12px;letter-spacing:.06em;text-transform:uppercase;">Tester Lab · v17.0.0.25</strong>` +
+          `<strong style="color:#fde68a;font-size:12px;letter-spacing:.06em;text-transform:uppercase;">Tester Lab · v17.0.0.30</strong>` +
           `<span style="padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.06em;border:1px solid ${on?'rgba(251,191,36,0.55)':'rgba(130,203,174,0.35)'};background:${on?'rgba(251,191,36,0.16)':'rgba(255,255,255,0.06)'};color:${on?'#fde68a':'#b9d8ce'};">${on?'ACTIVE':'NORMAL'}</span>` +
         `</div>` +
         `<button type="button" id="testerPopClose17007" aria-label="Close Tester Lab" style="background:transparent;border:none;color:#b9d8ce;font-size:16px;cursor:pointer;padding:0 4px;">×</button>` +
@@ -573,6 +573,7 @@
         `<span style="font-size:11px;color:#b9d8ce;font-weight:700;">Horizon XR &middot; VR</span>` +
         `<button type="button" id="testerVrToggle17017" style="border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.05);color:#cbd5e1;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:700;cursor:pointer;">Show VR Link: Off</button>` +
       `</div>` +
+      `<button type="button" id="testerLab2Btn17029" style="width:100%;margin-bottom:8px;border:1px solid rgba(251,191,36,0.55);background:rgba(251,191,36,0.14);color:#fde68a;border-radius:999px;padding:7px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">Tester Lab 2.0 · Controls, Diagnostics &amp; TEST Records</button>` +
       `<div style="display:flex;gap:6px;padding:6px 0;border-top:1px solid rgba(255,255,255,0.08);">` +
         `<button type="button" id="testerExportBtn17018" style="flex:1;border:1px solid rgba(94,234,212,0.42);background:rgba(45,212,191,0.12);color:#99f6e4;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;">Export Tester Logs</button>` +
         `<button type="button" id="testerCopyBtn17018" style="border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.06);color:#cbd5e1;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;">Copy JSON</button>` +
@@ -587,6 +588,8 @@
     document.getElementById('testerPopClose17007').onclick = () => pop.remove();
     document.getElementById('testerResetBtn17007').onclick = () => { if (window.confirm('Delete all Tester Lab logs and settings stored under tester_*? Export first if needed.')) { resetAll(); pop.remove(); } };
     document.getElementById('testerModeBtn17009').onclick = () => { toggleMode(); open(anchorEl); };
+    const lab2 = document.getElementById('testerLab2Btn17029');
+    if (lab2) lab2.onclick = () => { pop.remove(); if (window.SuiteTesterLab && window.SuiteTesterLab.openPanel) window.SuiteTesterLab.openPanel(); };
     const pb = document.getElementById('testerOpenPair17008');
     if (pb) pb.onclick = () => { pop.remove(); window.SuitePairProfiles.open(); };
     syncCursorLayerControls();

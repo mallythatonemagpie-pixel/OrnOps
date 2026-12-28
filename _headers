@@ -23,3 +23,16 @@
   Cache-Control: no-cache, must-revalidate
 /index.html
   Cache-Control: no-cache, must-revalidate
+
+/sw.js
+  Cache-Control: no-cache, must-revalidate
+/release.json
+  Cache-Control: no-store
+/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate
+/ornops/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate
+/weatherops/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate
+/vr/spatial-audio.js
+  Cache-Control: no-cache, must-revalidate

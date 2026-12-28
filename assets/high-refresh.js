@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.0.0.25 — 120 Hz Smooth Display & Refresh-Rate Controller */
+/* OrnOps x WeatherOps v17.0.0.30 — 120 Hz Smooth Display & Refresh-Rate Controller */
 (function(){
   'use strict';
   const MODE_KEY = 'suitehub_hz_mode_v1'; // 'auto' | '60' | 'eco'
@@ -57,7 +57,7 @@
     if (window.SuiteSFX && window.SuiteSFX.play) window.SuiteSFX.play('tap', false);
   }
   function calibrate(cb){
-    if (calibrating || typeof requestAnimationFrame !== 'function') {
+    if (calibrating || document.hidden || typeof requestAnimationFrame !== 'function') {
       if (cb) cb(detectedHz);
       return;
     }
