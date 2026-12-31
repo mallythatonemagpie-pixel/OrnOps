@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.1.3.8 — Roadmap animations & tapping (Phase 2)
+
+Private patch · 1 January 2027. Based on v17.1.3.7 (Interactive roadmap, preserved untouched). Henry asked for the roadmap to have more animations and tapping.
+
+Roadmap page (`roadmap/index.html`, `assets/roadmap-interactive.js/css`) motion layer: animated phase timeline line that draws to a pulsing current-phase marker (12 tappable dots), count-up statistics, progress bars drawn with `scaleX`, spring-eased WAAPI accordion expand/collapse for phases and releases, delegated tap ripples + press-scale/glow states on chips, buttons, nav, phase/release heads, scroll-reveal cards via IntersectionObserver, swipeable scroll-snap phase chips (centre-snapping, edge fade, scroll-progress bar, mouse drag-to-scroll, current phase auto-centred until first swipe), tap a chip/dot to smooth-scroll with a flash highlight on the target phase, confetti-lite canvas celebration when tapping a completed phase (and mini-bursts on pin/egg/expand-all), animated hatch-track egg with crack-draw pulse — tap it to wiggle and cycle Henry's latest genuine nest facts from the data file — and pin/star ★ favourite releases (persisted in `suitehub_roadmap_v1`, amber pinned styling, Pinned status filter, pinned count in the results line). Filter changes animate with entering-card fade/slide stagger plus FLIP glides for surviving cards. Haptic ticks through the existing tactile engine on taps.
+
+Motion is transform/opacity-first (accordion height is the single layout animation, one element at a time); everything disables under `prefers-reduced-motion` and eco mode (`suitehub_eco_v1`), content stays fully visible, ARIA expanded/pressed/progressbar semantics preserved, 44px+ targets, iPhone 12 phone-first. Roadmap data updated (`declaredVersion` 17.1.3.8, completed entry added; also corrected the mislabelled 17.1.3.6 "Floating buttons fixed" completed entry). Version markers aligned to v17.1.3.8 everywhere; What's New prepended. No aviation features.
+
+---
+
 # OrnOps × WeatherOps v17.1.3.7 — Interactive roadmap (Phase 2)
 
 Private patch · 1 January 2027. Based on v17.1.3.6 (Floating buttons fixed, preserved untouched). Henry asked for the Huge Roadmap to be interactive, laid out like OrnOps, separate, and self-updating — and picked: a separate roadmap page inside the suite.

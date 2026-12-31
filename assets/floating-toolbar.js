@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.3.7 — Floating toolbar (additive, guarded)
+/* OrnOps x WeatherOps v17.1.3.8 — Floating toolbar (additive, guarded)
    Gathers the independently-fixed floating controls (Quick Log FAB,
    Search/command-palette button, Density toggle) into one flex column
    so they stack with real gaps and can never overlap, at any width,
