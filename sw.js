@@ -1,11 +1,11 @@
 'use strict';
-// v17.1.3.6: Command palette (Ctrl/Cmd+K + Search button, fuzzy search over real routes/tools + cross-app links, favourites/recents first, hatch shortcut pinned, keyboard/ARIA focus trap; adaptive dashboards retained (card grids adapt columns/spans to available space, comfortable/compact density auto by width with persisted manual toggle, priority hatch/nest/weather cards full-width on narrow phones; dynamic sidebars + iPhone install retained; Project Aurora identity + estimated hatch countdown retained; shared design system + estimated hatch countdown; Tester Lab 2.0 / Performance / Data assurance / Tactile / PWA 2.0 shell retained; launcher shell also caches aurora.css/js and hatch-countdown.js)) — cache only known packaged dependencies for this release.
+// v17.1.3.7: Command palette (Ctrl/Cmd+K + Search button, fuzzy search over real routes/tools + cross-app links, favourites/recents first, hatch shortcut pinned, keyboard/ARIA focus trap; adaptive dashboards retained (card grids adapt columns/spans to available space, comfortable/compact density auto by width with persisted manual toggle, priority hatch/nest/weather cards full-width on narrow phones; dynamic sidebars + iPhone install retained; Project Aurora identity + estimated hatch countdown retained; shared design system + estimated hatch countdown; Tester Lab 2.0 / Performance / Data assurance / Tactile / PWA 2.0 shell retained; launcher shell also caches aurora.css/js and hatch-countdown.js)) — cache only known packaged dependencies for this release.
 // Install tolerates missing optional binaries (PNG icons / dusk.webp may be
 // absent on text-only deploys); the app shell itself must cache or install fails.
 const SCOPE = new URL(self.registration.scope);
-const CACHE_BASE = "suite-tester-v17.1.3.6";
+const CACHE_BASE = "suite-tester-v17.1.3.7";
 const CACHE = CACHE_BASE + ':' + SCOPE.pathname;
-const ASSETS = ["index.html", "manifest.webmanifest", "release.json", "ornops/icon.svg", "weatherops/icon.svg", "assets/horizon.css?v=17.1.3.6", "assets/dusk.webp", "ornops/icon-192.png", "assets/nav2.css?v=17.1.3.6", "assets/nav2.js?v=17.1.3.6", "assets/pwa2.js?v=17.1.3.6", "assets/tactile.css?v=17.1.3.6", "assets/tactile.js?v=17.1.3.6", "assets/tester-lab.css?v=17.1.3.6", "assets/tester-lab.js?v=17.1.3.6", "assets/perf.js?v=17.1.3.6", "assets/data-assurance.js?v=17.1.3.6", "assets/whats-new.js?v=17.1.3.6", "assets/motion.js?v=17.1.3.6", "assets/sfx.js?v=17.1.3.6", "assets/high-refresh.js?v=17.1.3.6", "assets/heat-advisory.js?v=17.1.3.6", "assets/tester-env.js?v=17.1.3.6", "assets/aurora.css?v=17.1.3.6", "assets/aurora.js?v=17.1.3.6", "assets/hatch-countdown.js?v=17.1.3.6", "assets/dynamic-nav.css?v=17.1.3.6", "assets/dynamic-nav.js?v=17.1.3.6", "assets/ios-install.css?v=17.1.3.6", "assets/ios-install.js?v=17.1.3.6", "assets/adaptive-dash.css?v=17.1.3.6", "assets/adaptive-dash.js?v=17.1.3.6", "assets/command-palette.css?v=17.1.3.6", "assets/command-palette.js?v=17.1.3.6", "assets/iphone12.css?v=17.1.3.6", "assets/floating-toolbar.css?v=17.1.3.6", "assets/floating-toolbar.js?v=17.1.3.6", "assets/img-guard.js?v=17.1.3.6", "assets/live-predictions.css?v=17.1.3.6", "assets/live-predictions.js?v=17.1.3.6", "ornops/apple-touch-icon.png"].map(name => new URL(name, SCOPE).href);
+const ASSETS = ["index.html", "manifest.webmanifest", "release.json", "ornops/icon.svg", "weatherops/icon.svg", "assets/horizon.css?v=17.1.3.7", "assets/dusk.webp", "ornops/icon-192.png", "assets/nav2.css?v=17.1.3.7", "assets/nav2.js?v=17.1.3.7", "assets/pwa2.js?v=17.1.3.7", "assets/tactile.css?v=17.1.3.7", "assets/tactile.js?v=17.1.3.7", "assets/tester-lab.css?v=17.1.3.7", "assets/tester-lab.js?v=17.1.3.7", "assets/perf.js?v=17.1.3.7", "assets/data-assurance.js?v=17.1.3.7", "assets/whats-new.js?v=17.1.3.7", "assets/motion.js?v=17.1.3.7", "assets/sfx.js?v=17.1.3.7", "assets/high-refresh.js?v=17.1.3.7", "assets/heat-advisory.js?v=17.1.3.7", "assets/tester-env.js?v=17.1.3.7", "assets/aurora.css?v=17.1.3.7", "assets/aurora.js?v=17.1.3.7", "assets/hatch-countdown.js?v=17.1.3.7", "assets/dynamic-nav.css?v=17.1.3.7", "assets/dynamic-nav.js?v=17.1.3.7", "assets/ios-install.css?v=17.1.3.7", "assets/ios-install.js?v=17.1.3.7", "assets/adaptive-dash.css?v=17.1.3.7", "assets/adaptive-dash.js?v=17.1.3.7", "assets/command-palette.css?v=17.1.3.7", "assets/command-palette.js?v=17.1.3.7", "assets/iphone12.css?v=17.1.3.7", "assets/floating-toolbar.css?v=17.1.3.7", "assets/floating-toolbar.js?v=17.1.3.7", "assets/img-guard.js?v=17.1.3.7", "assets/live-predictions.css?v=17.1.3.7", "assets/live-predictions.js?v=17.1.3.7", "ornops/apple-touch-icon.png", "roadmap/index.html", "assets/roadmap-interactive.css?v=17.1.3.7", "assets/roadmap-interactive.js?v=17.1.3.7", "assets/roadmap-data.js?v=17.1.3.7"].map(name => new URL(name, SCOPE).href);
 const INDEX = new URL('index.html', SCOPE).href;
 const INDEX_PATH = new URL('index.html', SCOPE).pathname;
 const SHELL = new Set(ASSETS);
@@ -48,7 +48,19 @@ self.addEventListener('fetch', event => {
   if (url.origin !== SCOPE.origin) return;
   const key = url.href === SCOPE.href ? INDEX : url.href;
   if (req.mode === 'navigate') {
-    // Root shell only: never intercept the sub-apps (they have their own workers).
+    // Root shell + roadmap page; never intercept the sub-apps (own workers).
+    var ROADMAP_PATH = new URL('roadmap/index.html', SCOPE).pathname;
+    var ROADMAP_DIR = new URL('roadmap/', SCOPE).pathname;
+    if (url.pathname === ROADMAP_PATH || url.pathname === ROADMAP_DIR) {
+      event.respondWith((async () => {
+        try { return await fetch(req, {cache: 'reload'}); }
+        catch (_) {
+          const cache = await caches.open(CACHE);
+          return (await cache.match(new URL('roadmap/index.html', SCOPE).href)) || unavailable();
+        }
+      })());
+      return;
+    }
     if (url.pathname !== SCOPE.pathname && url.pathname !== INDEX_PATH) return;
     // Network-first for fresh builds; offline (or deep-link) falls back to the cached shell.
     event.respondWith((async () => {

@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.3.6';
+  const CURRENT_VERSION = '17.1.3.7';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.3.7',date:'Jan 1, 2027',title:'Interactive roadmap',items:[
+      'The Huge Roadmap is now its own interactive page in the suite, laid out like OrnOps: dark Aurora cards, mint accents, floating dots, phone-first for iPhone 12. Open it from the launcher Roadmap button, the OrnOps quick-bar chip, or Search (command palette) — ornops.pages.dev/roadmap/.',
+      'All 12 phases and 88 planned releases (17.1.4.0 Dynamic widgets through 20.0.0.0 Infinity), each expandable with goal, features, acceptance tests and risks. Search, filter by phase, status or track, expand/collapse all — your place is remembered on the device.',
+      'It updates itself: done, current and next status plus progress bars are derived live from the current suite version, the hatch special track is highlighted with Henry\u2019s genuine timeline, and the What\u2019s New feed is read live from the suite data. Works offline once visited.'
+    ]},
     {ver:'17.1.3.6',date:'Jan 1, 2027',title:'Floating buttons fixed',items:[
       'Floating buttons fixed on iPhone: the Density pill, Search button and Quick Log pill were overlapping on narrow screens because each was positioned on its own. They now live in one stacked toolbar at the bottom corner with proper gaps, safe-area spacing and 44px tap targets, sitting above the phone bottom bar and the install hint.',
       'Verified with bounding-box overlap checks at iPhone 12 size, 360px, 320px and landscape: no floating control overlaps another, and no label is clipped. Desktop layout is unchanged apart from the tidier stack.'

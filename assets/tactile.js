@@ -1,11 +1,11 @@
-/* OrnOps x WeatherOps v17.1.3.6 — Tactile experience (additive, guarded)
+/* OrnOps x WeatherOps v17.1.3.7 — Tactile experience (additive, guarded)
    Haptic feedback, sound settings and interaction consistency.
 
    Haptics: launcher / OrnOps / WeatherOps already ship the shared
    SuiteHaptics engine (suitehub_haptics_v1 + profile, trusted-click
    routing, quiet-hours and reduced-motion guards). This layer adds the
    missing eco gate (suitehub_eco_v1) around SuiteHaptics.trigger, plus
-   (v17.1.3.6) an iPhone/iPad path: iOS Safari has no navigator.vibrate,
+   (v17.1.3.7) an iPhone/iPad path: iOS Safari has no navigator.vibrate,
    but iOS 17.4+ Safari fires the Taptic Engine when a native switch
    (<input type="checkbox" switch>) toggles, so on iOS the same trigger
    calls tick a hidden switch instead — one subtle tick, no intensity or
@@ -58,7 +58,7 @@
   }
 
 
-  /* ---- iPhone/iPad haptics (v17.1.3.6) ----
+  /* ---- iPhone/iPad haptics (v17.1.3.7) ----
      iOS Safari exposes no navigator.vibrate. Since iOS 17.4, Safari
      plays a Taptic tick when a native switch control toggles, so we
      keep one visually-hidden switch in the DOM and click its label.
@@ -525,7 +525,7 @@
   });
 
   window.SuiteTactile = {
-    version: '17.1.3.6',
+    version: '17.1.3.7',
     haptic: haptic,
     hapticsEnabled: hapticsEnabled,
     setHapticsEnabled: setHapticsEnabled,
