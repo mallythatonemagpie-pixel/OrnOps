@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.3.3 — Navigation 2.0
+/* OrnOps x WeatherOps v17.1.3.4 — Navigation 2.0
    Additive, guarded enhancement layer. Existing drawers, edge-swipe gestures,
    routes and buttons are left exactly as they are; this adds expandable
    categories, Esc-to-close, aria-expanded sync, focus polish and a launcher

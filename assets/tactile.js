@@ -1,13 +1,17 @@
-/* OrnOps x WeatherOps v17.1.3.3 — Tactile experience (additive, guarded)
+/* OrnOps x WeatherOps v17.1.3.4 — Tactile experience (additive, guarded)
    Haptic feedback, sound settings and interaction consistency.
 
    Haptics: launcher / OrnOps / WeatherOps already ship the shared
    SuiteHaptics engine (suitehub_haptics_v1 + profile, trusted-click
-   routing, quiet-hours and reduced-motion guards). This layer does NOT
-   add a second vibration path there — it only adds the missing eco gate
-   (suitehub_eco_v1) around SuiteHaptics.trigger. Horizon XR has no
-   SuiteHaptics, so a guarded fallback with the same storage keys and
-   subtle nav/toggle/confirm patterns is provided there only.
+   routing, quiet-hours and reduced-motion guards). This layer adds the
+   missing eco gate (suitehub_eco_v1) around SuiteHaptics.trigger, plus
+   (v17.1.3.4) an iPhone/iPad path: iOS Safari has no navigator.vibrate,
+   but iOS 17.4+ Safari fires the Taptic Engine when a native switch
+   (<input type="checkbox" switch>) toggles, so on iOS the same trigger
+   calls tick a hidden switch instead — one subtle tick, no intensity or
+   pattern control. Android/other keep the vibrate path; desktop no-op.
+   Horizon XR has no SuiteHaptics, so a guarded fallback with the same
+   storage keys and subtle nav/toggle/confirm patterns is provided there.
 
    Sound: shared volume/mute controls on top of assets/sfx.js
    (suitehub_sfx_volume_v1 + suitehub_sfx_mute_v1, mirrored to the legacy
@@ -53,6 +57,151 @@
     syncPanel();
   }
 
+
+  /* ---- iPhone/iPad haptics (v17.1.3.4) ----
+     iOS Safari exposes no navigator.vibrate. Since iOS 17.4, Safari
+     plays a Taptic tick when a native switch control toggles, so we
+     keep one visually-hidden switch in the DOM and click its label.
+     The synthetic click/change are untrusted, so the SuiteHaptics
+     trusted-click routing ignores them — no feedback loop, no double
+     fire. Guards mirror SuiteHaptics.requestPattern: enabled/profile,
+     reduced motion, quiet-hours mute, visibility, 100ms throttle
+     (150ms for detent). A forced test bypasses the preference guards,
+     matching the existing forced-test behaviour. */
+  var QUIET_KEY = 'suitehub_haptics_quiet_mute_v1';
+  var iosSwitchLabel = null;
+  var iosLastTick = 0, iosLastDetent = 0, iosLastResult = 'idle';
+  function isIOS() {
+    try {
+      var ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/.test(ua)) return true;
+      // iPadOS 13+ Safari reports as Macintosh; touch points give it away.
+      return /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    } catch (e) { return false; }
+  }
+  function iosVersionOK() {
+    try {
+      var m = /OS (\d+)[_.](\d+)/.exec(navigator.userAgent || '');
+      if (!m) return true; // unparseable (e.g. iPad desktop UA): attempt, harmless if unsupported
+      var major = Number(m[1]), minor = Number(m[2]);
+      return major > 17 || (major === 17 && minor >= 4);
+    } catch (e) { return false; }
+  }
+  function iosHapticsSupported() {
+    // Real iOS Safari never exposes navigator.vibrate; keying off the
+    // iOS detection alone also keeps behaviour deterministic if a
+    // browser spoofs a UA while exposing vibrate.
+    return isIOS() && iosVersionOK();
+  }
+  function ensureIosSwitch() {
+    try {
+      if (iosSwitchLabel && document.body && document.body.contains(iosSwitchLabel)) return iosSwitchLabel;
+      if (!document.body) return null;
+      var label = document.createElement('label');
+      label.setAttribute('aria-hidden', 'true');
+      label.setAttribute('data-suite-ios-haptic', '1');
+      // Visually hidden but rendered (display:none switches may not tick),
+      // out of layout flow, never focusable or tappable.
+      label.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;'
+        + 'opacity:0;overflow:hidden;pointer-events:none;margin:0;padding:0;';
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      input.setAttribute('switch', '');
+      input.setAttribute('aria-hidden', 'true');
+      input.tabIndex = -1;
+      input.style.cssText = 'width:1px;height:1px;margin:0;padding:0;';
+      label.appendChild(input);
+      document.body.appendChild(label);
+      iosSwitchLabel = label;
+      return label;
+    } catch (e) { return null; }
+  }
+  function quietNow() {
+    try {
+      if (lsGet(QUIET_KEY) !== '1') return false;
+      var hr = Number(new Intl.DateTimeFormat('en-AU', {
+        timeZone: 'Australia/Melbourne', hour: '2-digit', hour12: false
+      }).format(new Date()));
+      return hr >= 22 || hr < 7;
+    } catch (e) { return false; }
+  }
+  function profileOff() {
+    try {
+      return !!(window.SuiteHaptics && window.SuiteHaptics.getProfile
+        && window.SuiteHaptics.getProfile() === 'off');
+    } catch (e) { return false; }
+  }
+  function iosTick(kind, force) {
+    try {
+      if (!iosHapticsSupported()) { iosLastResult = 'unsupported'; return false; }
+      if (document.visibilityState === 'hidden') { iosLastResult = 'hidden'; return false; }
+      var now = Date.now();
+      if (!force) {
+        if (!hapticsEnabled() || profileOff()) { iosLastResult = 'off'; return false; }
+        if (ecoOn()) { iosLastResult = 'eco'; return false; }
+        if (reducedMotion()) { iosLastResult = 'reduced-motion'; return false; }
+        if (quietNow()) { iosLastResult = 'quiet-hours'; return false; }
+        if (kind === 'detent') {
+          if (now - iosLastDetent < 150) { iosLastResult = 'throttled'; return false; }
+          iosLastDetent = now;
+        }
+        if (now - iosLastTick < 100) { iosLastResult = 'throttled'; return false; }
+      }
+      var label = ensureIosSwitch();
+      if (!label) { iosLastResult = 'no-switch'; return false; }
+      label.click(); // toggles the native switch -> Taptic tick on iOS 17.4+
+      iosLastTick = now;
+      iosLastResult = 'ticked';
+      return true;
+    } catch (e) { iosLastResult = 'error'; return false; }
+  }
+
+
+  /* The inline SuiteHaptics engine routes trusted clicks through its
+     internal trigger() closure, which bypasses the wrapper above, so
+     on iOS this layer mirrors that routing (same kinds, same
+     exclusions) and ticks the switch. The 100ms throttle dedupes
+     against direct SuiteHaptics.trigger calls from the same tap's
+     handlers (drawer nav, theme toggle, quick-log), so one tap is
+     always one tick. Panel controls own their feedback and are
+     excluded, as are the engine's test/profile buttons. */
+  function installIosRouting() {
+    document.addEventListener('click', function (e) {
+      try {
+        if (e.isTrusted !== true || !iosHapticsSupported()) return;
+        var b = e.target && e.target.closest
+          ? e.target.closest('button,a,summary,[role="button"],[role="tab"]') : null;
+        if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return;
+        if (b.closest && b.closest('#tactile26Panel')) return;
+        if (b.matches('#hapStrongBuzzBtn1515,[data-hap-test1606],[data-orn-hp],[data-orn-tp],[data-wo-hprof],[data-wo-testpat],#sfxTestChimeBtn')) return;
+        var action = b.getAttribute('data-action');
+        var kind = (action === 'go' || action === 'menu'
+            || b.matches('a,.navbtn,.nav-btn,[data-nav],#mobileMenu1601,#menuBtn')) ? 'nav'
+          : b.matches('summary,[role="tab"],[aria-pressed]') ? 'toggle' : 'tap';
+        iosTick(kind, false);
+      } catch (err) {}
+    }, true);
+    document.addEventListener('change', function (e) {
+      try {
+        if (e.isTrusted !== true || !iosHapticsSupported()) return;
+        var t = e.target;
+        if (!t || !t.matches || !t.matches('input[type="checkbox"],input[type="radio"],select')) return;
+        if (t.matches('#ornHapEn,#woSetHaptics,[data-tactile="haptics"]')) return;
+        if (t.closest && t.closest('#tactile26Panel,[data-suite-ios-haptic]')) return;
+        iosTick('toggle', false);
+      } catch (err) {}
+    }, true);
+    document.addEventListener('input', function (e) {
+      try {
+        if (e.isTrusted !== true || !iosHapticsSupported()) return;
+        var t = e.target;
+        if (!t || !t.matches || !t.matches('input[type="range"]')) return;
+        if (t.closest && t.closest('#tactile26Panel')) return;
+        iosTick('detent', false);
+      } catch (err) {}
+    }, true);
+  }
+
   /* ---- Eco gate around the existing SuiteHaptics engine ----
      Normal feedback is suppressed in eco mode; an explicit forced test
      (Test vibration button) still goes through, matching the existing
@@ -64,8 +213,20 @@
       var orig = sh.trigger;
       sh.trigger = function (kind, force) {
         if (!force && ecoOn()) return false;
+        // iPhone/iPad: no vibrate API — tick the hidden native switch
+        // instead of calling the engine (which would just report
+        // "unavailable"). Same guards/throttle inside iosTick.
+        if (iosHapticsSupported()) return iosTick(kind || 'tap', !!force);
         return orig.call(sh, kind, force);
       };
+      if (typeof sh.testStrongBuzz === 'function' && !sh.__tactileIosTest) {
+        var origTest = sh.testStrongBuzz;
+        sh.testStrongBuzz = function () {
+          if (iosHapticsSupported()) return iosTick('confirm', true);
+          return origTest.call(sh);
+        };
+        sh.__tactileIosTest = true;
+      }
       sh.__tactileEcoGated = true;
       return true;
     } catch (e) { return false; }
@@ -78,6 +239,7 @@
   var lastPulse = 0;
   function fallbackTrigger(kind, force) {
     try {
+      if (iosHapticsSupported()) return iosTick(kind || 'tap', !!force);
       if (!vibrateSupported()) return false;
       if (document.visibilityState === 'hidden') return false;
       if (!force) {
@@ -93,7 +255,7 @@
     if (window.SuiteHaptics) return false;
     try {
       window.SuiteHaptics = {
-        isSupported: vibrateSupported,
+        isSupported: function () { return vibrateSupported() || iosHapticsSupported(); },
         isEnabled: hapticsEnabled,
         setEnabled: function (on) { lsSet(HAP_KEY, on ? '1' : '0'); syncPanel(); },
         getProfile: function () { return 'dynamic'; },
@@ -208,8 +370,11 @@
       + '<button type="button" class="tactile26-test" data-tactile="test">Test buzz + chime</button>'
       + '</div>'
       + '<p class="tactile26-note">Shared across launcher, OrnOps and WeatherOps. '
-      + 'Haptics pause in eco mode and with reduced motion; '
-      + (vibrateSupported() ? 'this browser exposes vibration.' : 'this browser has no vibration API, so buzzes are skipped.')
+      + 'Haptics pause in eco mode and with reduced motion. '
+      + (iosHapticsSupported()
+          ? 'On this iPhone/iPad, haptics are a subtle single Taptic tick on nav taps, buttons and toggles (needs iOS 17.4+ Safari; intensity and patterns cannot be controlled on iPhone).'
+          : vibrateSupported() ? 'This browser exposes vibration.'
+          : 'This browser has no vibration API, so buzzes are skipped. On iPhone, haptics need iOS 17.4+ Safari and are a subtle single tick only.')
       + '</p>';
   }
   function syncPanel() {
@@ -307,6 +472,7 @@
 
   function init() {
     applyEcoAttr();
+    installIosRouting();
     if (!gateExistingHaptics()) installFallback();
     mountPanel();
     // OrnOps renders its settings/haptics card on route change; watch for
@@ -359,7 +525,7 @@
   });
 
   window.SuiteTactile = {
-    version: '17.1.3.3',
+    version: '17.1.3.4',
     haptic: haptic,
     hapticsEnabled: hapticsEnabled,
     setHapticsEnabled: setHapticsEnabled,
@@ -371,6 +537,15 @@
     setVolume: setVolume,
     ecoOn: ecoOn,
     vibrateSupported: vibrateSupported,
+    iosHaptics: {
+      supported: iosHapticsSupported,
+      isIOS: isIOS,
+      tick: iosTick,
+      lastResult: function () { return iosLastResult; },
+      switchPresent: function () {
+        return !!(iosSwitchLabel && document.body && document.body.contains(iosSwitchLabel));
+      }
+    },
     syncPanel: syncPanel,
     mountPanel: mountPanel
   };

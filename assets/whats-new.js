@@ -1,10 +1,14 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.3.3';
+  const CURRENT_VERSION = '17.1.3.4';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.3.4',date:'Jan 1, 2027',title:'iPhone haptic feedback',items:[
+      'Haptic feedback on iPhone: nav taps, buttons, toggles, drawer open/close, command-palette picks and hatch quick-log now give a subtle Taptic tick on iPhone/iPad. iOS Safari has no vibration API, so this uses the native switch tick built into iOS 17.4+ Safari.',
+      'Same controls as Android haptics: the Haptic feedback toggle, eco mode, reduced motion and quiet-hours mute all pause it, and rapid taps are throttled so it never machine-guns. On iPhone it is one subtle tick only \u2014 intensity and patterns cannot be controlled there.'
+    ]},
     {ver:'17.1.3.3',date:'Jan 1, 2027',title:'iPhone 12 support, Dusk image fixed',items:[
       'iPhone 12 support: safe-area padding for the notch and home indicator, dynamic viewport height so Safari\'s URL bar does not clip the layout, 16px form fields so iOS does not zoom on focus, and 44px main tap targets at phone widths.',
       'Dusk card image fixed: the blackbird artwork is now embedded in the page, so it shows on the live site without the separate image file. Any other missing image is hidden cleanly instead of showing a broken-image icon.'

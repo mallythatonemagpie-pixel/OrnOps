@@ -1,0 +1,61 @@
+/* OrnOps x WeatherOps v17.1.3.4 — iPhone 12 support layer.
+   iPhone 12: 390x844 CSS px portrait, 844x390 landscape, notch +
+   home indicator, iOS Safari. Additive only: safe-area padding,
+   dynamic viewport height, no zoom-on-focus, 44px main tap targets.
+   Desktop (>900px) is untouched. */
+@media (max-width: 900px) {
+  html, body { overscroll-behavior-y: contain; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+  button, a, [role="button"], input, select, textarea, label {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  /* iOS Safari zooms the page when a focused field is under 16px. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]),
+  select, textarea {
+    font-size: 16px !important;
+  }
+  /* Main controls: Apple HIG 44px minimum tap target. */
+  .nav2-menu-btn, .dynav-star, .dynav-clear-recents {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  .cmdk-btn, .cmdk-close, .nav2-cat-btn, .oo16-chip, .oo16ComfortChip, .nav-btn, .navbtn,
+  .dynav-entry-btn {
+    min-height: 44px !important;
+  }
+  /* Fixed bottom UI clears the home indicator. */
+  .ios-install-hint, .adapt-density-toggle {
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+  /* Drawers clear notch (landscape) and home indicator. */
+  .nav2-drawer, .dynav-panel {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    padding-left: max(12px, env(safe-area-inset-left));
+    max-height: 100vh;
+    max-height: 100dvh;
+  }
+  /* Command palette fits the visible Safari viewport, notch-safe. */
+  .cmdk-overlay, .cmdk-panel {
+    max-height: 100vh;
+    max-height: 100dvh;
+  }
+  .cmdk-panel {
+    margin-top: max(12px, env(safe-area-inset-top));
+    margin-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 900px) and (orientation: landscape) {
+  /* 844x390: notch eats the left/right edges. */
+  body {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+}
