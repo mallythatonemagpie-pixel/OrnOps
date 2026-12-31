@@ -1,10 +1,34 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.0.0.30';
+  const CURRENT_VERSION = '17.1.3.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.3.0',date:'Jan 1, 2027',title:'Command palette',items:[
+      'Command palette: press Ctrl+K (or Cmd+K), or tap the new Search button in the launcher, OrnOps and WeatherOps, to fuzzy-search every real route, tool and action in the app you are in — plus cross-app jumps to the launcher, OrnOps, WeatherOps and Horizon XR. Type a few letters, use the arrow keys and Enter, Esc to close, or just tap a result.',
+      'Your favourites and recently visited pages (from the dynamic sidebars) surface first, and the Dusk & Kestrel hatch shortcut is pinned at the top — straight to the estimated hatch countdown and observations, window 1\u20133 Jan 2027. A clear no-matches message shows when nothing fits.',
+      'Activating a result clicks the real navigation item, so routes behave exactly as before; focus returns to where you were when you close the palette. Project Aurora, adaptive dashboards, dynamic sidebars, swipe menus, cursor aura and floating dots are unchanged, and Horizon XR stays quiet with no button or panel unless you invoke the palette with Ctrl/Cmd+K. Version markers aligned to v17.1.3.0. No aviation features.'
+    ]},
+    {ver:'17.1.2.0',date:'Jan 1, 2027',title:'Adaptive dashboards',items:[
+      'Adaptive dashboards: card grids on the launcher, the OrnOps overview and the WeatherOps dashboard now adapt their columns and spans to the space actually available — measured from each grid\u2019s real container width, not just the screen — so the same dashboard lays out correctly beside the desktop sidebar and full-width on a phone.',
+      'Density: comfortable or compact, automatic by width (compact on phone widths) or pinned with the new Density toggle at the bottom corner, which cycles Auto, Comfortable and Compact and is remembered on this device. Compact fits more columns where there is room.',
+      'Priority cards stay prominent: the estimated hatch countdown (window 1\u20133 Jan 2027), nest status and key weather stay full-width and readable on narrow phone widths down to 320px, with no sideways scrolling.',
+      'Project Aurora identity, dynamic sidebars, the live estimated hatch countdown, cursor aura and floating dots are unchanged, and Horizon XR stays quiet with no new panels. Version markers aligned to v17.1.2.0. No aviation features.'
+    ]},
+    {ver:'17.1.1.0',date:'Jan 1, 2027',title:'Dynamic sidebars',items:[
+      'Dynamic sidebars: the OrnOps and WeatherOps sidebars (desktop and phone swipe-out drawers) and the launcher navigation drawer now have a filter box at the top — type to narrow the real nav items in place, arrow keys move through matches, Enter opens the first match, Esc clears, and a clear no-matches message shows when nothing fits. Expandable groups open while searching and return to how they were when you clear.',
+      'Favourites: every nav item has a star — pin the pages you use most (Dusk & Kestrel watch pages included) and they sit in a Favourites section at the top of the sidebar, saved on this device across reloads. Tap a favourite to jump straight there; tap its star again to unpin.',
+      'Recently visited: the sidebar remembers the last pages you opened in each app, newest first, with a Clear button. Stored only in this browser; no observation data is read or changed.',
+      'Install on iPhone: proper 180px Apple touch icons, standalone Home Screen metas on every page, and a one-time hint on iOS Safari explaining the manual steps — iOS has no automatic install prompt, so tap Share, then Add to Home Screen. Dismiss it and it stays away for 30 days; it never shows on Android, desktop, or once installed.',
+      'Project Aurora identity, the live estimated hatch countdown (window 1–3 Jan 2027), cursor aura and floating dots are unchanged, and Horizon XR stays quiet with no new panels. Version markers aligned to v17.1.1.0. No aviation features.'
+    ]},
+    {ver:'17.1.0.0',date:'Jan 1, 2027',title:'Project Aurora',items:[
+      'Project Aurora: a shared design system across the launcher, OrnOps, WeatherOps and Horizon XR — design tokens for colour, spacing, radius, shadow and typography, an aurora gradient identity (ribbon, soft glow, gradient wordmarks; quiet in XR with no panel over the scene), and consistent card, button and chip styling. Paint only: layouts, swipe-out phone menus and the desktop sidebar are unchanged.',
+      'Every Aurora effect is individually configurable in Tester Lab (identity, gradient, card styling, floating dots) and respects eco mode and reduced-motion. The existing cursor aura, atmosphere canvas and floating ambient dots are unchanged — Aurora only adds a hide switch for the dots.',
+      'Estimated hatch countdown: the OrnOps hatch card (and a new launcher card) now updates live every second in Melbourne time — countdown to the 1 Jan window opening, day X of 3 with elapsed/remaining time while the window is open, then estimated chick age from the window opening. Clearly an estimate, not a guarantee; Dusk and Kestrel records untouched.',
+      'Version markers aligned to v17.1.0.0. No aviation features; no observation data changed.'
+    ]},
     {ver:'17.0.0.30',date:'Dec 28, 2026',title:'Release assurance',items:[
       'Phase 1 acceptance pass: every page, nav route and reachable control exercised headlessly at phone and desktop widths, plus boot checks at four widths — no startup or click errors, no horizontal overflow, no duplicate IDs.',
       'Offline shell completed: the launcher service worker now also caches the Horizon stylesheet, the Dusk image and the app icon, so the installed launcher looks right with no connection. All three service workers verified installing, activating and serving their shells offline, including with the optional icon/image binaries missing.',
