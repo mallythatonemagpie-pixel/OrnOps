@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.3.4';
+  const CURRENT_VERSION = '17.1.3.5';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.3.5',date:'Jan 1, 2027',title:'Live predictions',items:[
+      'Live predictions: a new panel in OrnOps (summary on the launcher) predicting what Dusk and Kestrel may each be doing right now, separately, from the breeding stage, Melbourne time of day and typical blackbird behaviour \u2014 with a confidence level and plain-words reasoning. It updates every minute and is clearly labelled: prediction, not an observation.',
+      'The eggs, separately: Egg 1 (laid 18 Dec), Egg 2 (19 Dec) and Egg 3 (20 Dec) each get their own card with age, predicted stage, hatch likelihood and a laid-to-fledging progress timeline. One egg was seen hatching on 1 Jan (beak about 9:06 am, crack line 9:12 am); which numbered egg it is remains unknown and the panel says so.',
+      'Weather-aware when a fresh Buninyong reading is cached, graceful offline, and correct after hatching too: chick, growing-chick and fledging-window (13\u201317 Jan) predictions are built in. Predictions are never written into the observation register; Henry\u2019s genuine 1 Jan observations (9:02, 9:06, 9:11, 9:12 am) are seeded once only.'
+    ]},
     {ver:'17.1.3.4',date:'Jan 1, 2027',title:'iPhone haptic feedback',items:[
       'Haptic feedback on iPhone: nav taps, buttons, toggles, drawer open/close, command-palette picks and hatch quick-log now give a subtle Taptic tick on iPhone/iPad. iOS Safari has no vibration API, so this uses the native switch tick built into iOS 17.4+ Safari.',
       'Same controls as Android haptics: the Haptic feedback toggle, eco mode, reduced motion and quiet-hours mute all pause it, and rapid taps are throttled so it never machine-guns. On iPhone it is one subtle tick only \u2014 intensity and patterns cannot be controlled there.'
