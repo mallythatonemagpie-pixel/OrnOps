@@ -1,3 +1,11 @@
+# OrnOps × WeatherOps v17.1.3.4 — iPhone haptic feedback (Phase 2)
+
+Private patch · 1 January 2027. Based on v17.1.3.3 (iPhone 12 support, Dusk image fixed, preserved untouched). Henry asked to introduce haptic feedback for iPhone 12.
+
+iOS Safari has no `navigator.vibrate`, so `assets/tactile.js` now routes the existing SuiteHaptics trigger calls to a hidden native switch (`<input type="checkbox" switch>`) on iPhone/iPad: iOS 17.4+ Safari fires the Taptic Engine when that switch toggles, giving one subtle tick on the interactions that already trigger haptics — nav taps, primary buttons, toggles, drawer open/close, command-palette selection and hatch quick-log buttons all flow through a mirrored trusted-click routing layer in the same file (the inline engine's internal routing bypasses the wrapper, so the iOS layer mirrors its kinds and exclusions), and 100 ms throttling dedupes against direct trigger calls from the same tap, so nothing double-fires. The switch is visually hidden, `aria-hidden`, `tabindex="-1"` and `pointer-events:none`; its synthetic click/change are untrusted and ignored by the haptics routing. Guards mirror the existing engine: haptics toggle and profile, eco mode, reduced motion, quiet-hours mute, page visibility, and 100 ms throttling (150 ms for detents); forced test buzzes still work. Android and other vibrate-capable browsers keep the existing patterns unchanged; desktop is a no-op. Honest limits: iPhone haptics need iOS 17.4+ Safari, are a single subtle tick only, and intensity/patterns cannot be controlled on iPhone; physical Taptic feel cannot be verified headless. The Tactile & sound settings panel now says this plainly.
+
+---
+
 # OrnOps × WeatherOps v17.1.3.3 — iPhone 12 support, Dusk image fixed (Phase 2)
 
 Private patch · 1 January 2027. Based on v17.1.3.2 (Hero label removed, hatch watch logged, preserved untouched). Henry asked for iPhone 12 support and reported the launcher Dusk card showing a broken-image icon live (the `assets/dusk.webp` binary cannot deploy via the text connector).
