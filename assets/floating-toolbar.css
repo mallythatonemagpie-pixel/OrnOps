@@ -1,0 +1,48 @@
+/* OrnOps x WeatherOps v17.1.3.7 — Floating toolbar (additive, guarded)
+   Henry's iPhone screenshot showed the Density pill, the Search (command
+   palette) button and the Quick Log pill overlapping: each was fixed
+   independently with guessed bottom offsets, so any height change
+   (44px tap targets, wrapped labels, safe-area) made them collide.
+   Fix: floating-toolbar.js gathers those controls into ONE fixed flex
+   column (.suite-floating-toolbar) anchored bottom-right above the
+   phone bottom bar / install hint, with real gaps. Children become
+   static, so overlap is structurally impossible at any width.
+   Drawers, palette overlay and sheets keep higher z-indexes. */
+.suite-floating-toolbar {
+  position: fixed;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: var(--suite-ft-bottom, calc(14px + env(safe-area-inset-bottom, 0px)));
+  z-index: 4850;
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  pointer-events: none;
+}
+.suite-floating-toolbar > * {
+  position: static !important;
+  right: auto !important; bottom: auto !important; left: auto !important; top: auto !important;
+  margin: 0 !important;
+  pointer-events: auto;
+  min-height: 44px !important; /* beats Quick Log inline min-height:40px */
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Density label is the longest ("Density: Auto (compact)"): keep it on
+   one line, shrink slightly on the narrowest phones instead of wrapping
+   into the Search button. */
+.suite-floating-toolbar > .adapt-density-toggle { font-size: 12px; }
+@media (max-width: 340px) {
+  .suite-floating-toolbar > .adapt-density-toggle { font-size: 11.5px; padding: 8px 10px; }
+  .suite-floating-toolbar > .cmdk-btn { padding: 8px 10px; }
+  .suite-floating-toolbar > .cmdk-btn .cmdk-kbd { display: none; }
+}
+/* Landscape phones (844x390): the stack is short enough (3 x 44 + gaps);
+   keep it clear of the notch side via the safe-area right offset above. */
+@media (prefers-reduced-motion: reduce) {
+  .suite-floating-toolbar, .suite-floating-toolbar > * { transition: none !important; animation: none !important; }
+}
+body.nav2-eco .suite-floating-toolbar > *,
+html.aurora-eco .suite-floating-toolbar > * { transition: none !important; animation: none !important; }

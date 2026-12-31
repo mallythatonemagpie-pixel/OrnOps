@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.1.3.7 — Interactive roadmap (Phase 2)
+
+Private patch · 1 January 2027. Based on v17.1.3.6 (Floating buttons fixed, preserved untouched). Henry asked for the Huge Roadmap to be interactive, laid out like OrnOps, separate, and self-updating — and picked: a separate roadmap page inside the suite.
+
+New: `roadmap/index.html` (own full page, OrnOps/Aurora layout — dark glass cards, mint accents, amber hatch accent, floating dots + aura, iPhone 12 phone-first, safe areas, 44px targets), `assets/roadmap-interactive.js` + `assets/roadmap-interactive.css`, and `assets/roadmap-data.js` — the single data file, generated faithfully from `HUGE-ROADMAP-2027.md` (11 phases, 88 releases, every version four-part x.y.z.w). Linked from the launcher (Roadmap action), OrnOps quick-bar chip, and the command palette cross-app entries.
+
+Interactive: phase timeline strip with live status/progress, expandable phase and release cards (goal, features, acceptance tests, risks), search + phase/status/track filters, expand/collapse all, deep links (`#v17-1-4-0`), keyboard (`/` focuses search, Esc clears), ARIA, reduced-motion/eco support, haptic tick on expand, state persisted in `suitehub_roadmap_v1`.
+
+Auto-updating: done/current/next status, progress bars, stats and the "You are here" marker are derived live from the suite version fetched from `release.json` (declared-version fallback), so the timeline advances by itself as versions ship; the What's New feed is read live from `assets/whats-new.js`. To update per release, edit `assets/roadmap-data.js` only. Hatch Special Track A is highlighted with Henry's genuine timeline (eggs 18/19/20 Dec → 08:30 hatching → 09:06 beak → 09:12 crack line → 09:29 tending). Root service worker caches the roadmap page and assets; offline navigation to `/roadmap/` serves the cached page.
+
 # OrnOps × WeatherOps v17.1.3.6 — Floating buttons fixed (Phase 2)
 
 Private patch · 1 January 2027. Based on v17.1.3.5 (Live predictions, preserved untouched). Henry's iPhone screenshot showed the "Density: Auto (compact)" pill overlapping the "Search ⌘K" command-palette button, with the Quick Log pill nearby: each floating control was `position:fixed` independently with guessed bottom offsets, so 44px tap targets / label lengths / safe-area insets made them collide.

@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.3.6 — Command palette (additive, guarded)
+/* OrnOps x WeatherOps v17.1.3.7 — Command palette (additive, guarded)
    Ctrl/Cmd+K (or the visible Search button in the launcher, OrnOps and
    WeatherOps) opens a command palette: fuzzy search across the real
    navigation routes/tools/actions of the current app plus cross-app
@@ -31,7 +31,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteCommandPalette) return;
 
-  var VERSION = '17.1.3.6';
+  var VERSION = '17.1.3.7';
   var DYNAV_KEY = 'suitehub_dynav_v1';
   var MAX_RESULTS = 48;
 
@@ -383,6 +383,9 @@
       { app: 'weatherops', label: 'WeatherOps radar',
         url: PREFIX + 'weatherops/index.html#radar', hint: 'WeatherOps',
         keywords: 'radar rain storms weatherops' },
+      { app: 'roadmap', label: 'Roadmap — Project Atmosphere plan',
+        url: PREFIX + 'roadmap/index.html', hint: '12 phases · 88 releases',
+        keywords: 'roadmap plan phases releases future infinity hatch track' },
       { app: 'vr', label: 'Horizon XR',
         url: PREFIX + 'vr/index.html', hint: 'Immersive',
         keywords: 'horizon xr vr immersive spatial' }
