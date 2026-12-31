@@ -1,0 +1,236 @@
+/* OrnOps x WeatherOps v17.1.4.1 — Dynamic widgets (additive, guarded)
+   Edit-mode chrome for dashboard cards: per-widget toolbar, drag state,
+   customise panel and the Widgets entry pill. Viewing mode is visually
+   unchanged except hidden/pinned/size layout the user chose. Aurora
+   tokens with fallbacks; phone-first, 44px targets, safe areas.
+   Reduced-motion / eco remove every transition and animation here. */
+
+.dw-edit-toggle {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 240, 200, .45);
+  background: rgba(8, 24, 22, .88);
+  color: #d9fff1;
+  font: 600 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  white-space: nowrap;
+}
+.dw-edit-toggle[aria-pressed="true"] {
+  background: rgba(20, 90, 70, .95);
+  border-color: rgba(125, 240, 200, .9);
+}
+.dw-edit-toggle:focus-visible,
+.dw-btn:focus-visible,
+.dw-tool-btn:focus-visible {
+  outline: 3px solid rgba(125, 240, 200, .95);
+  outline-offset: 2px;
+}
+
+/* Hidden widgets chosen by the user (restorable from the panel). */
+[data-dw-hidden="1"] { display: none !important; }
+
+/* ---------- edit mode ---------- */
+body.dw-editing .suite-floating-toolbar { display: none !important; }
+body.dw-editing [data-adapt-grid] {
+  outline: 1px dashed rgba(125, 240, 200, .35);
+  outline-offset: 6px;
+  border-radius: 14px;
+}
+.dw-widget-editing {
+  position: relative !important;
+  outline: 1.5px solid rgba(125, 240, 200, .55);
+  outline-offset: -1.5px;
+  border-radius: 14px;
+}
+.dw-widget-editing[data-dw-pinned="1"] {
+  outline-color: rgba(255, 196, 86, .9);
+}
+.dw-toolbar {
+  position: absolute;
+  top: 6px; left: 6px; right: 6px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(6, 20, 18, .92);
+  border: 1px solid rgba(125, 240, 200, .4);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .4);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.dw-tool-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(125, 240, 200, .35);
+  background: rgba(18, 48, 42, .95);
+  color: #e6fff5;
+  font: 600 13px/1.15 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.dw-tool-btn:active { transform: scale(.96); }
+.dw-tool-btn[aria-pressed="true"] {
+  background: rgba(122, 82, 10, .95);
+  border-color: rgba(255, 196, 86, .95);
+  color: #fff3d6;
+}
+.dw-drag-handle {
+  cursor: grab;
+  touch-action: none;
+  letter-spacing: 1px;
+}
+.dw-drag-handle:active { cursor: grabbing; }
+.dw-widget-name {
+  flex: 1 1 90px;
+  min-width: 0;
+  color: #bff5df;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dw-dragging {
+  z-index: 40 !important;
+  opacity: .94;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, .55) !important;
+  outline: 2px solid rgba(125, 240, 200, .95) !important;
+  pointer-events: none;
+  will-change: transform;
+}
+.dw-drop-target {
+  outline: 3px solid rgba(255, 196, 86, .95) !important;
+  outline-offset: -3px;
+}
+.dw-flip { transition: transform .28s cubic-bezier(.2, .9, .25, 1.15); }
+
+/* ---------- customise panel ---------- */
+.dw-panel {
+  position: fixed;
+  left: 12px; right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 4900;
+  max-height: min(46dvh, 480px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(7, 22, 20, .97);
+  border: 1px solid rgba(125, 240, 200, .45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  color: #e9fff6;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+@media (min-width: 760px) {
+  .dw-panel { left: auto; width: min(460px, calc(100vw - 24px)); }
+}
+.dw-panel h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+.dw-panel p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #b9e8d6;
+}
+.dw-panel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.dw-btn {
+  min-height: 44px;
+  padding: 9px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(125, 240, 200, .4);
+  background: rgba(18, 48, 42, .95);
+  color: #e6fff5;
+  font: 600 13px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.dw-btn:active { transform: scale(.97); }
+.dw-btn-primary {
+  background: rgba(20, 110, 84, .98);
+  border-color: rgba(125, 240, 200, .9);
+}
+.dw-btn-danger { border-color: rgba(255, 150, 130, .65); }
+.dw-panel h3 {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #8fe8c6;
+}
+.dw-catalogue { display: grid; gap: 6px; }
+.dw-cat-row {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(125, 240, 200, .16);
+}
+.dw-cat-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dw-cat-meta { font-size: 11px; color: #9fd8c2; white-space: nowrap; }
+.dw-cat-row .dw-btn { min-height: 44px; padding: 7px 10px; }
+.dw-empty { font-size: 13px; color: #9fd8c2; }
+.dw-live {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.dw-file-input {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-flip, .dw-tool-btn, .dw-btn { transition: none !important; }
+  .dw-tool-btn:active, .dw-btn:active { transform: none; }
+}
+html.dw-reduced .dw-flip,
+html.dw-reduced .dw-tool-btn,
+html.dw-reduced .dw-btn { transition: none !important; }
+html.dw-reduced .dw-tool-btn:active,
+html.dw-reduced .dw-btn:active { transform: none; }
+
+.dw-collapse-btn {
+  position: absolute;
+  top: 10px; right: 12px;
+}
+.dw-panel.dw-collapsed > *:not(h2):not(.dw-collapse-btn) { display: none !important; }
+.dw-panel.dw-collapsed { max-height: none; }
+.dw-panel h2 { padding-right: 118px; }
