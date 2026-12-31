@@ -1,3 +1,15 @@
+# OrnOps × WeatherOps v17.1.4.0 — Dynamic widgets (Phase 2, Project Aurora)
+
+Private feature release · 1 January 2027. Based on v17.1.3.8 (Roadmap animations & tapping, preserved untouched). Henry: "Let's work on the next update" — roadmap release 17.1.4.0 Dynamic widgets.
+
+New additive `assets/dynamic-widgets.js` + `assets/dynamic-widgets.css`, wired into launcher, OrnOps, WeatherOps (Horizon XR quiet stub, roadmap untouched), collected into the floating toolbar as a "⠿ Widgets" pill, cached by all three service workers, and reachable from the command palette ("Customise widgets"). Every adaptive-dashboard grid from 17.1.2.0 becomes a set of widgets (its direct children) that Henry can arrange himself in a clearly separated edit mode — viewing and scrolling never drag by accident, and card taps are inert while editing.
+
+Reorder by drag handle (pointer drag; on touch a 350 ms long-press on the handle or 450 ms on the card body, so a scroll never becomes a drag), ↑/↓ buttons, or keyboard alone (arrows, Home/End on the handle, focus retained, changes announced via aria-live). Resize S/M/L spans on the adaptive grid, clamped to the live column count so a wide widget can never create an implicit column or sideways overflow; priority cards (hatch countdown, nest status, key weather) stay full-width. Pin widgets to the front of their grid — a pinned hatch/chick card never drops below the fold on phones during hatch/fledge windows. Hide and restore widgets from the customise panel catalogue (widgets on the current view, with size/hidden state). Presets: Focus (priority pinned + large), Compact, Showcase, Minimal, Show all. Reset restores the app's own order for the current app/device; layouts export/import as validated JSON (download + clipboard copy; import sanitises apps/devices/sizes).
+
+Layouts persist per app (launcher/OrnOps/WeatherOps) and per device class (phone/tablet/desktop) in `suitehub_dyn_widgets_v1`, survive reload and version updates (unknown widget keys ignored, new widgets append in app order), and switch automatically when the viewport crosses a device class. Widget identity is derived from id/heading so app re-renders keep their layout. Haptics through the existing tactile engine (iPhone Taptic tick included); reduced-motion and eco mode disable FLIP/drag animation; 44px targets, safe areas, iPhone 12 phone-first. Density and adaptive columns unchanged; no observation/weather data read or written. Roadmap data updated: `declaredVersion` 17.1.4.0, so the interactive roadmap now shows Dynamic widgets as the current release and 17.1.5.0 Atmospheric effects next. Version markers aligned to v17.1.4.0 everywhere; What's New prepended. No aviation features.
+
+---
+
 # OrnOps × WeatherOps v17.1.3.8 — Roadmap animations & tapping (Phase 2)
 
 Private patch · 1 January 2027. Based on v17.1.3.7 (Interactive roadmap, preserved untouched). Henry asked for the roadmap to have more animations and tapping.
