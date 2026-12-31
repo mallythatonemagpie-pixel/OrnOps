@@ -1,10 +1,14 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.3.5';
+  const CURRENT_VERSION = '17.1.3.6';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.3.6',date:'Jan 1, 2027',title:'Floating buttons fixed',items:[
+      'Floating buttons fixed on iPhone: the Density pill, Search button and Quick Log pill were overlapping on narrow screens because each was positioned on its own. They now live in one stacked toolbar at the bottom corner with proper gaps, safe-area spacing and 44px tap targets, sitting above the phone bottom bar and the install hint.',
+      'Verified with bounding-box overlap checks at iPhone 12 size, 360px, 320px and landscape: no floating control overlaps another, and no label is clipped. Desktop layout is unchanged apart from the tidier stack.'
+    ]},
     {ver:'17.1.3.5',date:'Jan 1, 2027',title:'Live predictions',items:[
       'Live predictions: a new panel in OrnOps (summary on the launcher) predicting what Dusk and Kestrel may each be doing right now, separately, from the breeding stage, Melbourne time of day and typical blackbird behaviour \u2014 with a confidence level and plain-words reasoning. It updates every minute and is clearly labelled: prediction, not an observation.',
       'The eggs, separately: Egg 1 (laid 18 Dec), Egg 2 (19 Dec) and Egg 3 (20 Dec) each get their own card with age, predicted stage, hatch likelihood and a laid-to-fledging progress timeline. One egg was seen hatching on 1 Jan (beak about 9:06 am, crack line 9:12 am); which numbered egg it is remains unknown and the panel says so.',
