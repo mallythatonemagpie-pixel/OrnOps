@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.1.3.2 — Hero label removed, hatch watch logged (Phase 2)
+
+Private patch · 1 January 2027. Based on v17.1.3.1 (Hatch logged, preserved untouched). Removed the "Reference artwork · not a live camera" label from the Project Horizon hero on the launcher at Henry's request; artwork unchanged. Henry's genuine 1 Jan 2027 observations seeded idempotently into the OrnOps register: `obs-20270101-0839-dusk-left` (Dusk left nest 08:39 AEDT) and `obs-20270101-0841-egg-rolling` (Dusk rolled eggs, reported about 08:41 AEDT, time approximate, hatching progress not visible). Earlier seeded observations remain. Insert-only-missing; existing records never modified.
+
+---
+
 # OrnOps × WeatherOps v17.1.3.1 — Hatch logged (Phase 2)
 
 Private patch · 1 January 2027. Based on v17.1.3.0 (Command palette, preserved untouched). Henry's genuine 1 Jan 2027 observations seeded idempotently into the OrnOps register: `obs-20270101-0830-egg-hatching` (egg hatching 08:30 AEDT, 3 eggs, Dusk off nest, hatch window day 1, chick not yet confirmed out) and `obs-20270101-0835-dusk-back` (Dusk back in nest 08:35). The three 28 Dec 2026 observations (`obs-20261228-*`) remain. Insert-only-missing; existing records never modified.
