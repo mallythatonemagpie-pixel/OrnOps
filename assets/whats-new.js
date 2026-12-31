@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.3.7';
+  const CURRENT_VERSION = '17.1.3.8';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.3.8',date:'Jan 1, 2027',title:'Roadmap animations & tapping',items:[
+      'The roadmap got a lot more alive, as Henry asked: animated phase timeline with a pulsing current marker, count-up stats, progress bars that draw themselves, springy expand/collapse for phases and releases, tap ripples and press glow, and cards that reveal as you scroll.',
+      'More to tap: swipe the phase chips sideways (they snap and centre the current phase), tap a phase to smooth-scroll and flash-highlight it, tap a finished phase for a confetti celebration, tap the hatching egg in the hatch track to wiggle it and cycle the latest genuine nest facts, and star \u2605 any release to pin it as a favourite \u2014 pins are remembered on the device and there is a Pinned filter.',
+      'Filtering now animates too, with cards fading/sliding in and survivors gliding to their new spots. Haptic ticks on taps via the existing tactile engine. All motion is transform/opacity-first and switches off completely with reduced-motion or eco mode; layout stays phone-first for iPhone 12 with 44px targets.'
+    ]},
     {ver:'17.1.3.7',date:'Jan 1, 2027',title:'Interactive roadmap',items:[
       'The Huge Roadmap is now its own interactive page in the suite, laid out like OrnOps: dark Aurora cards, mint accents, floating dots, phone-first for iPhone 12. Open it from the launcher Roadmap button, the OrnOps quick-bar chip, or Search (command palette) — ornops.pages.dev/roadmap/.',
       'All 12 phases and 88 planned releases (17.1.4.0 Dynamic widgets through 20.0.0.0 Infinity), each expandable with goal, features, acceptance tests and risks. Search, filter by phase, status or track, expand/collapse all — your place is remembered on the device.',

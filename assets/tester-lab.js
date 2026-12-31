@@ -1,10 +1,10 @@
-/* OrnOps x WeatherOps v17.1.3.7 — Tester Lab 2.0 (additive, guarded)
+/* OrnOps x WeatherOps v17.1.3.8 — Tester Lab 2.0 (additive, guarded)
    Experimental feature controls, read-only diagnostics and separate TEST
    records, built on the existing Tester Lab (assets/tester-env.js) and the
    v17.0.0.27 data-assurance separation rules. Every toggle drives a real
    behaviour through its suitehub_* key (Tester Mode keeps its legacy
    tester_* key) and its engine where one is loaded; the four Project
-   Aurora toggles (v17.1.3.7) drive assets/aurora.js via suitehub_aurora_v1.
+   Aurora toggles (v17.1.3.8) drive assets/aurora.js via suitehub_aurora_v1.
 
    TEST records are flagged three ways (tester:true, origin:"tester" and a
    "tester:" ID prefix) so the data-assurance validator counts them
@@ -25,7 +25,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteTesterLab) return;
 
-  var VERSION = '17.1.3.7';
+  var VERSION = '17.1.3.8';
   var NOTEBOOK_KEY = 'ornops-v11-notebook';
   var ERR_KEY = 'suitehub_errlog29_v1';
   var ERR_CAP = 30;
@@ -152,7 +152,7 @@
     return on;
   }
 
-  /* Project Aurora (v17.1.3.7): each effect individually configurable.
+  /* Project Aurora (v17.1.3.8): each effect individually configurable.
      Drives window.SuiteAurora when loaded; falls back to the shared
      suitehub_aurora_v1 JSON key so the choice still persists. */
   function auroraCfg() {
