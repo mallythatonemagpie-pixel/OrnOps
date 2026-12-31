@@ -1,10 +1,14 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.3.2';
+  const CURRENT_VERSION = '17.1.3.3';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.3.3',date:'Jan 1, 2027',title:'iPhone 12 support, Dusk image fixed',items:[
+      'iPhone 12 support: safe-area padding for the notch and home indicator, dynamic viewport height so Safari\'s URL bar does not clip the layout, 16px form fields so iOS does not zoom on focus, and 44px main tap targets at phone widths.',
+      'Dusk card image fixed: the blackbird artwork is now embedded in the page, so it shows on the live site without the separate image file. Any other missing image is hidden cleanly instead of showing a broken-image icon.'
+    ]},
     {ver:'17.1.3.2',date:'Jan 1, 2027',title:'Hero label removed, hatch watch logged',items:[
       'Removed the reference-artwork label from the Project Horizon hero on the launcher, as Henry asked. The artwork itself is unchanged.',
       'Hatch watch logged: Dusk left the nest at 8:39 am and rolled the eggs at about 8:41 am on 1 Jan 2027 (hatching progress not visible) are now in the OrnOps observation register. Seeded once only, existing records untouched.'
