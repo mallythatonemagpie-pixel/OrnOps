@@ -1,0 +1,93 @@
+/* OrnOps x WeatherOps v17.1.3.0 — Tactile experience (additive layer)
+   Consistent press states, visible focus rings and tap-highlight hygiene
+   across launcher / OrnOps / WeatherOps / Horizon XR. Existing mouse/aura
+   effects are untouched; this only normalises interaction feedback. */
+
+/* Tap highlight + double-tap zoom delay hygiene on interactive elements */
+button, a, summary, [role="button"], [role="tab"], input, select, textarea, label {
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, summary, [role="button"], [role="tab"] {
+  touch-action: manipulation;
+}
+
+/* Consistent press state: same subtle scale + brightness everywhere.
+   transform-origin centre keeps chips/pills from drifting. */
+button:not(:disabled):active,
+a:active,
+summary:active,
+[role="button"]:active,
+[role="tab"]:active,
+.nav-btn:active, .navbtn:active, .sb-pill:active,
+.oo16-chip:active, .oo16-pill:active,
+.w15-btn:active, .w15-pill:active, .wo-set-chip:active,
+.hz-card:active, .bento-pill-15261:active, .hub-theme-pill-15261:active,
+.m15-chip:active, .nav2-drawer a:active, .nav2-cat-btn:active {
+  transform: scale(0.97);
+  filter: brightness(1.12);
+}
+button:not(:disabled), a, summary, [role="button"], [role="tab"],
+.nav-btn, .navbtn, .sb-pill, .oo16-chip, .oo16-pill,
+.w15-btn, .w15-pill, .wo-set-chip, .m15-chip, .nav2-cat-btn {
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+/* Visible keyboard focus ring on every interactive element (mouse/touch
+   focus stays ring-free via :focus-visible). */
+button:focus-visible, a:focus-visible, summary:focus-visible,
+[role="button"]:focus-visible, [role="tab"]:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgba(94, 234, 212, 0.95);
+  outline-offset: 2px;
+}
+
+/* Tactile & sound settings panel (injected by assets/tactile.js into the
+   existing settings areas; compact, wraps at 320px, no fixed widths). */
+.tactile26-panel {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid rgba(125, 225, 201, 0.18);
+  font-size: 12.5px; line-height: 1.45;
+}
+.tactile26-panel h3, .tactile26-panel .tactile26-title {
+  margin: 0 0 8px; font-size: 13px; font-weight: 700;
+}
+.tactile26-row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px 14px; margin: 6px 0; min-height: 32px;
+}
+.tactile26-row label {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  min-height: 32px;
+}
+.tactile26-row input[type="checkbox"] { width: 18px; height: 18px; flex: none; }
+.tactile26-row input[type="range"] { width: min(160px, 44vw); min-width: 96px; }
+.tactile26-note { font-size: 11px; opacity: 0.75; margin: 6px 0 0; }
+.tactile26-test {
+  border: 1px solid rgba(94, 234, 212, 0.5);
+  background: rgba(45, 212, 191, 0.16); color: inherit;
+  border-radius: 999px; padding: 6px 12px; min-height: 36px;
+  font: 600 12px/1.2 system-ui, sans-serif; cursor: pointer;
+}
+
+/* Reduced motion / eco: press feedback becomes brightness-only, no scaling,
+   and no transition. Mirrors nav2.css eco handling. */
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active, a:active, summary:active,
+  [role="button"]:active, [role="tab"]:active,
+  .nav-btn:active, .navbtn:active, .hz-card:active {
+    transform: none;
+  }
+  button, a, summary, [role="button"], [role="tab"] { transition: none; }
+}
+html[data-tactile-eco="1"] button:not(:disabled):active,
+html[data-tactile-eco="1"] a:active,
+html[data-tactile-eco="1"] summary:active,
+html[data-tactile-eco="1"] [role="button"]:active,
+html[data-tactile-eco="1"] [role="tab"]:active,
+html[data-tactile-eco="1"] .hz-card:active {
+  transform: none;
+}
+html[data-tactile-eco="1"] button,
+html[data-tactile-eco="1"] a,
+html[data-tactile-eco="1"] summary { transition: none; }
