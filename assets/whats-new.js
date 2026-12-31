@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.3.8';
+  const CURRENT_VERSION = '17.1.4.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.4.0',date:'Jan 1, 2027',title:'Dynamic widgets',items:[
+      'Dynamic widgets: your dashboards are yours to arrange now. Tap the new Widgets pill (or search Customise widgets) to enter edit mode in the launcher, OrnOps and WeatherOps, then drag cards into your order \u2014 on iPhone press and hold a card first, so scrolling never drags by accident. Move up/down buttons and full keyboard control (arrow keys, Home, End) work too.',
+      'Resize any card S, M or L, pin favourites to the front \u2014 pin the hatch card and it stays at the top on your phone through hatching and fledging \u2014 and hide cards you do not need, restoring them any time from the panel. Presets (Focus, Compact, Showcase, Minimal), reset-to-default, and export/import of your layouts as JSON are in the same panel.',
+      'Layouts are remembered per app and per device \u2014 your iPhone layout and laptop layout are separate \u2014 and survive updates. Density, adaptive dashboards, Live Predictions and the hatch countdown are unchanged, haptic ticks fire on drags and taps, and reduced-motion or eco mode stills the animations. Roadmap: Dynamic widgets is the current release; next is 17.1.5.0 Atmospheric effects.'
+    ]},
     {ver:'17.1.3.8',date:'Jan 1, 2027',title:'Roadmap animations & tapping',items:[
       'The roadmap got a lot more alive, as Henry asked: animated phase timeline with a pulsing current marker, count-up stats, progress bars that draw themselves, springy expand/collapse for phases and releases, tap ripples and press glow, and cards that reveal as you scroll.',
       'More to tap: swipe the phase chips sideways (they snap and centre the current phase), tap a phase to smooth-scroll and flash-highlight it, tap a finished phase for a confetti celebration, tap the hatching egg in the hatch track to wiggle it and cycle the latest genuine nest facts, and star \u2605 any release to pin it as a favourite \u2014 pins are remembered on the device and there is a Pinned filter.',
