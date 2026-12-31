@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.1.3.3 — iPhone 12 support, Dusk image fixed (Phase 2)
+
+Private patch · 1 January 2027. Based on v17.1.3.2 (Hero label removed, hatch watch logged, preserved untouched). Henry asked for iPhone 12 support and reported the launcher Dusk card showing a broken-image icon live (the `assets/dusk.webp` binary cannot deploy via the text connector).
+
+iPhone 12 (390×844 CSS px, notch, home indicator, iOS Safari): new additive `assets/iphone12.css` at phone widths (≤900px, desktop untouched) — safe-area-inset padding on shells/drawers/bottom UI, `100dvh` with `100vh` fallback, overscroll containment, tap-highlight/touch-action, form fields at 16px to stop iOS zoom-on-focus (audit found OrnOps/WeatherOps text, search and select fields at 12.5–14.6px), and 44px minimum main tap targets (menu, favourite stars, category buttons, nav chips, command-palette button). `viewport-fit=cover` was already present on all entry pages.
+
+Dusk image: downscaled 800×533 WebP embedded as a data URI in the launcher card image (~68 KB base64, original binary kept in the bundle), hero background reuses the embedded image via `assets/img-guard.js`; the guard also hides any other failed image in place so no broken-image glyph shows anywhere when binaries are absent. Audit: the Dusk card/hero were the only visible binary image references; remaining PNG references are icons/manifests.
+
+---
+
 # OrnOps × WeatherOps v17.1.3.2 — Hero label removed, hatch watch logged (Phase 2)
 
 Private patch · 1 January 2027. Based on v17.1.3.1 (Hatch logged, preserved untouched). Removed the "Reference artwork · not a live camera" label from the Project Horizon hero on the launcher at Henry's request; artwork unchanged. Henry's genuine 1 Jan 2027 observations seeded idempotently into the OrnOps register: `obs-20270101-0839-dusk-left` (Dusk left nest 08:39 AEDT) and `obs-20270101-0841-egg-rolling` (Dusk rolled eggs, reported about 08:41 AEDT, time approximate, hatching progress not visible). Earlier seeded observations remain. Insert-only-missing; existing records never modified.
