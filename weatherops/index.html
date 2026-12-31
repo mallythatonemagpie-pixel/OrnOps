@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<script id="v170029-error-log">/* v17.1.3.2 Tester Lab 2.0: early error capture (capped ring buffer, this tab session only). */
+<script id="v170029-error-log">/* v17.1.3.3 Tester Lab 2.0: early error capture (capped ring buffer, this tab session only). */
 (function(){'use strict';try{if(window.__suiteErr29)return;var KEY='suitehub_errlog29_v1',CAP=30,list=[];
 try{var raw=sessionStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(Array.isArray(p))list=p.slice(-CAP);}}catch(e){}
 var store={list:list,cap:CAP,key:KEY};store.push=function(entry){try{list.push(entry);while(list.length>CAP)list.shift();
@@ -49,7 +49,7 @@ store.push({t:new Date().toISOString(),kind:'rejection',msg:String((r&&r.message
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>WeatherOps v1.3 — Project Atmosphere · Suite v17.1.3.2 · Command palette</title>
+  <title>WeatherOps v1.3 — Project Atmosphere · Suite v17.1.3.3 · Command palette</title>
   <meta name="description" content="Offline-first meteorological command centre, radar, NASA GIBS satellite, Skew-T profile, cloud dynamics lab, and sky log paired with OrnOps Nest Watch.">
   <meta name="theme-color" content="#081214">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1406,15 +1406,15 @@ body.theme-light #ooQuickBar1516 {
 @media(max-width:650px){.hz-cross{gap:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px}.hz-cross .hz-cross-label{grid-column:1/-1;padding:4px 6px}.hz-cross a{min-width:0;min-height:44px;padding:5px 3px;text-align:center;white-space:normal;overflow-wrap:anywhere}}
 </style>
 
-<script src="./update-client.js?v=17.1.3.2"></script>
-<link rel="stylesheet" href="../assets/horizon.css?v=17.1.3.2">
-<link rel="stylesheet" href="../assets/nav2.css?v=17.1.3.2">
-<link rel="stylesheet" href="../assets/tactile.css?v=17.1.3.2">
-<link rel="stylesheet" href="../assets/tester-lab.css?v=17.1.3.2">
-<link rel="stylesheet" href="../assets/aurora.css?v=17.1.3.2">
-<link rel="stylesheet" href="../assets/dynamic-nav.css?v=17.1.3.2">
-<link rel="stylesheet" href="../assets/ios-install.css?v=17.1.3.2">
-<link rel="stylesheet" href="../assets/adaptive-dash.css?v=17.1.3.2"><link rel="stylesheet" href="../assets/command-palette.css?v=17.1.3.2">
+<script src="./update-client.js?v=17.1.3.3"></script>
+<link rel="stylesheet" href="../assets/horizon.css?v=17.1.3.3">
+<link rel="stylesheet" href="../assets/nav2.css?v=17.1.3.3">
+<link rel="stylesheet" href="../assets/tactile.css?v=17.1.3.3">
+<link rel="stylesheet" href="../assets/tester-lab.css?v=17.1.3.3">
+<link rel="stylesheet" href="../assets/aurora.css?v=17.1.3.3">
+<link rel="stylesheet" href="../assets/dynamic-nav.css?v=17.1.3.3">
+<link rel="stylesheet" href="../assets/ios-install.css?v=17.1.3.3">
+<link rel="stylesheet" href="../assets/adaptive-dash.css?v=17.1.3.3"><link rel="stylesheet" href="../assets/command-palette.css?v=17.1.3.3"><link rel="stylesheet" href="../assets/iphone12.css?v=17.1.3.3">
 </head>
 <body>
 <style id="wx-loading-style">
@@ -2872,7 +2872,7 @@ body.theme-light #ooQuickBar1516 {
             <span class="w15-pill" id="woOfflineBadge151">READY</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0;">
-            <div class="kpi"><div class="card-sub">SW Cache</div><div style="font-size:13px;font-weight:700;word-break:break-word;">weatherops-v1.3-s17.1.3.2</div></div>
+            <div class="kpi"><div class="card-sub">SW Cache</div><div style="font-size:13px;font-weight:700;word-break:break-word;">weatherops-v1.3-s17.1.3.3</div></div>
             <div class="kpi"><div class="card-sub">Local Storage Used</div><div id="woOfflineKb151" style="font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;">— KB</div></div>
             <div class="kpi"><div class="card-sub">Cached Keys Present</div><div id="woOfflineKeys151" style="font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;">— / 5</div></div>
           </div>
@@ -3543,7 +3543,7 @@ function weatherSwipe1605(doc,win,setDrawer){
 
   function renderAll() {
     const loc = state.location;
-    const setT=(id,v)=>{const e=$(id);if(e)e.textContent=v;}; /* v17.1.3.2: guard lookups — a layer may replace part of the ops/radar DOM; location change must never throw */
+    const setT=(id,v)=>{const e=$(id);if(e)e.textContent=v;}; /* v17.1.3.3: guard lookups — a layer may replace part of the ops/radar DOM; location change must never throw */
     setT('opsLocLabel', loc.region ? `${loc.name}, ${loc.region.split(',')[0]}` : loc.name);
     setT('opsRegSub', `Approx. 100 km radius around ${loc.name}`);
     setT('radarLocText', loc.name);
@@ -5172,7 +5172,7 @@ function weatherSwipe1605(doc,win,setDrawer){
 
   function registerSW() {
     if(typeof registerSuiteAutoUpdate1605!=='function'){const el=$('sysSw');if(el)el.textContent='Update helper unavailable';return;}
-    window.suiteUpdater1607=registerSuiteAutoUpdate1605({app:'weatherops-tester',version:'v17.1.3.2',safe:()=>!stateStorageBlocked&&!stateUpdateUnsafe1605,
+    window.suiteUpdater1607=registerSuiteAutoUpdate1605({app:'weatherops-tester',version:'v17.1.3.3',safe:()=>!stateStorageBlocked&&!stateUpdateUnsafe1605,
       registration:r=>{swReg=r;},status:message=>{const el=$('sysSw');if(el)el.textContent=message;}});
     window.suiteUpdater1607?.mount?.($('weatherUpdate1607'));
   }
@@ -7928,7 +7928,7 @@ html[data-theme="oled"] .aura-v3-orb-1512 { opacity: 0.72; }
       try {
         if (typeof caches !== 'undefined') {
           const ks = await caches.keys();
-          const name = 'weatherops-v1.3-s17.1.3.2:' + new URL('./', location.href).pathname;
+          const name = 'weatherops-v1.3-s17.1.3.3:' + new URL('./', location.href).pathname;
           if (ks.includes(name)) {const cache=await caches.open(name); cacheOk=!!(await cache.match(new URL('./index.html',location.href).href));}
         }
       } catch(_){}
@@ -8953,9 +8953,9 @@ function resize(force){const nw=innerWidth,nh=innerHeight;if(!force&&nw===w&&nh=
 function draw(t){frame=0;if(document.hidden||eco28||document.documentElement.classList.contains('eco-mode-162'))return;const dt=Math.min(.06,Math.max(0,(t-last)/1000));last=t;c.clearRect(0,0,w,h);for(const p of dots){p.y-=p.v*dt;if(p.y<-5){p.y=h+5;p.x=Math.random()*w;}const dx=p.x-mouse[0],dy=p.y-mouse[1],d=Math.hypot(dx,dy),glow=d<110?1.6:1;c.fillStyle='rgba(114,217,180,'+Math.min(.85,p.a*glow)+')';c.beginPath();c.arc(p.x+(d<110?dx*.08:0),p.y+(d<110?dy*.08:0),p.r*glow,0,Math.PI*2);c.fill();}frame=requestAnimationFrame(draw);}
 let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>resize(),150);},{passive:true});addEventListener('pointermove',e=>{if(e.pointerType!=='touch')mouse=[e.clientX,e.clientY]},{passive:true});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);frame=0;if(!document.hidden&&dots.length){last=0;frame=requestAnimationFrame(draw)}});const ecoSync28=()=>{resize(true);cancelAnimationFrame(frame);frame=0;if(dots.length&&!document.hidden){last=0;frame=requestAnimationFrame(draw);}};addEventListener('storage',e=>{if(e.key==='suitehub_eco_v1'){eco28=e.newValue==='1';ecoSync28();}});addEventListener('suitehub:eco',e=>{eco28=!!(e.detail&&e.detail.eco);ecoSync28();});function setIntensity(v){if(!['off','low','balanced','high'].includes(v))return;intensity=v;try{localStorage.setItem('suitehub_ambient_particles_v1',v);}catch{}resize(true);document.body.dataset.ambient1609=v;cancelAnimationFrame(frame);frame=0;if(dots.length&&!document.hidden){last=0;frame=requestAnimationFrame(draw);}}document.addEventListener('change',e=>{if(e.target?.matches?.('[data-ambient-setting1609]'))setIntensity(e.target.value);});window.Ambient1609={get:()=>intensity,set:setIntensity};document.body.dataset.ambient1609=intensity;document.querySelectorAll("[data-ambient-setting1609]").forEach(el=>el.value=intensity);resize();frame=requestAnimationFrame(draw);
 })();
-</script><script src="../assets/perf.js?v=17.1.3.2"></script>
-<script src="../assets/env-intel.js?v=17.1.3.2"></script>
-<script src="../assets/whats-new.js?v=17.1.3.2"></script>
+</script><script src="../assets/perf.js?v=17.1.3.3"></script>
+<script src="../assets/env-intel.js?v=17.1.3.3"></script>
+<script src="../assets/whats-new.js?v=17.1.3.3"></script>
 
 <style id="v1700-cloud-strip-css">
 #woCloudDyn1700{margin:12px 0;padding:12px 14px;border-radius:16px;border:1px solid rgba(125,225,201,.24);background:rgba(10,22,26,.8);color:#e9f7f3;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif}
@@ -8978,7 +8978,7 @@ let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>re
     box.id = 'woCloudDyn1700';
     box.innerHTML =
       '<div class="cd17-head">' +
-        '<span style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8bb9b0;font-weight:700">Cloud Dynamics Controls · v17.1.3.2</span>' +
+        '<span style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8bb9b0;font-weight:700">Cloud Dynamics Controls · v17.1.3.3</span>' +
         '<span class="cd17-cap">' + gpuCap + '</span>' +
       '</div>' +
       '<div class="cd17-row">' +
@@ -9010,19 +9010,19 @@ let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>re
   else init();
 })();
 </script>
-<script src="../assets/motion.js?v=17.1.3.2"></script>
-<script src="../assets/sfx.js?v=17.1.3.2"></script>
-<script src="../assets/high-refresh.js?v=17.1.3.2"></script>
-<script src="../assets/heat-advisory.js?v=17.1.3.2"></script>
-<script src="../assets/tester-env.js?v=17.1.3.2"></script>
-<script src="../assets/nav2.js?v=17.1.3.2"></script>
-<script src="../assets/pwa2.js?v=17.1.3.2"></script>
-<script src="../assets/tactile.js?v=17.1.3.2"></script>
-<script src="../assets/tester-lab.js?v=17.1.3.2"></script>
-<script src="../assets/aurora.js?v=17.1.3.2"></script>
-<script src="../assets/dynamic-nav.js?v=17.1.3.2"></script>
-<script src="../assets/ios-install.js?v=17.1.3.2"></script>
-<script src="../assets/adaptive-dash.js?v=17.1.3.2"></script>
-<script src="../assets/command-palette.js?v=17.1.3.2"></script>
+<script src="../assets/motion.js?v=17.1.3.3"></script>
+<script src="../assets/sfx.js?v=17.1.3.3"></script>
+<script src="../assets/high-refresh.js?v=17.1.3.3"></script>
+<script src="../assets/heat-advisory.js?v=17.1.3.3"></script>
+<script src="../assets/tester-env.js?v=17.1.3.3"></script>
+<script src="../assets/nav2.js?v=17.1.3.3"></script>
+<script src="../assets/pwa2.js?v=17.1.3.3"></script>
+<script src="../assets/tactile.js?v=17.1.3.3"></script>
+<script src="../assets/tester-lab.js?v=17.1.3.3"></script>
+<script src="../assets/aurora.js?v=17.1.3.3"></script>
+<script src="../assets/dynamic-nav.js?v=17.1.3.3"></script>
+<script src="../assets/ios-install.js?v=17.1.3.3"></script>
+<script src="../assets/adaptive-dash.js?v=17.1.3.3"></script>
+<script src="../assets/command-palette.js?v=17.1.3.3"></script><script src="../assets/img-guard.js?v=17.1.3.3"></script>
 </body>
 </html>
