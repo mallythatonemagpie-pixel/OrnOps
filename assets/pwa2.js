@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.3.7 — PWA 2.0 install + launcher offline shell (additive, guarded) */
+/* OrnOps x WeatherOps v17.1.3.8 — PWA 2.0 install + launcher offline shell (additive, guarded) */
 (function(){
 'use strict';
 var deferred=null;
