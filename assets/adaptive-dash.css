@@ -1,0 +1,181 @@
+/* OrnOps x WeatherOps v17.1.3.1 — Adaptive dashboards (additive, guarded)
+   Card grids adapt their columns/spans to the space actually available
+   (container width via ResizeObserver in assets/adaptive-dash.js), with
+   plain viewport media queries below as the no-JS / old-browser fallback.
+   Density is comfortable or compact: automatic by width, or pinned with
+   the on-screen Density toggle (persisted on-device). Priority cards —
+   the estimated hatch countdown, nest status and key weather — stay
+   prominent and full-width on narrow phone widths (S23 Ultra and below).
+   Uses the Aurora design tokens when present, with fallbacks so it also
+   looks right with Aurora switched off. No layout animation: columns and
+   density change instantly, and eco mode / reduced-motion remove the
+   toggle's only transition. Dynamic-nav drawers, swipe menus, cursor
+   aura and floating dots are untouched; Horizon XR stays quiet. */
+
+:root {
+  --adapt-gap: 14px;
+  --adapt-pad: 16px;
+  --adapt-card-min: 240px;
+}
+html[data-adapt-density="compact"] {
+  --adapt-gap: 9px;
+  --adapt-pad: 11px;
+  --adapt-card-min: 200px;
+}
+html[data-adapt-density="comfortable"] {
+  --adapt-gap: 14px;
+  --adapt-pad: 16px;
+  --adapt-card-min: 240px;
+}
+
+/* ---------- Tagged grids (JS layer) ---------- */
+[data-adapt-grid] {
+  gap: var(--adapt-gap) !important;
+  min-width: 0;
+  max-width: 100%;
+}
+[data-adapt-grid] > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+[data-adapt-grid] img,
+[data-adapt-grid] canvas,
+[data-adapt-grid] table,
+[data-adapt-grid] iframe,
+[data-adapt-grid] video {
+  max-width: 100%;
+}
+/* Density padding: only cards/panels/tiles that already look like cards,
+   and only their padding — never width/height, so nothing can overflow. */
+html.adapt-on [data-adapt-grid] > .card,
+html.adapt-on [data-adapt-grid] > .panel,
+html.adapt-on [data-adapt-grid] > .hz-card,
+html.adapt-on [data-adapt-grid] > .bento-tile-15261,
+html.adapt-on [data-adapt-grid] > .tile {
+  padding: var(--adapt-pad);
+}
+/* Wide-span cards (media/table bearing) take two columns when there is
+   room for at least three; priority cards always span the full row. */
+html.adapt-on [data-adapt-grid][data-adapt-cols="3"] > [data-adapt-span="wide"],
+html.adapt-on [data-adapt-grid][data-adapt-cols="4"] > [data-adapt-span="wide"] {
+  grid-column: span 2;
+}
+html.adapt-on [data-adapt-grid] > .adapt-priority,
+html.adapt-on .adapt-priority {
+  grid-column: 1 / -1;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+/* Priority cards stay prominent on narrow widths: full width, hatch
+   amber edge kept, clock/headline never squeezed off-screen. */
+@media (max-width: 560px) {
+  html.adapt-on .adapt-priority {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  html.adapt-on .aurora-hatch.adapt-priority .ah-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html.adapt-on .aurora-hatch.adapt-priority .ah-clock {
+    text-align: left;
+    white-space: normal;
+  }
+}
+html.adapt-on body { overflow-x: clip; }
+
+/* ---------- Density toggle ---------- */
+.adapt-density-toggle {
+  position: fixed;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 4800;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--aurora-border-strong, rgba(125, 225, 201, 0.45));
+  border-radius: var(--aurora-radius-pill, 999px);
+  background: rgba(7, 20, 22, 0.88);
+  color: var(--aurora-ink, #eefaf5);
+  font: 700 12.5px/1.2 var(--aurora-font, system-ui, sans-serif);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--aurora-shadow-card, 0 10px 28px rgba(0, 0, 0, 0.26));
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.adapt-density-toggle:hover { border-color: var(--aurora-mint, #76e9c0); }
+.adapt-density-toggle:focus-visible {
+  outline: 2px solid var(--aurora-mint, #76e9c0);
+  outline-offset: 2px;
+}
+/* OrnOps has a phone bottom bar; sit above it instead of covering it. */
+html[data-adapt-app="ornops"] .adapt-density-toggle {
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 900px) {
+  html[data-adapt-app="ornops"] .adapt-density-toggle {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- CSS-only fallback (no JS / no ResizeObserver) ----------
+   Known dashboard grids adapt by viewport width alone. When the JS layer
+   runs it sets inline column counts from the real container width, which
+   override these rules; density then follows the toggle/auto choice. */
+.hz-grid, .bento-strip-15261, .paths-grid, .rm-body-15131,
+.stats, .sp-grid, .oi-grid, .au16-grid, .h13-grid, .h13-metrics,
+.ev14-grid, .grid-2, .grid-2-wide, .grid-3, .tile-grid, .wo-set-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+.hz-grid > *, .bento-strip-15261 > *, .paths-grid > *, .rm-body-15131 > *,
+.stats > *, .sp-grid > *, .oi-grid > *, .au16-grid > *, .h13-grid > *,
+.h13-metrics > *, .ev14-grid > *, .grid-2 > *, .grid-2-wide > *,
+.grid-3 > *, .tile-grid > *, .wo-set-grid > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 1099px) {
+  .hz-grid, .bento-strip-15261, .sp-grid, .au16-grid, .h13-grid,
+  .ev14-grid, .grid-3, .wo-set-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats, .h13-metrics, .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 759px) {
+  .hz-grid, .paths-grid, .rm-body-15131, .sp-grid, .oi-grid,
+  .au16-grid, .h13-grid, .ev14-grid, .grid-2, .grid-2-wide,
+  .grid-3, .wo-set-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bento-strip-15261 { grid-template-columns: minmax(0, 1fr); }
+  .stats, .h13-metrics, .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .bento-strip-15261 { grid-template-columns: minmax(0, 1fr); }
+  /* Auto-compact fallback spacing on phones when JS has not run. */
+  html:not(.adapt-on) .hz-grid,
+  html:not(.adapt-on) .bento-strip-15261,
+  html:not(.adapt-on) .grid-2,
+  html:not(.adapt-on) .grid-3 { gap: 9px; }
+}
+
+/* ---------- Eco / reduced-motion / print ---------- */
+html.eco-mode-162 .adapt-density-toggle,
+html.aurora-eco .adapt-density-toggle,
+body.nav2-eco .adapt-density-toggle { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .adapt-density-toggle { transition: none; }
+}
+@media print {
+  .adapt-density-toggle { display: none !important; }
+}

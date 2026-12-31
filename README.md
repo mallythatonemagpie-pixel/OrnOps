@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.1.3.1 — Hatch logged (Phase 2)
+
+Private patch · 1 January 2027. Based on v17.1.3.0 (Command palette, preserved untouched). Henry's genuine 1 Jan 2027 observations seeded idempotently into the OrnOps register: `obs-20270101-0830-egg-hatching` (egg hatching 08:30 AEDT, 3 eggs, Dusk off nest, hatch window day 1, chick not yet confirmed out) and `obs-20270101-0835-dusk-back` (Dusk back in nest 08:35). The three 28 Dec 2026 observations (`obs-20261228-*`) remain. Insert-only-missing; existing records never modified.
+
+---
+
 # OrnOps × WeatherOps v17.1.3.0 — Command palette (Phase 2)
 
 Private engineering candidate · 1 January 2027. Based on v17.1.2.0 (Adaptive dashboards, preserved untouched). Additive, guarded layer only: `assets/command-palette.js` + `assets/command-palette.css`. No aviation features. Dusk & Kestrel records untouched; the three 28 Dec 2026 observations (`obs-20261228-*`) survive exactly once.

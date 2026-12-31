@@ -1,0 +1,264 @@
+/* OrnOps x WeatherOps v17.1.3.1 — Project Aurora (additive design system)
+   Shared design tokens + aurora gradient identity for launcher / OrnOps /
+   WeatherOps / Horizon XR. Additive and guarded: every rule is scoped under
+   html.aurora-on (set by assets/aurora.js), changes paint only (colour,
+   border, shadow, radius) — never layout size — and can be switched off
+   per-effect from Tester Lab. The existing cursor aura, atmosphere canvas
+   and floating ambient dots are untouched; Aurora only adds a class hook
+   that can hide the dots. Eco mode and reduced-motion still the gradient. */
+
+/* ---------- Design tokens (shared across all four pages) ---------- */
+:root {
+  /* Colour */
+  --aurora-ink: #eefaf5;
+  --aurora-muted: #a9c8bf;
+  --aurora-bg: #071416;
+  --aurora-surface: #102326;
+  --aurora-surface-2: #142b2e;
+  --aurora-border: rgba(125, 225, 201, 0.24);
+  --aurora-border-strong: rgba(125, 225, 201, 0.45);
+  --aurora-mint: #76e9c0;
+  --aurora-teal: #2dd4bf;
+  --aurora-sky: #83c8ff;
+  --aurora-violet: #b79cff;
+  --aurora-amber: #f5c451; /* hatch accent — Dusk & Kestrel */
+  --aurora-gradient: linear-gradient(100deg, #76e9c0 0%, #2dd4bf 34%, #83c8ff 68%, #b79cff 100%);
+  --aurora-gradient-soft: linear-gradient(135deg, rgba(118, 233, 192, 0.16), rgba(131, 200, 255, 0.10) 55%, rgba(183, 156, 255, 0.12));
+  /* Spacing */
+  --aurora-space-1: 4px;
+  --aurora-space-2: 8px;
+  --aurora-space-3: 12px;
+  --aurora-space-4: 16px;
+  --aurora-space-5: 24px;
+  --aurora-space-6: 32px;
+  /* Radius */
+  --aurora-radius-sm: 10px;
+  --aurora-radius: 16px;
+  --aurora-radius-lg: 20px;
+  --aurora-radius-pill: 999px;
+  /* Shadow */
+  --aurora-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --aurora-shadow-glow: 0 0 0 1px rgba(118, 233, 192, 0.18), 0 12px 34px rgba(45, 212, 191, 0.10);
+  /* Typography */
+  --aurora-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --aurora-font-display: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --aurora-text-xs: 11px;
+  --aurora-text-sm: 12.5px;
+  --aurora-text-md: 14px;
+  --aurora-text-lg: 17px;
+  --aurora-text-xl: clamp(22px, 4vw, 32px);
+  --aurora-tracking-kicker: 0.14em;
+}
+
+/* ---------- Reusable component hooks ---------- */
+.aurora-card {
+  border: 1px solid var(--aurora-border);
+  border-radius: var(--aurora-radius-lg);
+  background: var(--aurora-gradient-soft);
+  box-shadow: var(--aurora-shadow-card);
+  font-family: var(--aurora-font);
+}
+.aurora-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--aurora-space-2);
+  min-height: 44px; padding: 10px 16px;
+  border: 1px solid var(--aurora-border-strong); border-radius: var(--aurora-radius-pill);
+  background: rgba(45, 212, 191, 0.14); color: var(--aurora-ink);
+  font: 700 var(--aurora-text-sm)/1.2 var(--aurora-font); cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.aurora-btn:hover { border-color: var(--aurora-mint); }
+.aurora-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border: 1px solid var(--aurora-border);
+  border-radius: var(--aurora-radius-pill); background: rgba(255, 255, 255, 0.04);
+  color: var(--aurora-muted); font: 700 var(--aurora-text-xs)/1.4 var(--aurora-font);
+  white-space: nowrap;
+}
+.aurora-chip strong { color: var(--aurora-ink); }
+.aurora-kicker {
+  font: 800 var(--aurora-text-xs)/1.4 var(--aurora-font);
+  letter-spacing: var(--aurora-tracking-kicker); text-transform: uppercase;
+  color: var(--aurora-mint);
+}
+.aurora-gradient-text {
+  background: var(--aurora-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* ---------- Gradient identity (html.aurora-gradient) ---------- */
+/* Slim aurora ribbon across the very top of every page. Fixed, paint-only,
+   pointer-events none — it cannot move layout or block taps. */
+html.aurora-on.aurora-gradient body::before {
+  content: ""; position: fixed; left: 0; right: 0; top: 0; height: 3px;
+  background: var(--aurora-gradient); background-size: 200% 100%;
+  z-index: 2147483000; pointer-events: none; opacity: 0.9;
+  animation: aurora-ribbon 18s ease-in-out infinite alternate;
+}
+@keyframes aurora-ribbon {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+/* Soft drifting aurora glow behind content (div injected by aurora.js;
+   never injected on Horizon XR, which stays quiet). */
+.aurora-glow {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+}
+.aurora-glow i {
+  position: absolute; display: block; border-radius: 50%;
+  filter: blur(70px); opacity: 0.32; will-change: transform;
+}
+.aurora-glow i:nth-child(1) {
+  width: 52vmax; height: 52vmax; left: -18vmax; top: -26vmax;
+  background: radial-gradient(circle, rgba(118, 233, 192, 0.55), transparent 65%);
+  animation: aurora-drift-a 46s ease-in-out infinite alternate;
+}
+.aurora-glow i:nth-child(2) {
+  width: 44vmax; height: 44vmax; right: -16vmax; top: -12vmax;
+  background: radial-gradient(circle, rgba(131, 200, 255, 0.5), transparent 65%);
+  animation: aurora-drift-b 58s ease-in-out infinite alternate;
+}
+.aurora-glow i:nth-child(3) {
+  width: 36vmax; height: 36vmax; left: 34vw; bottom: -24vmax;
+  background: radial-gradient(circle, rgba(183, 156, 255, 0.42), transparent 65%);
+  animation: aurora-drift-a 64s ease-in-out infinite alternate-reverse;
+}
+@keyframes aurora-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6vmax, 3vmax, 0) scale(1.12); }
+}
+@keyframes aurora-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(-5vmax, 4vmax, 0) scale(0.96); }
+}
+/* Brand wordmarks pick up the gradient; hatch accents stay amber. */
+html.aurora-on.aurora-gradient .hz-wordmark,
+html.aurora-on.aurora-gradient .hz-symbol {
+  background: var(--aurora-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+html.aurora-on.aurora-gradient .hz-symbol {
+  -webkit-text-fill-color: var(--aurora-mint); color: var(--aurora-mint);
+  border-color: var(--aurora-border-strong);
+}
+html.aurora-on.aurora-gradient #horizon .hz-kicker { color: var(--aurora-mint); }
+
+/* ---------- Consistent card / button / chip styling (html.aurora-cards)
+   Paint-only harmonisation of the existing components: shared border,
+   radius and shadow tokens. No width/height/padding changes, so phone
+   drawers, the desktop sidebar and every route keep their layout. */
+html.aurora-on.aurora-cards .panel,
+html.aurora-on.aurora-cards .card,
+html.aurora-on.aurora-cards .hz-card,
+html.aurora-on.aurora-cards .bento-tile-15261,
+html.aurora-on.aurora-cards .ga-card-151,
+html.aurora-on.aurora-cards .paths-panel {
+  border-color: var(--aurora-border);
+  border-radius: var(--aurora-radius-lg);
+  box-shadow: var(--aurora-shadow-card);
+}
+html.aurora-on.aurora-cards .hz-card,
+html.aurora-on.aurora-cards .bento-tile-15261 {
+  background-image: var(--aurora-gradient-soft);
+}
+html.aurora-on.aurora-cards .chip,
+html.aurora-on.aurora-cards .aura-chip-1512,
+html.aurora-on.aurora-cards .tl-cursor-chip-17014 {
+  border-color: var(--aurora-border);
+  border-radius: var(--aurora-radius-pill);
+}
+html.aurora-on.aurora-cards button:focus-visible,
+html.aurora-on.aurora-cards a:focus-visible,
+html.aurora-on.aurora-cards input:focus-visible,
+html.aurora-on.aurora-cards select:focus-visible {
+  outline: 2px solid var(--aurora-mint);
+  outline-offset: 2px;
+}
+
+/* ---------- Floating dots hook (html.aurora-dots-off)
+   The dots themselves are the existing atmosphere/ambient canvases,
+   unchanged. This only hides them when Aurora's dots toggle is off;
+   the existing suitehub_atmos_fx_v1 / ambient density settings and the
+   cursor aura (suitehub_aura_v1) keep governing their own behaviour. */
+html.aurora-dots-off #atmosFx1514,
+html.aurora-dots-off #ambient1609 {
+  display: none !important;
+}
+
+/* ---------- Hatch countdown card (assets/hatch-countdown.js) ---------- */
+.aurora-hatch {
+  border: 1px solid rgba(245, 196, 81, 0.5);
+  border-radius: var(--aurora-radius-lg);
+  background:
+    radial-gradient(ellipse at top right, rgba(245, 196, 81, 0.16), transparent 55%),
+    var(--aurora-gradient-soft);
+  box-shadow: var(--aurora-shadow-card), var(--aurora-shadow-glow);
+  padding: var(--aurora-space-4);
+  font-family: var(--aurora-font);
+  color: var(--aurora-ink);
+  margin: 0 0 var(--aurora-space-4);
+  max-width: 100%; box-sizing: border-box;
+}
+.aurora-hatch .ah-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: var(--aurora-space-3); flex-wrap: wrap;
+}
+.aurora-hatch .ah-kicker {
+  font: 800 var(--aurora-text-xs)/1.4 var(--aurora-font);
+  letter-spacing: var(--aurora-tracking-kicker); text-transform: uppercase;
+  color: var(--aurora-amber);
+}
+.aurora-hatch .ah-headline {
+  margin: 4px 0 2px; font-family: var(--aurora-font-display);
+  font-size: var(--aurora-text-xl); line-height: 1.1; font-weight: 800;
+  letter-spacing: -0.02em; overflow-wrap: anywhere;
+}
+.aurora-hatch .ah-sub { margin: 0; color: var(--aurora-muted); font-size: var(--aurora-text-sm); line-height: 1.5; }
+.aurora-hatch .ah-clock {
+  font: 800 clamp(20px, 5vw, 30px)/1.1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--aurora-amber); white-space: nowrap; text-align: right;
+}
+.aurora-hatch .ah-clock small {
+  display: block; font: 700 var(--aurora-text-xs)/1.4 var(--aurora-font);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--aurora-muted);
+}
+.aurora-hatch .ah-chips {
+  display: flex; flex-wrap: wrap; gap: var(--aurora-space-2);
+  margin-top: var(--aurora-space-3);
+}
+.aurora-hatch .ah-track {
+  height: 6px; border-radius: var(--aurora-radius-pill);
+  background: rgba(255, 255, 255, 0.12); margin-top: var(--aurora-space-3); overflow: hidden;
+}
+.aurora-hatch .ah-fill {
+  height: 100%; border-radius: var(--aurora-radius-pill);
+  background: linear-gradient(90deg, var(--aurora-mint), var(--aurora-amber));
+  transition: width 600ms ease;
+}
+.aurora-hatch .ah-note { margin: var(--aurora-space-2) 0 0; font-size: var(--aurora-text-xs); color: var(--aurora-muted); line-height: 1.5; }
+
+/* ---------- Horizon XR: quiet identity only ----------
+   Tokens + ribbon + gradient heading. No glow div, no panels over the
+   scene, nothing animated in the headset view. */
+html.aurora-on.aurora-vr.aurora-gradient body::before { opacity: 0.55; animation: none; }
+html.aurora-on.aurora-vr h1 {
+  background: var(--aurora-gradient);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* ---------- Eco / reduced-motion / print ---------- */
+html.eco-mode-162 .aurora-glow,
+html.aurora-eco .aurora-glow { display: none !important; }
+html.eco-mode-162.aurora-on.aurora-gradient body::before,
+html.aurora-eco.aurora-on.aurora-gradient body::before { animation: none; opacity: 0.5; }
+@media (prefers-reduced-motion: reduce) {
+  html.aurora-on.aurora-gradient body::before { animation: none; }
+  .aurora-glow i { animation: none !important; }
+  .aurora-hatch .ah-fill { transition: none; }
+}
+@media print {
+  .aurora-glow { display: none !important; }
+  html.aurora-on.aurora-gradient body::before { display: none; }
+}
