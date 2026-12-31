@@ -1,3 +1,11 @@
+# OrnOps × WeatherOps v17.1.3.6 — Floating buttons fixed (Phase 2)
+
+Private patch · 1 January 2027. Based on v17.1.3.5 (Live predictions, preserved untouched). Henry's iPhone screenshot showed the "Density: Auto (compact)" pill overlapping the "Search ⌘K" command-palette button, with the Quick Log pill nearby: each floating control was `position:fixed` independently with guessed bottom offsets, so 44px tap targets / label lengths / safe-area insets made them collide.
+
+Fix: new additive `assets/floating-toolbar.js` + `assets/floating-toolbar.css`, wired into all four entry pages and the service-worker cache lists. The Quick Log FAB (`#ppQuickFab17018`), Search button (`.cmdk-btn`) and Density toggle (`.adapt-density-toggle`) are gathered into one fixed flex column (`.suite-floating-toolbar`, bottom-right, safe-area aware, 8px gaps, children static, 44px minimum height, one-line labels with ellipsis, smaller density label under 340px, ⌘K chip hidden under 340px). Moving nodes preserves listeners/state; a MutationObserver collects late-mounted controls and re-measures the bottom offset live so the stack sits above the OrnOps phone bottom bar (`#bottom`) and the iOS install hint when visible. Z-index 4850 keeps it below drawers (nav2), the command-palette overlay (6000) and the Quick Log sheet (9940). Horizon XR has none of these controls, so nothing appears there. Verified headless with bounding-box intersection assertions among floating controls at 390×844, 360, 320 and 844×390 landscape on launcher/OrnOps/WeatherOps, plus desktop regression.
+
+---
+
 # OrnOps × WeatherOps v17.1.3.5 — Live predictions (Phase 2)
 
 Private patch · 1 January 2027. Based on v17.1.3.4 (iPhone haptic feedback, preserved untouched). Henry asked for live predictions for what Dusk and Kestrel may be doing, with the eggs separate (Egg 1, Egg 2, Egg 3), and to develop it professionally.
