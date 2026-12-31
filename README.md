@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.1.3.5 — Live predictions (Phase 2)
+
+Private patch · 1 January 2027. Based on v17.1.3.4 (iPhone haptic feedback, preserved untouched). Henry asked for live predictions for what Dusk and Kestrel may be doing, with the eggs separate (Egg 1, Egg 2, Egg 3), and to develop it professionally.
+
+New additive `assets/live-predictions.js` + `assets/live-predictions.css`, wired into OrnOps (full panel under the hatch countdown) and the launcher (summary), cached by both service workers. A transparent rule-based engine (`window.SuiteLivePredictions.predictAt(date, wx)`, pure and testable) combines breeding stage from known dates (laid 18/19/20 Dec 2026, incubation from 20 Dec, hatch window 1–3 Jan 2027, fledging window 13–17 Jan 2027), Melbourne time-of-day band, typical Eurasian blackbird behaviour per stage (brooding, recesses, mate-feeding, guarding, foraging, chick-feeding, fledging, roosting), and optional weather awareness from the existing cached Buninyong reading (`wo_last_wx_v1516`, fresh under 1 hour; no new keys or network calls, graceful offline). Dusk and Kestrel are predicted separately, each with activity, plain-words detail, confidence level/bar and a "Why this prediction?" reasoning disclosure. Egg 1/2/3 cards show laid date, age, predicted stage, hatch likelihood (laying order usually hatches first, labelled estimate) and a laid→hatch→fledge progress timeline. Henry's genuine 1 Jan facts (hatching 08:30, beak ~09:06, crack line 09:12) anchor the panel; which numbered egg is hatching is stated unknown, never assigned. Every card is labelled "Prediction, not an observation"; predictions are never written to the observation register or any storage. Panel stays correct after hatching (new-chick, growing-chick, fledging and post-fledge stages built in), updates every minute (30 s tick, re-render on change), ARIA-labelled with progressbar roles, reduced-motion/eco safe, Aurora-styled, phone-first.
+
+Henry's genuine later 1 Jan 2027 observations seeded idempotently: `obs-20270101-0902-dusk-left-unknown-time` (reported ~09:02, exact time unknown), `obs-20270101-0906-beak-poking`, `obs-20270101-0911-dusk-back`, `obs-20270101-0912-crack-line`. Insert-only-missing; existing records never modified.
+
+---
+
 # OrnOps × WeatherOps v17.1.3.4 — iPhone haptic feedback (Phase 2)
 
 Private patch · 1 January 2027. Based on v17.1.3.3 (iPhone 12 support, Dusk image fixed, preserved untouched). Henry asked to introduce haptic feedback for iPhone 12.
