@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.4.0';
+  const CURRENT_VERSION = '17.1.4.1';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.4.1',date:'Jan 1, 2027',title:'Battery Swap Plan',items:[
+      'Battery Swap Plan, as Henry asked: a proper plan for changing the nest camera batteries, because the camera sits above the nest. In OrnOps under Live Predictions (summary on the launcher): readiness checklist \u2014 batteries in hand, practise the swap on the ground, chick fully out and dry (never mid-hatch), watch 2\u20133 minutes that Dusk is properly gone, quiet approach, abort plan clear.',
+      'Go / no-go helper weighs chick status, how long Dusk has been gone, weather and checklist progress, and says plainly GO, WAIT or NO-GO with reasons. Committed timer with countdown ring: target under 60 seconds at the camera, hard abort at 120, haptic ticks at 30, 60 and 120 seconds, Done and Abort buttons that log the outcome.',
+      'Recess tracker (tap Dusk left / Dusk back, durations worked out) seeded with today\u2019s genuine recess, left around 10:30, back nearing 10:40, labelled approx; battery log seeded with Henry\u2019s 28 Dec 2026 change, record each new swap. Safety rules on the card: no touching fern or nest, abort and walk away if she returns or alarms. Today\u2019s 9:29 tending photo and the 10:30/10:40 recess are also in the observation register. Roadmap: 17.1.4.0 Dynamic widgets completed; next feature 17.1.5.0 Atmospheric effects.'
+    ]},
     {ver:'17.1.4.0',date:'Jan 1, 2027',title:'Dynamic widgets',items:[
       'Dynamic widgets: your dashboards are yours to arrange now. Tap the new Widgets pill (or search Customise widgets) to enter edit mode in the launcher, OrnOps and WeatherOps, then drag cards into your order \u2014 on iPhone press and hold a card first, so scrolling never drags by accident. Move up/down buttons and full keyboard control (arrow keys, Home, End) work too.',
       'Resize any card S, M or L, pin favourites to the front \u2014 pin the hatch card and it stays at the top on your phone through hatching and fledging \u2014 and hide cards you do not need, restoring them any time from the panel. Presets (Focus, Compact, Showcase, Minimal), reset-to-default, and export/import of your layouts as JSON are in the same panel.',
