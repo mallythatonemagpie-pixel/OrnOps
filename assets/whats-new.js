@@ -1,10 +1,14 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.3.1';
+  const CURRENT_VERSION = '17.1.3.2';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.3.2',date:'Jan 1, 2027',title:'Hero label removed, hatch watch logged',items:[
+      'Removed the reference-artwork label from the Project Horizon hero on the launcher, as Henry asked. The artwork itself is unchanged.',
+      'Hatch watch logged: Dusk left the nest at 8:39 am and rolled the eggs at about 8:41 am on 1 Jan 2027 (hatching progress not visible) are now in the OrnOps observation register. Seeded once only, existing records untouched.'
+    ]},
     {ver:'17.1.3.1',date:'Jan 1, 2027',title:'Hatch logged',items:[
       'Egg hatching logged: Henry\'s 8:30 am 1 Jan 2027 observation (3 eggs, Dusk off nest, hatch window day 1) and Dusk back in the nest at 8:35 am are now in the OrnOps observation register, alongside the 28 Dec observations. Seeded once only, existing records untouched.'
     ]},
