@@ -1,10 +1,13 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.3.0';
+  const CURRENT_VERSION = '17.1.3.1';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.3.1',date:'Jan 1, 2027',title:'Hatch logged',items:[
+      'Egg hatching logged: Henry\'s 8:30 am 1 Jan 2027 observation (3 eggs, Dusk off nest, hatch window day 1) and Dusk back in the nest at 8:35 am are now in the OrnOps observation register, alongside the 28 Dec observations. Seeded once only, existing records untouched.'
+    ]},
     {ver:'17.1.3.0',date:'Jan 1, 2027',title:'Command palette',items:[
       'Command palette: press Ctrl+K (or Cmd+K), or tap the new Search button in the launcher, OrnOps and WeatherOps, to fuzzy-search every real route, tool and action in the app you are in — plus cross-app jumps to the launcher, OrnOps, WeatherOps and Horizon XR. Type a few letters, use the arrow keys and Enter, Esc to close, or just tap a result.',
       'Your favourites and recently visited pages (from the dynamic sidebars) surface first, and the Dusk & Kestrel hatch shortcut is pinned at the top — straight to the estimated hatch countdown and observations, window 1\u20133 Jan 2027. A clear no-matches message shows when nothing fits.',
