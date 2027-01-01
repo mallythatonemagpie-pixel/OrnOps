@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.2.8.0 — Seasonal Intelligence
+
+1 January 2027, based on v17.2.7.0. Roadmap Phase 3. New additive assets/seasonal-intelligence.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Seasonal Intelligence, Henry: 2026–27 baseline — first egg 18 Dec, clutch 3, hatch 1–3 Jan, fledge 13–17 Jan. Phenology and second-brood tracking; one season is an anecdote until future seasons accumulate. Searchable historical record browser, genuine records with provenance. Register 43. Next: 17.2.9.0 Wildlife assurance.
+
+---
+
 # OrnOps × WeatherOps v17.2.7.0 — Acoustic Intelligence
 
 1 January 2027, based on v17.2.6.3. Roadmap Phase 3. New additive assets/acoustic-intelligence.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Acoustic Intelligence, Henry: log calls by ear or import a clip (metadata only, audio stays on your device). Spectrogram with labelled time/frequency axes and a 2 kHz test tone; microphone asks permission and denial is handled gracefully. Dawn chorus first-song log. No cloud upload, no automatic species ID. Register 43. Next: 17.2.8.0 Seasonal Intelligence.
