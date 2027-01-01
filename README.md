@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.1.7.0 — Fluid interactions (Phase 2, Project Aurora)
+
+Private feature release · 1 January 2027. Based on v17.1.6.1 (Next Hatch Predictor, preserved). Henry asked Tim to work on a couple of project updates while out bouncing; roadmap release 17.1.7.0 Fluid interactions, built first in sequence.
+
+New additive `assets/fluid-interactions.js` + `assets/fluid-interactions.css`, wired into launcher, OrnOps, WeatherOps and roadmap (Horizon XR quiet), cached by all three service workers, collected into the floating toolbar as a "≈ Fluid" pill, and reachable from the command palette ("Fluid interactions"). Levels Off / Soft (default) / Full persist in `suitehub_fluid_v1`: spring press on buttons (`cubic-bezier(.22,1.36,.36,1)`, scale .965), smooth drawer/palette/dialog/sheet motion, card transitions with hover lift on Full, page-enter fade (rise on Full), and scroll-reveal card choreography via IntersectionObserver (staggered, capped, safety reveal so content is never left hidden, MutationObserver refresh for late cards). Transform/opacity only. A bounded frame-budget sampler (60 frames) reports samples/slow/worst frame in the panel and via `window.SuiteFluid.frameStats()`. Reduced-motion or eco (`suitehub_eco_v1`) forces effective Off (still) regardless of the saved level; display modes (Midnight/Aurora/Daylight/OLED) all respected, Daylight pill/panel restyled. 44px targets, safe-area aware, Esc/outside-tap closes, aria-pressed state. Existing cursor aura/atmospheric effects untouched; no aviation features.
+
+Henry's genuine 1 Jan 2027 evening observations seeded idempotently (insert-only-missing, chicks null, chick not confirmed out): `obs-20270101-1727-blackbirds-everywhere` (~17:27 blackbirds everywhere, one scurried from bushes, identities unconfirmed), `obs-20270101-1731-nest-empty` (17:31 nest empty on camera), `obs-20270101-1751-dusk-returned` (Dusk back by 17:51, chirping heard close by before she reached the nest) — register total 40 → 43. Roadmap data: `declaredVersion` 17.1.7.0, completed entry added, hatch track gains ~17:27–17:51; next feature 17.1.8.0 Focus mode. Version markers aligned v17.1.7.0 everywhere declared (history preserved); What's New prepended.
+
+---
+
 # OrnOps × WeatherOps v17.1.6.1 — Next Hatch Predictor (Phase 2, Project Aurora)
 
 Private patch · 1 January 2027. Based on v17.1.6.0 (Display modes, preserved). Henry: "Is there a module where it predicts when the next hatch will be?" — "Go ahead."
