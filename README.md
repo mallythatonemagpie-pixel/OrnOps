@@ -1,3 +1,15 @@
+# OrnOps × WeatherOps v17.1.5.1 — Battery Swap Studio (Phase 2, Project Aurora)
+
+Private patch · 1 January 2027. Based on v17.1.5.0 (Atmospheric effects, preserved untouched). Henry: improve the battery swap plan with "a full 3D model of the batteries", an animation of what to do, "just do what's best… get creative… make me get blown away" — he would not choose, so Tim picked: a 3D rehearsal studio inside the existing Battery Swap Plan.
+
+`assets/battery-swap.js`/`css` upgraded in place (checklist, go/no-go, committed 60 s/120 s timer, recess tracker, battery log and `suitehub_battery_swap_v1` state all preserved; practice best/runs added to the same state). New Battery Swap Studio section at the top of the full OrnOps panel (launcher summary updated, best practice time shown there): pure CSS 3D + inline SVG, no libraries, offline-safe. Interactive scene — nest camera above an SVG staghorn nest with three eggs — rotatable by drag/touch and arrow keys, auto-rotate toggle, exploded-view button + slider: battery door swings open on its hinge, four old AA-style cells slide out, four new cells slide in with +/− polarity glow, door closes, LED blinks. Clearly labelled "Illustration — generic AA-style cells, not your exact camera" (Henry's exact model unknown).
+
+Animated rehearsal: Play walks all eight steps (watch 2–3 min → approach → open → old out → new in +/− → close + LED → walk away → abort path with flashing "DUSK RETURNS" alarm), synced to the readiness checklist (matching row highlighted), tap-any-step chips, scrub slider, pause, haptic ticks; reduced-motion/eco get still frames with captions and manual stepping. Practice mode: timed tap-through ground rehearsal in step order, scored against the 60 s target with S/A/B/C grades, best time + run count persisted, confetti-lite on success, wrong-step feedback with clock running, and a random (~55%) Dusk-returns abort drill — tapping Abort passes, tapping the next step fails with the lesson. Aurora glass, phone-first 390 px, 44 px targets, safe-area aware, ARIA labels/live caption, keyboard accessible (arrows rotate, E exploded, P play/pause).
+
+Henry's genuine 1 Jan 2027 observation seeded idempotently: `obs-20270101-1345-dusk-back` (13:45 Dusk back in nest, recess at least ~12 min, off by ~13:33; chicks null, chick still not confirmed out) — register total 22 → 23. Roadmap data updated: `declaredVersion` 17.1.5.1, completed entry added, hatch track gains 13:45; next feature remains 17.1.6.0 Display modes. Version markers aligned to v17.1.5.1 everywhere declared (history preserved); What's New prepended. No aviation features.
+
+---
+
 # OrnOps × WeatherOps v17.1.5.0 — Atmospheric effects (Phase 2, Project Aurora)
 
 Private feature release · 1 January 2027. Based on v17.1.4.1 (Battery Swap Plan, preserved untouched). Henry: "Yep / Just do it" — roadmap release 17.1.5.0 Atmospheric effects, with today's afternoon nest logs folded in.

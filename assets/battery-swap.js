@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.5.0 — Battery Swap Plan (additive, guarded)
+/* OrnOps x WeatherOps v17.1.5.1 — Battery Swap Plan (additive, guarded)
    Henry: "Introduce a batteries swapping plan". Nest camera sits ABOVE the
    staghorn nest, so a swap means reaching over a hatching chick: this panel
    is the plan — readiness checklist, go/no-go helper, committed timer
@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (window.SuiteBatterySwap) return;
-  var VERSION = '17.1.5.0';
+  var VERSION = '17.1.5.1';
   var KEY = 'suitehub_battery_swap_v1';
   var TARGET_S = 60, ABORT_S = 120;
 
@@ -35,7 +35,7 @@
       batteryLog: [
         { date: '2026-12-28', note: 'Henry replaced the nest camera battery (morning, incubation day 8).' }
       ],
-      swaps: []
+      swaps: [], practiceBest: null, practiceRuns: 0
     };
   }
   function load() {
@@ -48,6 +48,8 @@
       if (!Array.isArray(s.recesses) || !s.recesses.length) s.recesses = d.recesses;
       if (!Array.isArray(s.batteryLog) || !s.batteryLog.length) s.batteryLog = d.batteryLog;
       if (!Array.isArray(s.swaps)) s.swaps = [];
+      if (typeof s.practiceBest !== 'number') s.practiceBest = null;
+      if (typeof s.practiceRuns !== 'number') s.practiceRuns = 0;
       if (['mid-hatch', 'unknown', 'out-dry', 'feeding'].indexOf(s.chick) < 0) s.chick = 'unknown';
       if (['calm', 'windy', 'hot', 'rain', 'unknown'].indexOf(s.weather) < 0) s.weather = 'unknown';
       if (typeof s.goneSince !== 'number') s.goneSince = null;
@@ -129,8 +131,8 @@
     var lastRecess = state.recesses[state.recesses.length - 1];
     var verdictCls = d.verdict === 'GO' ? 'go' : (d.verdict === 'WAIT' ? 'wait' : 'nogo');
     var h = '';
-    h += '<div class="bsp-head"><div><h3>🔋 Battery Swap Plan</h3>' +
-      '<p class="bsp-sub">Nest camera sits above the nest — plan the swap, protect the chick.</p></div>' +
+    h += '<div class="bsp-head"><div><h3>🔋 Battery Swap Studio</h3>' +
+      '<p class="bsp-sub">Nest camera sits above the nest — rehearse the swap in 3D, protect the chick.</p></div>' +
       '<span class="bsp-verdict bsp-' + verdictCls + '" role="status" aria-label="Go no-go verdict: ' + d.verdict + '">' + d.verdict + '</span></div>';
     if (!full) {
       h += '<p class="bsp-line">Last battery change: <strong>' + esc(lastBatt.date) + '</strong>. ' +
@@ -138,9 +140,12 @@
         esc(lastRecess.back ? lastRecess.back.slice(11) : 'still out') +
         (lastRecess.approx ? ' (approx)' : '') + ', ' + fmtDur(recessMins(lastRecess)) + '.</p>' +
         '<p class="bsp-line">Target under 60 seconds at the camera, hard abort at 120. Never mid-hatch.</p>' +
+        '<p class="bsp-line">🎬 New: 3D Battery Swap Studio in OrnOps — drag the camera, exploded view, animated rehearsal and timed practice mode' +
+        (state.practiceBest ? ' (your best: ' + state.practiceBest.toFixed(1) + 's)' : '') + '.</p>' +
         '<a class="bsp-btn bsp-btn-primary" href="./ornops/#batterySwapPanel">Open the full plan in OrnOps</a>';
       return h;
     }
+    h += studioHTML();
     h += '<div class="bsp-grid">';
     /* Checklist */
     h += '<section class="bsp-card" aria-label="Readiness checklist"><h4>Readiness checklist <span class="bsp-count">' +
@@ -202,6 +207,354 @@
     h += '</div>';
     return h;
   }
+
+  /* ---- Battery Swap Studio (v17.1.5.1): 3D scene, rehearsal, practice ----
+     Pure CSS 3D + inline SVG, no libraries, offline-safe. The camera and
+     AA-style cells are a generic illustration, NOT Henry's exact model. */
+  var STEPS = [
+    { id: 'watch', chip: '1 Watch', check: 'gone',
+      caption: 'Step 1 — Watch 2–3 minutes. Dusk properly gone, not on a nearby branch. Chick fully out and dry — never mid-hatch.',
+      scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1 } },
+    { id: 'approach', chip: '2 Approach', check: 'quiet',
+      caption: 'Step 2 — Approach quietly. Fresh batteries already in hand. No touching the fern or nest.',
+      scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1.07 } },
+    { id: 'open', chip: '3 Open door', check: 'practised',
+      caption: 'Step 3 — Open the battery door. Committed timer starts: target under 60 seconds.',
+      scene: { door: 1, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1.07 } },
+    { id: 'old-out', chip: '4 Old out', check: 'practised',
+      caption: 'Step 4 — Old cells slide out. Pocket them, nothing dropped into the fern.',
+      scene: { door: 1, oldOut: 1, newIn: 0, led: false, alarm: false, zoom: 1.07 } },
+    { id: 'new-in', chip: '5 New in +/−', check: 'batteries',
+      caption: 'Step 5 — New cells in, + to + and − to −. Polarity glow shows the match.',
+      scene: { door: 1, oldOut: 1, newIn: 1, led: false, alarm: false, zoom: 1.07 } },
+    { id: 'close', chip: '6 Close + LED', check: 'practised',
+      caption: 'Step 6 — Door closed, LED blinks: camera alive again.',
+      scene: { door: 0, oldOut: 1, newIn: 1, led: true, alarm: false, zoom: 1.07 } },
+    { id: 'away', chip: '7 Walk away', check: 'abort',
+      caption: 'Step 7 — Walk away quietly. She returns to a nest that looks like nobody was ever there.',
+      scene: { door: 0, oldOut: 1, newIn: 1, led: true, alarm: false, zoom: 1 } },
+    { id: 'abort', chip: '⚠ Abort path', check: 'abort',
+      caption: 'Abort path — Dusk returns, alarms, or 120 seconds hits: stop, put it back as it was, walk away. Next recess.',
+      scene: { door: 0.4, oldOut: 0.4, newIn: 0, led: false, alarm: true, zoom: 1 } }
+  ];
+  var PRACTICE = [
+    { id: 'watch', label: '👀 Watch 2–3 min', step: 0 },
+    { id: 'approach', label: '🤫 Approach', step: 1 },
+    { id: 'open', label: '🚪 Open door', step: 2 },
+    { id: 'old-out', label: '🪫 Old cells out', step: 3 },
+    { id: 'new-in', label: '🔋 New in +/−', step: 4 },
+    { id: 'close', label: '✅ Close + LED', step: 5 },
+    { id: 'away', label: '🚶 Walk away', step: 6 }
+  ];
+  var studio = {
+    rotX: -12, rotY: -18, explode: 0, auto: false, step: 0, playing: false,
+    scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1 },
+    playTimer: 0, autoTimer: 0, practiceTimer: 0,
+    practice: { active: false, idx: 0, startedAt: 0, drillAt: -1, drill: false, msg: '' }
+  };
+
+  function cellHTML(kind, i) {
+    var pol = i % 2 === 0 ? '+' : '−';
+    return '<div class="bsp-cell bsp-cell-' + kind + '" data-bsp-cell="' + kind + i + '" aria-hidden="true">' +
+      '<span class="bsp-cell-cap"></span><span class="bsp-cell-label">' +
+      (kind === 'old' ? 'OLD' : 'NEW') + ' AA</span><span class="bsp-cell-pol">' + pol + '</span></div>';
+  }
+  function studioHTML() {
+    var h = '<section class="bsp-studio" aria-label="Battery Swap Studio: 3D rehearsal">' +
+      '<div class="bsp-studio-head"><h4>🎬 Battery Swap Studio</h4>' +
+      '<span class="bsp-illus">Illustration — generic AA-style cells, not your exact camera</span></div>' +
+      '<div class="bsp-stage" data-bsp-stage tabindex="0" role="application" ' +
+      'aria-label="3D battery scene above the staghorn nest. Drag or use arrow keys to rotate. Press E for exploded view, P to play or pause the rehearsal.">' +
+      '<div class="bsp-scene" data-bsp-scene>' +
+      '<div class="bsp-nest" aria-hidden="true"><svg viewBox="0 0 260 150">' +
+      '<g fill="none" stroke="#2f7d5b" stroke-width="7" stroke-linecap="round" opacity=".85">' +
+      '<path d="M130 140 C90 110 55 105 18 118"/><path d="M130 140 C100 100 70 82 30 78"/>' +
+      '<path d="M130 140 C115 95 95 65 62 48"/><path d="M130 140 C145 95 165 65 198 48"/>' +
+      '<path d="M130 140 C160 100 190 82 230 78"/><path d="M130 140 C170 110 205 105 242 118"/></g>' +
+      '<path d="M78 108 Q130 148 182 108 L172 92 Q130 118 88 92 Z" fill="#5b4632"/>' +
+      '<ellipse cx="112" cy="100" rx="13" ry="10" fill="#9fd8c9"/><ellipse cx="132" cy="96" rx="13" ry="10" fill="#b7e6d8"/>' +
+      '<ellipse cx="150" cy="101" rx="13" ry="10" fill="#8fd0bd"/>' +
+      '<g fill="#6b543a"><circle cx="118" cy="98" r="1.8"/><circle cx="138" cy="94" r="1.8"/><circle cx="146" cy="103" r="1.8"/></g>' +
+      '</svg><span class="bsp-nest-label">staghorn nest — do not touch</span></div>' +
+      '<div class="bsp-cam" aria-hidden="true">' +
+      '<div class="bsp-cam-face bsp-cam-top"></div><div class="bsp-cam-face bsp-cam-side"></div>' +
+      '<div class="bsp-cam-face bsp-cam-front"><span class="bsp-lens"></span>' +
+      '<span class="bsp-led" data-bsp-led></span><span class="bsp-cam-brand">NEST CAM</span>' +
+      '<span class="bsp-bay"></span></div>' +
+      '<div class="bsp-door" data-bsp-door><span>BATTERY</span></div>' +
+      [0, 1, 2, 3].map(function (i) { return cellHTML('old', i); }).join('') +
+      [0, 1, 2, 3].map(function (i) { return cellHTML('new', i); }).join('') +
+      '</div></div>' +
+      '<div class="bsp-alarm" data-bsp-alarm hidden>⚠ DUSK RETURNS — ABORT, WALK AWAY</div>' +
+      '<p class="bsp-caption" data-bsp-caption aria-live="polite"></p></div>' +
+      '<div class="bsp-row bsp-studio-controls">' +
+      '<button type="button" class="bsp-btn bsp-btn-primary" data-bsp-studio="play">▶ Play rehearsal</button>' +
+      '<button type="button" class="bsp-btn" data-bsp-studio="auto" aria-pressed="false">⟳ Auto-rotate</button>' +
+      '<button type="button" class="bsp-btn" data-bsp-studio="explode">💥 Exploded view</button>' +
+      '<button type="button" class="bsp-btn" data-bsp-studio="reset-view">Reset view</button></div>' +
+      '<label class="bsp-field bsp-scrub">Exploded amount' +
+      '<input type="range" min="0" max="100" value="0" data-bsp-explode aria-label="Exploded view amount"></label>' +
+      '<label class="bsp-field bsp-scrub">Rehearsal step' +
+      '<input type="range" min="0" max="' + (STEPS.length - 1) + '" step="1" value="0" data-bsp-scrub aria-label="Scrub rehearsal steps"></label>' +
+      '<div class="bsp-chips" role="group" aria-label="Rehearsal steps">' +
+      STEPS.map(function (s, i) {
+        return '<button type="button" class="bsp-chip" data-bsp-step="' + i + '" aria-pressed="' +
+          (i === studio.step) + '">' + esc(s.chip) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="bsp-practice" aria-label="Practice mode">' +
+      '<div class="bsp-practice-head"><h5>🏆 Practice mode — ground rehearsal</h5>' +
+      '<span class="bsp-best" data-bsp-best>' + bestText() + '</span></div>' +
+      '<p class="bsp-line" data-bsp-practice-msg role="status">' + esc(studio.practice.msg ||
+        'Timed tap-through of the whole swap. Beat the 60-second target — and watch for the random Dusk-returns abort drill.') + '</p>' +
+      '<p class="bsp-practice-clock" data-bsp-practice-clock aria-live="off">0.0s</p>' +
+      '<div class="bsp-row"><button type="button" class="bsp-btn bsp-btn-primary" data-bsp-studio="practice-start">' +
+      (studio.practice.active ? 'Restart practice' : 'Start practice') + '</button>' +
+      '<button type="button" class="bsp-btn bsp-btn-danger bsp-abort-drill" data-bsp-studio="practice-abort">⚠ Abort — walk away</button></div>' +
+      '<div class="bsp-targets" data-bsp-targets>' +
+      PRACTICE.map(function (t, i) {
+        return '<button type="button" class="bsp-target" data-bsp-target="' + i + '">' + esc(t.label) + '</button>';
+      }).join('') + '</div></div></section>';
+    return h;
+  }
+  function bestText() {
+    return state.practiceBest ? 'Best: ' + state.practiceBest.toFixed(1) + 's · runs: ' + (state.practiceRuns || 0)
+      : 'No practice run yet';
+  }
+  function q(sel) { return panel ? panel.querySelector(sel) : null; }
+  function applyScene() {
+    if (!panel) return;
+    var sceneEl = q('[data-bsp-scene]'), s = studio.scene;
+    if (sceneEl) sceneEl.style.transform = 'scale(' + s.zoom + ') rotateX(' + studio.rotX + 'deg) rotateY(' + studio.rotY + 'deg)';
+    var door = q('[data-bsp-door]');
+    if (door) door.style.transform = 'translateZ(36px) rotateY(' + (-112 * s.door) + 'deg)';
+    var led = q('[data-bsp-led]');
+    if (led) led.classList.toggle('bsp-led-on', !!s.led);
+    var alarm = q('[data-bsp-alarm]');
+    if (alarm) alarm.hidden = !s.alarm;
+    var stage = q('[data-bsp-stage]');
+    if (stage) stage.classList.toggle('bsp-stage-alarm', !!s.alarm);
+    for (var i = 0; i < 4; i++) {
+      var oldC = q('[data-bsp-cell="old' + i + '"]'), newC = q('[data-bsp-cell="new' + i + '"]');
+      var row = Math.floor(i / 2), col = i % 2;
+      var baseX = 18 + col * 4, baseY = -26 + row * 27;
+      if (oldC) {
+        oldC.style.transform = 'translate3d(' + (baseX + s.oldOut * 138) + 'px,' +
+          (baseY - s.oldOut * (10 + i * 7)) + 'px,' + (46 + s.oldOut * 30) + 'px) rotateZ(' + (s.oldOut * -14) + 'deg)';
+        oldC.style.opacity = s.oldOut >= 1 && s.newIn >= 1 ? '0.25' : '1';
+      }
+      if (newC) {
+        var waitX = -150, inX = baseX;
+        var x = waitX + (inX - waitX) * s.newIn;
+        newC.style.transform = 'translate3d(' + x + 'px,' + baseY + 'px,46px)';
+        newC.style.opacity = s.newIn > 0 ? '1' : '0';
+        newC.classList.toggle('bsp-cell-glow', s.newIn > 0.6 && s.door > 0.5);
+      }
+    }
+    var cap = q('[data-bsp-caption]');
+    if (cap && !studio.practice.active) cap.textContent = STEPS[studio.step].caption;
+    panel.querySelectorAll('[data-bsp-step]').forEach(function (chip, i) {
+      chip.classList.toggle('bsp-chip-on', i === studio.step);
+      chip.setAttribute('aria-pressed', String(i === studio.step));
+    });
+    var scrub = q('[data-bsp-scrub]'); if (scrub) scrub.value = studio.step;
+    var ex = q('[data-bsp-explode]'); if (ex) ex.value = Math.round(studio.explode * 100);
+    var autoBtn = q('[data-bsp-studio="auto"]');
+    if (autoBtn) autoBtn.setAttribute('aria-pressed', String(studio.auto));
+    var playBtn = q('[data-bsp-studio="play"]');
+    if (playBtn) playBtn.textContent = studio.playing ? '⏸ Pause rehearsal' : '▶ Play rehearsal';
+    /* Checklist sync: highlight the checklist row this step belongs to. */
+    panel.querySelectorAll('[data-bsp-check]').forEach(function (box) {
+      var label = box.closest ? box.closest('label') : null;
+      if (label) label.classList.toggle('bsp-check-sync',
+        box.getAttribute('data-bsp-check') === STEPS[studio.step].check);
+    });
+    syncPracticeUI();
+  }
+  function setStep(i, silent) {
+    studio.step = Math.max(0, Math.min(STEPS.length - 1, i));
+    studio.scene = JSON.parse(JSON.stringify(STEPS[studio.step].scene));
+    studio.explode = studio.scene.door;
+    if (!silent) haptic(STEPS[studio.step].id === 'abort' ? 'alert' : 'tap');
+    applyScene();
+  }
+  function setExplode(t) {
+    studio.explode = Math.max(0, Math.min(1, t));
+    studio.scene = { door: studio.explode, oldOut: studio.explode,
+      newIn: studio.explode * 0.45, led: false, alarm: false, zoom: 1 };
+    applyScene();
+  }
+  function stopPlay() {
+    studio.playing = false;
+    if (studio.playTimer) { clearInterval(studio.playTimer); studio.playTimer = 0; }
+  }
+  function togglePlay() {
+    if (studio.playing) { stopPlay(); applyScene(); return; }
+    if (reducedMotion()) { setStep((studio.step + 1) % STEPS.length); return; }
+    studio.playing = true; haptic('tap'); applyScene();
+    studio.playTimer = setInterval(function () {
+      if (!panel || !document.body.contains(panel)) { stopPlay(); return; }
+      if (studio.step >= STEPS.length - 1) { stopPlay(); applyScene(); return; }
+      setStep(studio.step + 1);
+    }, 2400);
+  }
+  function setAuto(on) {
+    studio.auto = !!on && !reducedMotion();
+    if (studio.autoTimer) { clearInterval(studio.autoTimer); studio.autoTimer = 0; }
+    if (studio.auto) {
+      studio.autoTimer = setInterval(function () {
+        if (!panel || !document.body.contains(panel) || document.hidden) return;
+        studio.rotY = (studio.rotY + 0.7) % 360; applyScene();
+      }, 50);
+    }
+    applyScene();
+  }
+  function confetti() {
+    var stage = q('[data-bsp-stage]'); if (!stage || reducedMotion()) return;
+    for (var i = 0; i < 26; i++) {
+      var p = document.createElement('span');
+      p.className = 'bsp-confetti';
+      p.style.left = (8 + Math.random() * 84) + '%';
+      p.style.background = ['#6ee7b7', '#fcd34d', '#7dd3fc', '#f9a8d4'][i % 4];
+      p.style.animationDelay = (Math.random() * 0.25) + 's';
+      stage.appendChild(p);
+      (function (el) { setTimeout(function () { el.remove(); }, 1600); })(p);
+    }
+  }
+  function syncPracticeUI() {
+    if (!panel) return;
+    var msg = q('[data-bsp-practice-msg]');
+    if (msg && studio.practice.msg) msg.textContent = studio.practice.msg;
+    var best = q('[data-bsp-best]'); if (best) best.textContent = bestText();
+    panel.querySelectorAll('[data-bsp-target]').forEach(function (btn, i) {
+      btn.classList.toggle('bsp-target-next', studio.practice.active && i === studio.practice.idx && !studio.practice.drill);
+      btn.classList.toggle('bsp-target-done', studio.practice.active && i < studio.practice.idx);
+      btn.disabled = !studio.practice.active;
+    });
+    var abortBtn = q('[data-bsp-studio="practice-abort"]');
+    if (abortBtn) abortBtn.classList.toggle('bsp-abort-live', !!studio.practice.drill);
+  }
+  function practiceClock() {
+    var el = q('[data-bsp-practice-clock]');
+    if (el && studio.practice.active)
+      el.textContent = ((Date.now() - studio.practice.startedAt) / 1000).toFixed(1) + 's / 60s target';
+  }
+  function endPractice(msg, success) {
+    studio.practice.active = false; studio.practice.drill = false;
+    studio.practice.msg = msg;
+    if (studio.practiceTimer) { clearInterval(studio.practiceTimer); studio.practiceTimer = 0; }
+    haptic(success ? 'confirm' : 'alert');
+    if (success) confetti();
+    applyScene();
+  }
+  function startPractice() {
+    stopPlay();
+    studio.practice = { active: true, idx: 0, startedAt: Date.now(),
+      drillAt: Math.random() < 0.55 ? 2 + Math.floor(Math.random() * 4) : -1,
+      drill: false, msg: 'Go! Tap each step in order. If Dusk returns, hit Abort instead.' };
+    setStep(0, true); haptic('tap');
+    if (studio.practiceTimer) clearInterval(studio.practiceTimer);
+    studio.practiceTimer = setInterval(practiceClock, 100);
+    practiceClock(); applyScene();
+  }
+  function practiceTap(i) {
+    var pr = studio.practice;
+    if (!pr.active) return;
+    if (pr.drill) {
+      endPractice('✗ Dusk had returned — that tap would have flushed her. Drill failed: Abort first, always. Run it again.', false);
+      setStep(7, true); return;
+    }
+    if (i !== pr.idx) {
+      pr.msg = 'Wrong step — next is “' + PRACTICE[pr.idx].label + '”. Clock is still running!';
+      haptic('alert'); applyScene(); return;
+    }
+    pr.idx++; haptic('tap');
+    setStep(PRACTICE[i].step, true);
+    if (pr.idx >= PRACTICE.length) {
+      var secs = (Date.now() - pr.startedAt) / 1000;
+      state.practiceRuns = (state.practiceRuns || 0) + 1;
+      if (!state.practiceBest || secs < state.practiceBest) state.practiceBest = Math.round(secs * 10) / 10;
+      save(state);
+      var grade = secs < 12 ? 'S — lightning, calm hands' : secs < 25 ? 'A — well under target'
+        : secs < 60 ? 'B — under the 60s target' : 'C — over target, practise more';
+      endPractice('🏆 Swap rehearsed in ' + secs.toFixed(1) + 's (target <60s). Grade ' + grade +
+        '. Best: ' + state.practiceBest.toFixed(1) + 's.', secs < 60);
+      return;
+    }
+    if (pr.idx === pr.drillAt) {
+      pr.drill = true;
+      pr.msg = '⚠ DUSK RETURNS! Alarm calls — hit ABORT now, not the next step!';
+      studio.scene.alarm = true; haptic('alert');
+    } else {
+      pr.msg = 'Good. Next: ' + PRACTICE[pr.idx].label;
+    }
+    applyScene();
+  }
+  function practiceAbort() {
+    var pr = studio.practice;
+    if (!pr.active) { studio.practice.msg = 'Start a practice run first — Abort is for the drill.'; applyScene(); return; }
+    var secs = (Date.now() - pr.startedAt) / 1000;
+    if (pr.drill) {
+      state.practiceRuns = (state.practiceRuns || 0) + 1; save(state);
+      setStep(7, true);
+      endPractice('✅ Perfect abort at ' + secs.toFixed(1) + 's. That is exactly right: walk away, try next recess. Dusk keeps her nest.', true);
+    } else {
+      endPractice('Aborted at ' + secs.toFixed(1) + 's with no alarm. Safe, but the swap did not happen — run it again.', false);
+    }
+  }
+  function wireStudio() {
+    if (!panel || !fullMode) return;
+    var stage = q('[data-bsp-stage]');
+    if (stage) {
+      var drag = null;
+      stage.addEventListener('pointerdown', function (e) {
+        drag = { x: e.clientX, y: e.clientY, rotX: studio.rotX, rotY: studio.rotY };
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      stage.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        studio.rotY = drag.rotY + (e.clientX - drag.x) * 0.45;
+        studio.rotX = Math.max(-55, Math.min(35, drag.rotX - (e.clientY - drag.y) * 0.35));
+        applyScene();
+      });
+      ['pointerup', 'pointercancel'].forEach(function (ev) {
+        stage.addEventListener(ev, function () { drag = null; });
+      });
+      stage.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k === 'ArrowLeft') studio.rotY -= 8;
+        else if (k === 'ArrowRight') studio.rotY += 8;
+        else if (k === 'ArrowUp') studio.rotX = Math.max(-55, studio.rotX - 6);
+        else if (k === 'ArrowDown') studio.rotX = Math.min(35, studio.rotX + 6);
+        else if (k === 'e' || k === 'E') { setExplode(studio.explode > 0.5 ? 0 : 1); haptic('tap'); return; }
+        else if (k === 'p' || k === 'P') { togglePlay(); return; }
+        else return;
+        e.preventDefault(); applyScene();
+      });
+    }
+    panel.querySelectorAll('[data-bsp-studio]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var a = btn.getAttribute('data-bsp-studio');
+        if (a === 'play') togglePlay();
+        else if (a === 'auto') { setAuto(!studio.auto); haptic('tap'); }
+        else if (a === 'explode') { stopPlay(); setExplode(studio.explode > 0.5 ? 0 : 1); haptic('tap'); }
+        else if (a === 'reset-view') { studio.rotX = -12; studio.rotY = -18; setStep(0); }
+        else if (a === 'practice-start') startPractice();
+        else if (a === 'practice-abort') practiceAbort();
+      });
+    });
+    panel.querySelectorAll('[data-bsp-step]').forEach(function (chip, i) {
+      chip.addEventListener('click', function () { stopPlay(); setStep(i); });
+    });
+    panel.querySelectorAll('[data-bsp-target]').forEach(function (btn, i) {
+      btn.addEventListener('click', function () { practiceTap(i); });
+    });
+    var ex = q('[data-bsp-explode]');
+    if (ex) ex.addEventListener('input', function () { stopPlay(); setExplode(ex.value / 100); });
+    var scrub = q('[data-bsp-scrub]');
+    if (scrub) scrub.addEventListener('input', function () { stopPlay(); setStep(parseInt(scrub.value, 10) || 0); });
+    applyScene();
+  }
+
 
   var panel = null, fullMode = false;
   function render() {
@@ -302,6 +655,7 @@
         }
       });
     });
+    wireStudio();
   }
 
   function mount() {
@@ -330,7 +684,10 @@
     version: VERSION, decide: decide, checks: CHECKS,
     targetSeconds: TARGET_S, abortSeconds: ABORT_S,
     getState: function () { return JSON.parse(JSON.stringify(state)); },
-    refresh: render
+    refresh: render,
+    studio: { steps: STEPS, practice: PRACTICE, setStep: setStep, setExplode: setExplode,
+      sceneState: function () { return JSON.parse(JSON.stringify(studio.scene)); },
+      stepIndex: function () { return studio.step; } }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
