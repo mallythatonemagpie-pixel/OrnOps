@@ -1,10 +1,14 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.5.2';
+  const CURRENT_VERSION = '17.1.5.3';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.5.3',date:'Jan 1, 2027',title:'Step back from the nest',items:[
+      'Battery Swap Studio, Henry\u2019s mounting note folded in: the Blink Outdoor 2K+ sits on its mount above the nest, so slide it off carefully, step back away from the nest to swap the batteries \u2014 never fumble over the nest \u2014 then remount at the same angle as before. Checklist and safety rules say it too.',
+      'Blackbird heard at 1:59 pm on 1 Jan is in the observation register (which bird not identified; chick still not confirmed out). Sound effects, exact Blink procedure, go/no-go NO-GO mid-hatch and practice mode unchanged. Roadmap: next feature is still 17.1.6.0 Display modes.'
+    ]},
     {ver:'17.1.5.2',date:'Jan 1, 2027',title:'Blink Outdoor 2K+ exact-match Studio',items:[
       'Your exact camera now, Henry: the Battery Swap Studio matches your Blink Outdoor 2K+. Two AA 1.5V lithium cells only (Energizer Ultimate Lithium L91 recommended), NOT four and NOT rechargeable. The generic illustration label is gone.',
       'Exact procedure in the 3D rehearsal and practice mode: watch 2\u20133 minutes, slide the camera off its ball-joint mount, flat opening tool into the notch at the bottom of the back cover and gently pry/twist it off, note +/\u2212 polarity, old pair out, fresh L91 pair in matching +/\u2212 and seated flat, back cover snapped firmly until it clicks (that click is the weather seal), slide back onto the mount, walk away and check the Blink app \u2014 online within about 30 seconds to 1 minute.',
