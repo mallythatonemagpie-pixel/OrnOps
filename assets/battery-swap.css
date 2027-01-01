@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.1.1 — Battery Swap Plan (Aurora glass, phone-first) */
+/* OrnOps x WeatherOps v17.2.1.2 — Battery Swap Plan (Aurora glass, phone-first) */
 .bsp-panel{margin:14px 0;padding:16px;border-radius:18px;color:#e8f5ee;
   background:linear-gradient(160deg,rgba(16,42,36,.92),rgba(10,26,30,.94));
   border:1px solid rgba(110,231,183,.28);box-shadow:0 12px 32px rgba(0,0,0,.35);
@@ -53,7 +53,7 @@
 .bsp-summary .bsp-btn{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.bsp-ring-fg{transition:none}}
 .bsp-still .bsp-ring-fg{transition:none}
-/* ---- Battery Swap Studio v17.2.1.1 ---- */
+/* ---- Battery Swap Studio v17.2.1.2 ---- */
 .bsp-studio{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid rgba(110,231,183,.22);
   border-radius:14px;padding:14px;min-width:0}
 .bsp-studio-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
@@ -137,7 +137,7 @@
 .bsp-still .bsp-scene,.bsp-still .bsp-door,.bsp-still .bsp-cell{transition:none}
 .bsp-still .bsp-led-on,.bsp-still .bsp-alarm,.bsp-still .bsp-abort-live{animation:none}
 
-/* ---- Blink Outdoor 2K+ exact-match additions v17.2.1.1 ---- */
+/* ---- Blink Outdoor 2K+ exact-match additions v17.2.1.2 ---- */
 .bsp-cam{transition:transform .9s cubic-bezier(.22,1,.36,1)}
 .bsp-notch{position:absolute;left:50%;bottom:3px;width:22px;height:5px;margin-left:-11px;border-radius:3px;background:rgba(0,0,0,.65);border:1px solid rgba(252,211,77,.8)}
 .bsp-mount{position:absolute;left:50%;top:172px;width:90px;margin-left:-45px;text-align:center;transform:translateZ(-30px);pointer-events:none}
@@ -148,7 +148,7 @@
 @media(prefers-reduced-motion:reduce){.bsp-cam,.bsp-tool{transition:none}}
 .bsp-still .bsp-cam,.bsp-still .bsp-tool{transition:none}
 
-/* ---- v17.2.1.1 selection-popup fix + Ultra graphics ---- */
+/* ---- v17.2.1.2 selection-popup fix + Ultra graphics ---- */
 /* Dragging/tapping the studio must never summon the browser
    text-selection / callout popup (Henry screenshot 1 Jan 20:55). */
 .bsp-stage,.bsp-stage *,.bsp-studio-controls,.bsp-chips,.bsp-chip,
@@ -195,3 +195,37 @@
 @media(max-width:420px){.bsp-stage::before{display:none}} /* phone perf cap */
 @media(prefers-reduced-motion:reduce){.bsp-stage::before{display:none}}
 .bsp-still .bsp-stage::before{display:none}
+
+/* ---- v17.2.1.2 deck below nest + Dusk on abort (Henry 21:02) ---- */
+.bsp-stage{height:380px}
+@media(max-width:420px){.bsp-stage{height:392px}}
+.bsp-cam{top:42px} /* camera clearly above */
+.bsp-mount{top:150px}
+.bsp-nest{top:186px;z-index:2} /* nest clearly below camera */
+.bsp-deck{position:absolute;left:50%;bottom:34px;width:340px;height:120px;margin-left:-170px;
+  transform:translateZ(-110px) rotateX(58deg);transform-origin:center bottom;pointer-events:none}
+.bsp-deck-planks{position:absolute;inset:0;border-radius:10px;
+  background:repeating-linear-gradient(90deg,#7a5a3d 0 34px,#5f4630 34px 38px),
+  linear-gradient(180deg,#8a6a48,#4e3826);
+  background-blend-mode:multiply;box-shadow:0 18px 28px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.25)}
+.bsp-deck-rail{position:absolute;left:0;right:0;top:-8px;height:10px;border-radius:5px;
+  background:linear-gradient(180deg,#9a7a55,#5f4630);box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.bsp-deck-label{position:absolute;left:50%;bottom:8px;transform:translateX(-50%) rotateX(-58deg);
+  font-size:.7rem;letter-spacing:.14em;color:#fde68a;background:rgba(40,26,16,.72);
+  padding:2px 9px;border-radius:999px;white-space:nowrap}
+.bsp-fern-decor{position:absolute;left:6%;bottom:64px;font-size:30px;opacity:.8;
+  transform:translateZ(-70px);pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+/* Dusk: stage-level overlay so she is in view at any rotation when abort */
+.bsp-dusk{position:absolute;right:14px;top:52px;width:118px;z-index:9;text-align:center;pointer-events:none;
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.55))}
+.bsp-dusk svg{width:100%;height:auto;display:block}
+.bsp-dusk-label{display:inline-block;margin-top:-6px;font-size:.72rem;font-weight:800;color:#fecaca;
+  background:rgba(127,29,29,.88);border:1px solid #ef4444;border-radius:999px;padding:2px 9px}
+.bsp-dusk-in{animation:bsp-dusk-fly .9s cubic-bezier(.22,1,.36,1) both}
+.bsp-dusk-in .bsp-dusk-wing{transform-origin:48px 44px;animation:bsp-flap .28s ease-in-out 4 alternate}
+@keyframes bsp-dusk-fly{from{transform:translate(130px,-46px) rotate(8deg);opacity:0}
+  60%{opacity:1}to{transform:translate(0,0) rotate(0);opacity:1}}
+@keyframes bsp-flap{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
+@media(max-width:420px){.bsp-dusk{width:96px;right:8px;top:48px}.bsp-deck{width:300px;margin-left:-150px}}
+@media(prefers-reduced-motion:reduce){.bsp-dusk-in,.bsp-dusk-in .bsp-dusk-wing{animation:none}}
+.bsp-still .bsp-dusk-in,.bsp-still .bsp-dusk-in .bsp-dusk-wing{animation:none}

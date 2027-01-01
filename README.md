@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.2.1.2 — Deck, nest below + Dusk on abort
+
+Patch · 1 January 2027. Based on v17.2.1.1 (live verified). Henry 21:02: "have the nest below and add dusk around in view when it says abort" + deck in scene.
+
+Battery Swap Studio: wooden back deck (planks, rail, label) under the nest, camera raised and nest lowered so nest is clearly below camera, fern decor. Dusk (labelled female blackbird SVG) flies into stage view with wing flap whenever abort/alarm state triggers (abort step, practice drill, perfect abort), at any scene rotation; reduced-motion/eco still. Ultra graphics, selection-popup fix, exact Blink Outdoor 2K+ two-cell procedure unchanged. Register stays 43, chick not confirmed out.
+
+Roadmap data: `declaredVersion` 17.2.1.2, completed entry added; next feature 17.2.2.0 Incubation Intelligence. Version aligned everywhere declared; What's New prepended.
+
+---
+
 # OrnOps × WeatherOps v17.2.1.1 — Battery Studio ultra graphics + selection fix
 
 Patch · 1 January 2027. Based on v17.2.1.0 (Nest Watch, live verified). Henry screenshot 20:55: browser text-selection popup over Battery Swap Studio when tapping/dragging, plus "touch up the batterys modules make ultra graphics".

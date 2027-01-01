@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.1.1 — Battery Swap Plan (additive, guarded)
+/* OrnOps x WeatherOps v17.2.1.2 — Battery Swap Plan (additive, guarded)
    Henry: "Introduce a batteries swapping plan". Nest camera sits ABOVE the
    staghorn nest, so a swap means reaching over a hatching chick: this panel
    is the plan — readiness checklist, go/no-go helper, committed timer
@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (window.SuiteBatterySwap) return;
-  var VERSION = '17.2.1.1';
+  var VERSION = '17.2.1.2';
   var KEY = 'suitehub_battery_swap_v1';
   var TARGET_S = 60, ABORT_S = 120;
 
@@ -52,7 +52,7 @@
       s.checks = (s.checks && typeof s.checks === 'object') ? s.checks : {};
       if (!Array.isArray(s.recesses) || !s.recesses.length) s.recesses = d.recesses;
       if (!Array.isArray(s.batteryLog) || !s.batteryLog.length) s.batteryLog = d.batteryLog;
-      /* v17.2.1.1: merge genuine 1 Jan swap/recess facts into existing
+      /* v17.2.1.2: merge genuine 1 Jan swap/recess facts into existing
          state once (insert-only-missing, Henry's own entries untouched). */
       d.batteryLog.forEach(function (b) {
         if (!s.batteryLog.some(function (x) { return x && x.date === b.date && x.note === b.note; }))
@@ -129,7 +129,7 @@
   }
 
   var state = load();
-  save(state); /* persist seed/merge (v17.2.1.1 swap log) even before first tap */
+  save(state); /* persist seed/merge (v17.2.1.2 swap log) even before first tap */
   var timer = { running: false, startedAt: 0, raf: 0, interval: 0, fired: {} };
 
   function checksDone() { return CHECKS.filter(function (c) { return !!state.checks[c.id]; }).length; }
@@ -227,7 +227,7 @@
     return h;
   }
 
-  /* ---- Battery Swap Studio (v17.2.1.1) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
+  /* ---- Battery Swap Studio (v17.2.1.2) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
      Pure CSS 3D + inline SVG, no libraries, offline-safe. The camera and
      Henry's camera confirmed Blink Outdoor 2K+: TWO AA 1.5V lithium (L91), slide off ball-joint mount, flat tool in back-cover notch, snap-click weather seal. */
   var STEPS = [
@@ -276,7 +276,7 @@
     practice: { active: false, idx: 0, startedAt: 0, drillAt: -1, drill: false, msg: '' }
   };
 
-  /* ---- Studio sound effects (v17.2.1.1, Henry: "That'll make me a bit
+  /* ---- Studio sound effects (v17.2.1.2, Henry: "That'll make me a bit
      more happier") — WebAudio synthesized, no files, offline. Default on,
      toggle persisted; only ever starts after a user tap (autoplay policy /
      iPhone Safari unlock). Respects shared volume/mute, eco, quiet hours,
@@ -402,8 +402,11 @@
       '<div class="bsp-studio-head"><h4>🎬 Battery Swap Studio</h4>' +
       '<span class="bsp-illus">Blink Outdoor 2K+ · 2× AA 1.5V lithium (L91)</span></div>' +
       '<div class="bsp-stage" data-bsp-stage tabindex="0" role="application" ' +
-      'aria-label="3D Blink Outdoor 2K+ battery scene above the staghorn nest. Drag or use arrow keys to rotate. Press E for exploded view, P to play or pause the rehearsal.">' +
+      'aria-label="3D Blink Outdoor 2K+ battery scene: camera above the staghorn nest, nest below it over the back deck. Dusk appears in view on abort. Drag or use arrow keys to rotate. Press E for exploded view, P to play or pause the rehearsal.">' +
       '<div class="bsp-scene" data-bsp-scene>' +
+      '<div class="bsp-deck" aria-hidden="true"><span class="bsp-deck-planks"></span>' +
+      '<span class="bsp-deck-rail"></span><span class="bsp-deck-label">back deck</span></div>' +
+      '<div class="bsp-fern-decor" aria-hidden="true">🌿</div>' +
       '<div class="bsp-nest" aria-hidden="true"><svg viewBox="0 0 260 150">' +
       '<g fill="none" stroke="#2f7d5b" stroke-width="7" stroke-linecap="round" opacity=".85">' +
       '<path d="M130 140 C90 110 55 105 18 118"/><path d="M130 140 C100 100 70 82 30 78"/>' +
@@ -426,6 +429,14 @@
       [0, 1].map(function (i) { return cellHTML('old', i); }).join('') +
       [0, 1].map(function (i) { return cellHTML('new', i); }).join('') +
       '</div></div>' +
+      '<div class="bsp-dusk" data-bsp-dusk hidden aria-hidden="true">' +
+      '<svg viewBox="0 0 120 90"><ellipse cx="58" cy="52" rx="34" ry="22" fill="#3a2e28"/>' +
+      '<circle cx="88" cy="34" r="15" fill="#4a3a30"/><path d="M100 32 L118 38 L100 44 Z" fill="#d97706"/>' +
+      '<circle cx="92" cy="31" r="3" fill="#fff"/><circle cx="92" cy="31" r="1.6" fill="#111"/>' +
+      '<path d="M30 58 L4 78 L38 72 Z" fill="#2b211c"/>' +
+      '<path class="bsp-dusk-wing" d="M48 44 Q70 18 92 40 Q66 52 48 44Z" fill="#5b4636"/>' +
+      '<path d="M58 72 L56 84 M70 72 L72 84" stroke="#d97706" stroke-width="3" stroke-linecap="round"/></svg>' +
+      '<span class="bsp-dusk-label">Dusk returns!</span></div>' +
       '<div class="bsp-alarm" data-bsp-alarm hidden>⚠ DUSK RETURNS — ABORT, WALK AWAY</div>' +
       '<p class="bsp-caption" data-bsp-caption aria-live="polite"></p></div>' +
       '<div class="bsp-row bsp-studio-controls">' +
@@ -476,6 +487,8 @@
     if (alarm) alarm.hidden = !s.alarm;
     var stage = q('[data-bsp-stage]');
     if (stage) stage.classList.toggle('bsp-stage-alarm', !!s.alarm);
+    var duskEl = q('[data-bsp-dusk]');
+    if (duskEl) { duskEl.hidden = !s.alarm; duskEl.classList.toggle('bsp-dusk-in', !!s.alarm); }
     var cam = q('.bsp-cam');
     if (cam) cam.style.transform = 'translate3d(' + ((s.offMount || 0) * 34) + 'px,' + ((s.offMount || 0) * -16) + 'px,' + ((s.offMount || 0) * 26) + 'px)';
     var tool = q('[data-bsp-tool]');
