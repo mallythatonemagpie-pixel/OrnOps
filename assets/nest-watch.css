@@ -1,0 +1,31 @@
+/* OrnOps x WeatherOps v17.2.1.0 — Nest Watch 2.0.0.0 (additive)
+   Dusk/Kestrel profile panel + summary card. 44px targets, display
+   modes respected, reduced-motion safe (no animation). */
+.nw-toggle{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(148,233,199,.35);background:rgba(10,22,20,.82);color:#d7f5e6;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+html[data-display-mode="daylight"] .nw-toggle{background:rgba(255,255,255,.92);color:#10231a;border-color:rgba(16,80,55,.45)}
+.nw-panel{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--suite-ft-bottom,14px) + 56px);z-index:4905;width:min(380px,calc(100vw - 28px));max-height:min(76dvh,680px);overflow:auto;box-sizing:border-box;padding:14px;border-radius:16px;color:#e6f6ee;background:rgba(8,20,18,.97);border:1px solid rgba(148,233,199,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-display-mode="daylight"] .nw-panel{background:#fff;color:#10231a}
+.nw-panel h2{margin:0 0 4px;font-size:15px}.nw-panel h3{margin:6px 0 2px;font-size:17px}
+.nw-panel h4{margin:12px 0 4px;font-size:13px}.nw-panel p{margin:0 0 8px;opacity:.92;font-size:13px}
+.nw-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0}
+.nw-tabs button,.nw-actions button,.nw-card button{min-height:44px;border-radius:10px;cursor:pointer;border:1px solid rgba(148,233,199,.35);background:rgba(127,127,127,.12);color:inherit;font:600 13px system-ui,sans-serif;padding:0 10px}
+.nw-tabs button[aria-pressed="true"]{background:rgba(52,211,153,.3);border-color:#34d399}
+.nw-head{display:flex;gap:10px;align-items:center}
+.nw-avatar{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 20px system-ui,sans-serif;background:rgba(52,211,153,.25);border:1px solid rgba(148,233,199,.4)}
+.nw-stats{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.nw-stats span{border:1px solid rgba(148,233,199,.25);border-radius:10px;padding:6px 9px;font-size:12px}
+.nw-small{font-size:12px!important;opacity:.82}
+.nw-timeline{margin:0;padding-left:18px;font-size:13px}.nw-timeline li{margin:4px 0}
+.nw-timeline time{opacity:.75;font-size:12px}
+.nw-chip{display:inline-block;border:1px solid rgba(251,191,36,.5);border-radius:999px;padding:1px 8px;font-size:11px}
+.nw-eggs{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.nw-eggs article{border:1px solid rgba(148,233,199,.25);border-radius:12px;padding:9px}
+.nw-actions{display:flex;gap:6px;margin-top:10px}
+.nw-card{box-sizing:border-box;margin:12px;padding:14px;border-radius:16px;border:1px solid rgba(148,233,199,.3);background:rgba(8,20,18,.55);color:inherit;font:400 14px/1.45 system-ui,sans-serif}
+html[data-display-mode="daylight"] .nw-card{background:rgba(255,255,255,.85);color:#10231a}
+.nw-card h2{margin:0 0 4px;font-size:16px}
+
+.nw-banner{border:1px solid rgba(251,191,36,.45);border-radius:12px;padding:10px;margin:8px 0}
+.nw-list{margin:0;padding-left:18px;font-size:13px}.nw-list li{margin:4px 0}.nw-list time{opacity:.75;font-size:12px}
+.nw-label{display:block;margin:10px 0 0;font-size:13px}.nw-label input{display:block;width:100%;box-sizing:border-box;min-height:44px;font-size:16px;margin-top:4px;border-radius:10px;padding:0 10px}
+@media (prefers-reduced-motion:reduce){.nw-panel,.nw-toggle{transition:none!important}}
