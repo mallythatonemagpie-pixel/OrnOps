@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.7.0 — Environmental Intelligence Risk Engine & Eco Mode */
+/* OrnOps x WeatherOps v17.2.8.0 — Environmental Intelligence Risk Engine & Eco Mode */
 (function(){
   'use strict';
   const WX_KEY = 'wo_last_wx_v1516';
