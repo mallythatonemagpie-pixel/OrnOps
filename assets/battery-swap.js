@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.6.2 — Battery Swap Plan (additive, guarded)
+/* OrnOps x WeatherOps v17.2.6.3 — Battery Swap Plan (additive, guarded)
    Henry: "Introduce a batteries swapping plan". Nest camera sits ABOVE the
    staghorn nest, so a swap means reaching over a hatching chick: this panel
    is the plan — readiness checklist, go/no-go helper, committed timer
@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (window.SuiteBatterySwap) return;
-  var VERSION = '17.2.6.2';
+  var VERSION = '17.2.6.3';
   var KEY = 'suitehub_battery_swap_v1';
   var TARGET_S = 60, ABORT_S = 120;
 
@@ -52,7 +52,7 @@
       s.checks = (s.checks && typeof s.checks === 'object') ? s.checks : {};
       if (!Array.isArray(s.recesses) || !s.recesses.length) s.recesses = d.recesses;
       if (!Array.isArray(s.batteryLog) || !s.batteryLog.length) s.batteryLog = d.batteryLog;
-      /* v17.2.6.2: merge genuine 1 Jan swap/recess facts into existing
+      /* v17.2.6.3: merge genuine 1 Jan swap/recess facts into existing
          state once (insert-only-missing, Henry's own entries untouched). */
       d.batteryLog.forEach(function (b) {
         if (!s.batteryLog.some(function (x) { return x && x.date === b.date && x.note === b.note; }))
@@ -129,7 +129,7 @@
   }
 
   var state = load();
-  save(state); /* persist seed/merge (v17.2.6.2 swap log) even before first tap */
+  save(state); /* persist seed/merge (v17.2.6.3 swap log) even before first tap */
   var timer = { running: false, startedAt: 0, raf: 0, interval: 0, fired: {} };
 
   function checksDone() { return CHECKS.filter(function (c) { return !!state.checks[c.id]; }).length; }
@@ -227,7 +227,7 @@
     return h;
   }
 
-  /* ---- Battery Swap Studio (v17.2.6.2) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
+  /* ---- Battery Swap Studio (v17.2.6.3) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
      Pure CSS 3D + inline SVG, no libraries, offline-safe. The camera and
      Henry's camera confirmed Blink Outdoor 2K+: TWO AA 1.5V lithium (L91), slide off ball-joint mount, flat tool in back-cover notch, snap-click weather seal. */
   var STEPS = [
@@ -276,7 +276,7 @@
     practice: { active: false, idx: 0, startedAt: 0, drillAt: -1, drill: false, msg: '' }
   };
 
-  /* ---- Studio sound effects (v17.2.6.2, Henry: "That'll make me a bit
+  /* ---- Studio sound effects (v17.2.6.3, Henry: "That'll make me a bit
      more happier") — WebAudio synthesized, no files, offline. Default on,
      toggle persisted; only ever starts after a user tap (autoplay policy /
      iPhone Safari unlock). Respects shared volume/mute, eco, quiet hours,

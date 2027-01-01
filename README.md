@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.2.6.3 — Nest #1 Pair Profiles Ultra
+
+1 January 2027, based on v17.2.6.2. Roadmap Phase 3. New additive assets/pair-profiles-ultra.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Nest #1 Pair Profiles Ultra, Henry: animated Dusk/Kestrel and relationship map. Timelines auto-built from genuine register. Register 43, chick not confirmed out. Next 17.2.7.0 Acoustic Intelligence.
+
+---
+
 # OrnOps × WeatherOps v17.2.6.2 — Pair & Feed Ultra
 
 1 January 2027, based on v17.2.6.1. Roadmap Phase 3. New additive assets/pair-feed-ultra.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Pair & Feed Ultra, Henry: animated Dusk + Kestrel pair view. Feeding timeline/rhythm from genuine register only. Register 43, chick not confirmed out. Next 17.2.6.3 Pair Profiles Ultra.
