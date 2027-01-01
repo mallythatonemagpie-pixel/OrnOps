@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.2.3.0';
+  const CURRENT_VERSION = '17.2.4.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.2.4.0',date:'Jan 1, 2027',title:'Brood Intelligence',items:[
+      'Brood Intelligence, Henry: Egg/Chick 1/2/3 cards, names when you choose them, firsts log.',
+      'Observed milestones split from typical reference; chick not confirmed out, no false attribution.',
+      'Fledgling ground-stage guide included. Register stays at 43. Next: 17.2.5.0 Feeding Analytics.'
+    ]},
     {ver:'17.2.3.0',date:'Jan 1, 2027',title:'Hatch Watch',items:[
       'Hatch Watch, Henry: permanent hatch instrument — estimated window, evidence timeline and Egg 1/2/3 cards.',
       '08:30 first seen, ~09:06 beak, ~09:12 crack anchors; unknown egg assignments stay unknown, chick not confirmed out.',
