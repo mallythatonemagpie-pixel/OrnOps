@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.4.1';
+  const CURRENT_VERSION = '17.1.5.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.5.0',date:'Jan 1, 2027',title:'Atmospheric effects',items:[
+      'Atmospheric effects: one configurable ambient layer across the launcher, OrnOps and WeatherOps \u2014 floating particles and a soft aurora gradient drifting behind the app, never over your data and never stealing taps. Tap the new Atmosphere pill in the floating toolbar (or search Atmospheric effects) for Off, Soft or Full, remembered on this device. Horizon XR stays quiet.',
+      'Weather-reactive tint: when a fresh Buninyong reading is cached, the glow warms on hot days, cools on cold ones, turns misty when humid and drifts faster when gusty. Decoration only, labelled as such \u2014 not weather data, and no new network calls. The cursor aura and existing floating dots are unchanged.',
+      'Kind to your phone: particle counts are capped by screen size, the layer stills under reduced-motion or eco mode, pauses when the tab is hidden, and eases off on low battery. Henry\u2019s afternoon observations are in the register too: 10:53 egg-rolling, 1:14 pm Dusk in nest, tentative Kestrel near the trampoline and back bushes, blackbird calls, two blackbirds by the shed, and Dusk off the nest about 1:36 pm with the pair likely together \u2014 tentative wording kept, chick still not confirmed out. Roadmap: 17.1.4.1 Battery Swap Plan completed; next is 17.1.6.0 Display modes.'
+    ]},
     {ver:'17.1.4.1',date:'Jan 1, 2027',title:'Battery Swap Plan',items:[
       'Battery Swap Plan, as Henry asked: a proper plan for changing the nest camera batteries, because the camera sits above the nest. In OrnOps under Live Predictions (summary on the launcher): readiness checklist \u2014 batteries in hand, practise the swap on the ground, chick fully out and dry (never mid-hatch), watch 2\u20133 minutes that Dusk is properly gone, quiet approach, abort plan clear.',
       'Go / no-go helper weighs chick status, how long Dusk has been gone, weather and checklist progress, and says plainly GO, WAIT or NO-GO with reasons. Committed timer with countdown ring: target under 60 seconds at the camera, hard abort at 120, haptic ticks at 30, 60 and 120 seconds, Done and Abort buttons that log the outcome.',

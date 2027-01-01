@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.4.1 — Interactive roadmap DATA (single source).
+/* OrnOps x WeatherOps v17.1.5.0 — Interactive roadmap DATA (single source).
    Generated faithfully from HUGE-ROADMAP-2027.md (88 releases, Phases 2-12).
    TO UPDATE PER RELEASE: edit this file only — add the shipped release to
    `completed`, adjust `declaredVersion`; done/current/next status is derived
@@ -6,7 +6,7 @@
    so the timeline auto-advances as versions ship. Every version is
    four-part x.y.z.w, sequential, no jumping. */
 window.SuiteRoadmapData = {
- "declaredVersion": "17.1.4.1",
+ "declaredVersion": "17.1.5.0",
  "sourceDoc": "HUGE-ROADMAP-2027.md",
  "updated": "1 January 2027",
  "phases": [
@@ -15,7 +15,7 @@ window.SuiteRoadmapData = {
    "title": "Project Aurora",
    "range": "17.1.4.0 → 17.1.9.0",
    "track": "Interface",
-   "intro": "Project Aurora is the next-generation interface: one design system across launcher, OrnOps, WeatherOps and Horizon XR. Done so far: 17.1.0.0 Aurora design system + estimated hatch countdown, 17.1.1.0 dynamic sidebars + iPhone install, 17.1.2.0 adaptive dashboards, 17.1.3.0 command palette, patches 17.1.3.1–17.1.3.8 (hatch logging, iPhone 12 support, iPhone haptics, Live Predictions, floating-toolbar fix, interactive roadmap, roadmap animations & tapping), and 17.1.4.1 Dynamic widgets is the current release. Five releases remain in the phase after it, in strict sequence."
+   "intro": "Project Aurora is the next-generation interface: one design system across launcher, OrnOps, WeatherOps and Horizon XR. Done so far: 17.1.0.0 Aurora design system + estimated hatch countdown, 17.1.1.0 dynamic sidebars + iPhone install, 17.1.2.0 adaptive dashboards, 17.1.3.0 command palette, patches 17.1.3.1–17.1.3.8 (hatch logging, iPhone 12 support, iPhone haptics, Live Predictions, floating-toolbar fix, interactive roadmap, roadmap animations & tapping), 17.1.4.0 Dynamic widgets, 17.1.4.1 Battery Swap Plan, and 17.1.5.0 Atmospheric effects is the current release. Four releases remain in the phase after it, in strict sequence."
   },
   {
    "n": 3,
@@ -1684,6 +1684,10 @@ window.SuiteRoadmapData = {
   {
    "v": "17.1.4.1",
    "title": "Battery Swap Plan"
+  },
+  {
+   "v": "17.1.5.0",
+   "title": "Atmospheric effects"
   }
  ],
  "hatch": {
@@ -1727,6 +1731,10 @@ window.SuiteRoadmapData = {
    {
     "when": "1 Jan 2027 ~10:30–10:40",
     "what": "Dusk recess (approx times); battery swap deferred — camera above nest, plan added in 17.1.4.1"
+   },
+   {
+    "when": "1 Jan 2027 10:53–13:36",
+    "what": "Egg-rolling 10:53; Dusk in nest 13:14; tentative Kestrel calls; two blackbirds by shed ~13:34; Dusk off nest ~13:36, pair likely together — chick not yet confirmed out"
    }
   ],
   "next": [
