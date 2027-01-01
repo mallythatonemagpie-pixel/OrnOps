@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.9.0 — Interactive roadmap DATA (single source).
+/* OrnOps x WeatherOps v17.2.0.0 — Interactive roadmap DATA (single source).
    Generated faithfully from HUGE-ROADMAP-2027.md (88 releases, Phases 2-12).
    TO UPDATE PER RELEASE: edit this file only — add the shipped release to
    `completed`, adjust `declaredVersion`; done/current/next status is derived
@@ -6,7 +6,7 @@
    so the timeline auto-advances as versions ship. Every version is
    four-part x.y.z.w, sequential, no jumping. */
 window.SuiteRoadmapData = {
- "declaredVersion": "17.1.9.0",
+ "declaredVersion": "17.2.0.0",
  "sourceDoc": "HUGE-ROADMAP-2027.md",
  "updated": "1 January 2027",
  "phases": [
@@ -15,7 +15,7 @@ window.SuiteRoadmapData = {
    "title": "Project Aurora",
    "range": "17.1.4.0 → 17.1.9.0",
    "track": "Interface",
-   "intro": "Project Aurora is the next-generation interface: one design system across launcher, OrnOps, WeatherOps and Horizon XR. Done so far: 17.1.0.0 Aurora design system + estimated hatch countdown, 17.1.1.0 dynamic sidebars + iPhone install, 17.1.2.0 adaptive dashboards, 17.1.3.0 command palette, patches 17.1.3.1–17.1.3.8 (hatch logging, iPhone 12 support, iPhone haptics, Live Predictions, floating-toolbar fix, interactive roadmap, roadmap animations & tapping), 17.1.4.0 Dynamic widgets, 17.1.4.1 Battery Swap Plan, 17.1.5.0 Atmospheric effects, 17.1.5.1 Battery Swap Studio, 17.1.5.2 Blink Outdoor 2K+ exact-match Studio + sound effects, 17.1.5.3 Step back from the nest, 17.1.6.0 Display modes, patch 17.1.6.1 Next Hatch Predictor, 17.1.7.0 Fluid interactions, 17.1.8.0 Focus mode, and 17.1.9.0 Interface assurance closes Phase 2. Phase 3 opens next with 17.2.0.0 Individual Intelligence 3.0.0.0."
+   "intro": "Project Aurora is the next-generation interface: one design system across launcher, OrnOps, WeatherOps and Horizon XR. Done so far: 17.1.0.0 Aurora design system + estimated hatch countdown, 17.1.1.0 dynamic sidebars + iPhone install, 17.1.2.0 adaptive dashboards, 17.1.3.0 command palette, patches 17.1.3.1–17.1.3.8 (hatch logging, iPhone 12 support, iPhone haptics, Live Predictions, floating-toolbar fix, interactive roadmap, roadmap animations & tapping), 17.1.4.0 Dynamic widgets, 17.1.4.1 Battery Swap Plan, 17.1.5.0 Atmospheric effects, 17.1.5.1 Battery Swap Studio, 17.1.5.2 Blink Outdoor 2K+ exact-match Studio + sound effects, 17.1.5.3 Step back from the nest, 17.1.6.0 Display modes, patch 17.1.6.1 Next Hatch Predictor, 17.1.7.0 Fluid interactions, 17.1.8.0 Focus mode, and 17.1.9.0 Interface assurance closes Phase 2. Phase 3 is open: 17.2.0.0 Individual Intelligence 3.0.0.0 is the current release."
   },
   {
    "n": 3,
@@ -1720,6 +1720,10 @@ window.SuiteRoadmapData = {
   {
    "v": "17.1.9.0",
    "title": "Interface assurance"
+  },
+  {
+   "v": "17.2.0.0",
+   "title": "Individual Intelligence 3.0.0.0"
   }
  ],
  "hatch": {
