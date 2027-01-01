@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.6.1';
+  const CURRENT_VERSION = '17.1.7.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.7.0',date:'Jan 1, 2027',title:'Fluid interactions',items:[
+      'Motion upgrade, Henry: springy button press, smooth drawers, palette and dialogs, and cards that ease in as you scroll. Tap the Fluid pill or search Fluid interactions for Off / Soft / Full.',
+      'Reduced motion and eco mode keep everything still automatically, and every display mode works with it. A small frame check in the panel shows how smoothly your phone is animating.',
+      'Evening logs in the register (43 total): blackbirds everywhere with one scurrying from the bushes ~5:27 pm, nest empty 5:31, and Dusk back at the nest by 5:51 with chirping heard before she arrived. Chick still not confirmed out. Roadmap: next feature is 17.1.8.0 Focus mode.'
+    ]},
     {ver:'17.1.6.1',date:'Jan 1, 2027',title:'Next Hatch Predictor',items:[
       'New module, Henry: Next Hatch Predictor in OrnOps under Live Predictions (summary on the launcher, or search Next hatch predictor). Egg 1, Egg 2 and Egg 3 each get a most-likely hatch window with earliest and latest bounds and a confidence grade \u2014 clearly labelled Prediction, not an observation.',
       'Windows use laid 18/19/20 Dec, incubation from 20 Dec, the 1\u20133 Jan hatch window and today\u2019s facts: hatching seen 8:30 am, beak ~9:06, crack 9:12, chick not confirmed out at 5:18 pm. Egg 1 most likely Fri 1 Jan 2:30 pm \u2013 Sat 2 Jan 8:30 am, Egg 2 Sat 2 Jan 2:30 am \u2013 8:30 pm, Egg 3 Sat 2 Jan 2:30 pm \u2013 Sun 3 Jan 8:30 am (Melbourne). Which numbered egg is cracking is still unknown.',
