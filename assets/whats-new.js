@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.2.7.0';
+  const CURRENT_VERSION = '17.2.8.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.2.8.0',date:'Jan 1, 2027',title:"Seasonal Intelligence",items:[
+      "Seasonal Intelligence, Henry: 2026\u201327 baseline \u2014 first egg 18 Dec, clutch 3, hatch 1\u20133 Jan, fledge 13\u201317 Jan.",
+      "Phenology and second-brood tracking; one season is an anecdote until future seasons accumulate.",
+      "Searchable historical record browser, genuine records with provenance. Register 43. Next: 17.2.9.0 Wildlife assurance."
+    ]},
     {ver:'17.2.7.0',date:'Jan 1, 2027',title:"Acoustic Intelligence",items:[
       "Acoustic Intelligence, Henry: log calls by ear or import a clip (metadata only, audio stays on your device).",
       "Spectrogram with labelled time/frequency axes and a 2 kHz test tone; microphone asks permission and denial is handled gracefully.",
