@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps TESTER LAB v17.2.5.0 — Isolated Tester Environment, Inline Header Pill & Cursor Layer Setting */
+/* OrnOps x WeatherOps TESTER LAB v17.2.6.0 — Isolated Tester Environment, Inline Header Pill & Cursor Layer Setting */
 (function(){
   'use strict';
   const PREFIX = 'tester_';
@@ -401,7 +401,7 @@
     const d = new Date();
     return {
       app: 'OrnOps x WeatherOps Tester Lab',
-      version: '17.2.5.0',
+      version: '17.2.6.0',
       exportedAt: d.toISOString(),
       keyCount: Object.keys(data).length,
       keys: data
@@ -554,7 +554,7 @@
     pop.innerHTML =
       `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">` +
         `<div style="display:flex;align-items:center;gap:7px;">` +
-          `<strong style="color:#fde68a;font-size:12px;letter-spacing:.06em;text-transform:uppercase;">Tester Lab · v17.2.5.0</strong>` +
+          `<strong style="color:#fde68a;font-size:12px;letter-spacing:.06em;text-transform:uppercase;">Tester Lab · v17.2.6.0</strong>` +
           `<span style="padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.06em;border:1px solid ${on?'rgba(251,191,36,0.55)':'rgba(130,203,174,0.35)'};background:${on?'rgba(251,191,36,0.16)':'rgba(255,255,255,0.06)'};color:${on?'#fde68a':'#b9d8ce'};">${on?'ACTIVE':'NORMAL'}</span>` +
         `</div>` +
         `<button type="button" id="testerPopClose17007" aria-label="Close Tester Lab" style="background:transparent;border:none;color:#b9d8ce;font-size:16px;cursor:pointer;padding:0 4px;">×</button>` +
