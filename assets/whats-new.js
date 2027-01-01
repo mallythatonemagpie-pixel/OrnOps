@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.7.0';
+  const CURRENT_VERSION = '17.1.8.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.8.0',date:'Jan 1, 2027',title:'Focus mode',items:[
+      'Focus mode, Henry: one thing on screen, everything else quiet. Tap the Focus pill, search Focus mode, or press Shift+F. Esc always exits.',
+      'Three presets \u2014 Nest Focus for hatch watch (hatch, predictions, battery, observations), Sky Focus for radar and weather, Study Focus for notes and reference. Other cards tuck away, the toolbar collapses to Focus, and genuine alerts always stay visible.',
+      'Optional session timer (15 / 25 / 45 minutes) and a session note saved on this device. Scroll and your note are preserved when you exit. Chick still not confirmed out; register stays at 43. Roadmap: next feature is 17.1.9.0 Interface assurance.'
+    ]},
     {ver:'17.1.7.0',date:'Jan 1, 2027',title:'Fluid interactions',items:[
       'Motion upgrade, Henry: springy button press, smooth drawers, palette and dialogs, and cards that ease in as you scroll. Tap the Fluid pill or search Fluid interactions for Off / Soft / Full.',
       'Reduced motion and eco mode keep everything still automatically, and every display mode works with it. A small frame check in the panel shows how smoothly your phone is animating.',
