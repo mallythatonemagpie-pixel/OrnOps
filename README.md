@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.2.7.0 — Acoustic Intelligence
+
+1 January 2027, based on v17.2.6.3. Roadmap Phase 3. New additive assets/acoustic-intelligence.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Acoustic Intelligence, Henry: log calls by ear or import a clip (metadata only, audio stays on your device). Spectrogram with labelled time/frequency axes and a 2 kHz test tone; microphone asks permission and denial is handled gracefully. Dawn chorus first-song log. No cloud upload, no automatic species ID. Register 43. Next: 17.2.8.0 Seasonal Intelligence.
+
+---
+
 # OrnOps × WeatherOps v17.2.6.3 — Nest #1 Pair Profiles Ultra
 
 1 January 2027, based on v17.2.6.2. Roadmap Phase 3. New additive assets/pair-profiles-ultra.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Nest #1 Pair Profiles Ultra, Henry: animated Dusk/Kestrel and relationship map. Timelines auto-built from genuine register. Register 43, chick not confirmed out. Next 17.2.7.0 Acoustic Intelligence.

@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.6.3 — Command palette (additive, guarded)
+/* OrnOps x WeatherOps v17.2.7.0 — Command palette (additive, guarded)
    Ctrl/Cmd+K (or the visible Search button in the launcher, OrnOps and
    WeatherOps) opens a command palette: fuzzy search across the real
    navigation routes/tools/actions of the current app plus cross-app
@@ -31,7 +31,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteCommandPalette) return;
 
-  var VERSION = '17.2.6.3';
+  var VERSION = '17.2.7.0';
   var DYNAV_KEY = 'suitehub_dynav_v1';
   var MAX_RESULTS = 48;
 
@@ -508,6 +508,13 @@
           key: 'action:behaviour-laboratory', label: 'Behaviour Laboratory',
           group: 'Actions', hint: 'Behaviour Laboratory',
           activate: function () { try { return !!win.SuiteBehaviourLaboratory.openPanel(); } catch (e) { return false; } }
+        });
+      }
+      if (APP !== 'vr' && win.SuiteAcousticIntelligence && win.SuiteAcousticIntelligence.openPanel) {
+        items.push({
+          key: 'action:acoustic-intelligence', label: "Acoustic Intelligence",
+          group: 'Actions', hint: "Acoustic Intelligence",
+          activate: function () { try { return !!win.SuiteAcousticIntelligence.openPanel(); } catch (e) { return false; } }
         });
       }
       if (APP !== 'vr' && win.SuiteEggStudioUltra && win.SuiteEggStudioUltra.openPanel) {
