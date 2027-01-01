@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.5.2 — Battery Swap Plan (additive, guarded)
+/* OrnOps x WeatherOps v17.1.5.3 — Battery Swap Plan (additive, guarded)
    Henry: "Introduce a batteries swapping plan". Nest camera sits ABOVE the
    staghorn nest, so a swap means reaching over a hatching chick: this panel
    is the plan — readiness checklist, go/no-go helper, committed timer
@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (window.SuiteBatterySwap) return;
-  var VERSION = '17.1.5.2';
+  var VERSION = '17.1.5.3';
   var KEY = 'suitehub_battery_swap_v1';
   var TARGET_S = 60, ABORT_S = 120;
 
@@ -18,7 +18,7 @@
     { id: 'practised', label: 'Practised the Blink Outdoor 2K+ swap on the ground first (slide off mount, notch, snap-click)' },
     { id: 'chick-out', label: 'Chick fully out and dry — NOT mid-hatch' },
     { id: 'gone', label: 'Watched 2–3 minutes: Dusk properly gone, not on a nearby branch' },
-    { id: 'quiet', label: 'Quiet approach planned, no touching the fern or nest' },
+    { id: 'quiet', label: 'Quiet approach planned: slide camera off mount above nest, step back away from nest to swap, no touching fern' },
     { id: 'abort', label: 'Abort plan clear: if she returns or alarms, walk away at once' }
   ];
 
@@ -205,12 +205,13 @@
       '<li>Dusk returns or alarms: stop immediately, leave, try next recess.</li>' +
       '<li>Blink Outdoor 2K+: TWO AA 1.5V lithium cells only (L91 recommended), never rechargeables.</li>' +
       '<li>Snap the back cover firmly until it clicks — that click is the weather seal.</li>' +
+      '<li>Camera comes off the mount above the nest: step back away from the nest to swap, never fumble over the nest, remount at the same angle.</li>' +
       '<li>Goal: she returns to a nest that looks like nobody was ever there.</li></ul></section>';
     h += '</div>';
     return h;
   }
 
-  /* ---- Battery Swap Studio (v17.1.5.2) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
+  /* ---- Battery Swap Studio (v17.1.5.3) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
      Pure CSS 3D + inline SVG, no libraries, offline-safe. The camera and
      Henry's camera confirmed Blink Outdoor 2K+: TWO AA 1.5V lithium (L91), slide off ball-joint mount, flat tool in back-cover notch, snap-click weather seal. */
   var STEPS = [
@@ -218,13 +219,13 @@
       caption: 'Step 1 — Watch 2–3 minutes. Dusk properly gone, not on a nearby branch. Chick fully out and dry — never mid-hatch. Fresh pair of AA lithium L91 cells and flat opening tool in hand.',
       scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1, offMount: 0, tool: 0, app: false } },
     { id: 'slide-off', chip: '2 Slide off mount', check: 'quiet',
-      caption: 'Step 2 — Approach quietly, no touching the fern. Slide the Blink Outdoor 2K+ off its ball-joint mount. Committed timer starts: target under 60 seconds.',
+      caption: 'Step 2 — Approach quietly, no touching the fern. Carefully slide the Blink Outdoor 2K+ off its ball-joint mount above the nest, then step back away from the nest to swap batteries — never fumble over the nest. Committed timer starts: target under 60 seconds.',
       scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1.07, offMount: 1, tool: 0, app: false } },
     { id: 'notch', chip: '3 Tool in notch', check: 'practised',
-      caption: 'Step 3 — Flat opening tool into the notch at the bottom of the back cover. Gently pry and twist until the cover pops off. No forcing, no sharp edges.',
+      caption: 'Step 3 — Stepped back away from the nest: flat opening tool into the notch at the bottom of the back cover. Gently pry and twist until the cover pops off. No forcing, no sharp edges.',
       scene: { door: 1, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1.07, offMount: 1, tool: 1, app: false } },
     { id: 'old-out', chip: '4 Old pair out', check: 'practised',
-      caption: 'Step 4 — Note the +/− polarity marks, then lift the old pair of AA cells out. Pocket them, nothing dropped into the fern.',
+      caption: 'Step 4 — Still stepped back: note the +/− polarity marks, then lift the old pair of AA cells out. Pocket them, nothing dropped into the fern.',
       scene: { door: 1, oldOut: 1, newIn: 0, led: false, alarm: false, zoom: 1.07, offMount: 1, tool: 0, app: false } },
     { id: 'new-in', chip: '5 New pair in +/−', check: 'batteries',
       caption: 'Step 5 — Fresh pair in: 2× AA 1.5V lithium (Energizer Ultimate Lithium L91), NOT rechargeable. Match + to + and − to −, both cells seated flat.',
@@ -233,7 +234,7 @@
       caption: 'Step 6 — Back cover on and pressed firmly until it clicks. That snap-click is the weather seal — no click, no seal.',
       scene: { door: 0, oldOut: 1, newIn: 1, led: true, alarm: false, zoom: 1.07, offMount: 1, tool: 0, app: false } },
     { id: 'remount', chip: '7 Slide back on', check: 'quiet',
-      caption: 'Step 7 — Slide the camera back onto the ball-joint mount until seated, aim unchanged at the nest.',
+      caption: 'Step 7 — Step in once, slide the camera back onto the ball-joint mount above the nest until seated, remounted at the same angle as before.',
       scene: { door: 0, oldOut: 1, newIn: 1, led: true, alarm: false, zoom: 1.03, offMount: 0, tool: 0, app: false } },
     { id: 'app-check', chip: '8 Blink app check', check: 'abort',
       caption: 'Step 8 — Walk away quietly, then check the Blink app: camera back online within about 30 seconds to 1 minute.',
@@ -259,7 +260,7 @@
     practice: { active: false, idx: 0, startedAt: 0, drillAt: -1, drill: false, msg: '' }
   };
 
-  /* ---- Studio sound effects (v17.1.5.2, Henry: "That'll make me a bit
+  /* ---- Studio sound effects (v17.1.5.3, Henry: "That'll make me a bit
      more happier") — WebAudio synthesized, no files, offline. Default on,
      toggle persisted; only ever starts after a user tap (autoplay policy /
      iPhone Safari unlock). Respects shared volume/mute, eco, quiet hours,

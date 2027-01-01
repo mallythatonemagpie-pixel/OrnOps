@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.1.5.3 — Step back from the nest (Phase 2, Project Aurora)
+
+Private patch · 1 January 2027. Based on v17.1.5.2 (Blink Outdoor 2K+ exact-match Studio + sound effects, preserved). Henry's mounting note: the camera is mounted above the nest and must come off its mount. Studio steps, checklist and safety rules now say it plainly: slide the Blink Outdoor 2K+ off the ball-joint mount above the nest carefully, step back away from the nest to swap the batteries (never fumble over the nest), then remount at the same angle as before. Henry's genuine 1 Jan 2027 13:59 observation (blackbird heard, which bird not identified, chick still not confirmed out) seeded idempotently as `obs-20270101-1359-blackbird-heard` — register 23 → 24. Roadmap data: `declaredVersion` 17.1.5.3, completed entry added, hatch track gains 13:59; next feature remains 17.1.6.0 Display modes. Version markers aligned v17.1.5.3 everywhere declared (history preserved); What's New prepended. No aviation features.
+
+---
+
 # OrnOps × WeatherOps v17.1.5.2 — Blink Outdoor 2K+ exact-match Battery Swap Studio (Phase 2, Project Aurora)
 
 Private patch · 1 January 2027. Based on v17.1.5.1 (Battery Swap Studio, preserved). Henry confirmed the nest camera: "Link 2K plus… Outdoor 2K" — Blink Outdoor 2K+. Verified specs (Blink: how to replace Blink Outdoor camera batteries): TWO AA 1.5V lithium metal non-rechargeable cells (Energizer Ultimate Lithium L91 recommended) — not four cells, not rechargeable.
