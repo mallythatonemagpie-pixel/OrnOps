@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.6.0 — Battery Swap Plan (additive, guarded)
+/* OrnOps x WeatherOps v17.1.6.1 — Battery Swap Plan (additive, guarded)
    Henry: "Introduce a batteries swapping plan". Nest camera sits ABOVE the
    staghorn nest, so a swap means reaching over a hatching chick: this panel
    is the plan — readiness checklist, go/no-go helper, committed timer
@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (window.SuiteBatterySwap) return;
-  var VERSION = '17.1.6.0';
+  var VERSION = '17.1.6.1';
   var KEY = 'suitehub_battery_swap_v1';
   var TARGET_S = 60, ABORT_S = 120;
 
@@ -30,10 +30,15 @@
       goneSince: null,              /* epoch ms when Henry taps "Dusk left" */
       recesses: [
         { left: '2027-01-01T10:30', back: '2027-01-01T10:40', approx: true,
-          note: 'Henry: left around 10:30ish, back nearing 10:40 (photo). About a 10-minute recess.' }
+          note: 'Henry: left around 10:30ish, back nearing 10:40 (photo). About a 10-minute recess.' },
+        { left: '2027-01-01T15:28', back: '2027-01-01T15:45', approx: true,
+          note: 'Henry: Dusk away by about 15:28, camera batteries swapped about 15:34, Dusk back about 15:45 and resettled.' },
+        { left: '2027-01-01T16:54', back: '2027-01-01T17:00', approx: true,
+          note: 'Henry: blind opened about 16:54, Dusk flew off; back in nest at 17:00.' }
       ],
       batteryLog: [
-        { date: '2026-12-28', note: 'Henry replaced the nest camera battery (morning, incubation day 8).' }
+        { date: '2026-12-28', note: 'Henry replaced the nest camera battery (morning, incubation day 8).' },
+        { date: '2027-01-01', note: 'Henry swapped the Blink Outdoor 2K+ batteries about 15:34 during a Dusk recess; camera back online, Dusk back about 15:45. Chick not confirmed out.' }
       ],
       swaps: [], practiceBest: null, practiceRuns: 0
     };
@@ -47,6 +52,16 @@
       s.checks = (s.checks && typeof s.checks === 'object') ? s.checks : {};
       if (!Array.isArray(s.recesses) || !s.recesses.length) s.recesses = d.recesses;
       if (!Array.isArray(s.batteryLog) || !s.batteryLog.length) s.batteryLog = d.batteryLog;
+      /* v17.1.6.1: merge genuine 1 Jan swap/recess facts into existing
+         state once (insert-only-missing, Henry's own entries untouched). */
+      d.batteryLog.forEach(function (b) {
+        if (!s.batteryLog.some(function (x) { return x && x.date === b.date && x.note === b.note; }))
+          s.batteryLog.push(b);
+      });
+      d.recesses.forEach(function (r) {
+        if (!s.recesses.some(function (x) { return x && x.left === r.left; }))
+          s.recesses.push(r);
+      });
       if (!Array.isArray(s.swaps)) s.swaps = [];
       if (typeof s.practiceBest !== 'number') s.practiceBest = null;
       if (typeof s.practiceRuns !== 'number') s.practiceRuns = 0;
@@ -114,6 +129,7 @@
   }
 
   var state = load();
+  save(state); /* persist seed/merge (v17.1.6.1 swap log) even before first tap */
   var timer = { running: false, startedAt: 0, raf: 0, interval: 0, fired: {} };
 
   function checksDone() { return CHECKS.filter(function (c) { return !!state.checks[c.id]; }).length; }
@@ -211,7 +227,7 @@
     return h;
   }
 
-  /* ---- Battery Swap Studio (v17.1.6.0) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
+  /* ---- Battery Swap Studio (v17.1.6.1) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
      Pure CSS 3D + inline SVG, no libraries, offline-safe. The camera and
      Henry's camera confirmed Blink Outdoor 2K+: TWO AA 1.5V lithium (L91), slide off ball-joint mount, flat tool in back-cover notch, snap-click weather seal. */
   var STEPS = [
@@ -260,7 +276,7 @@
     practice: { active: false, idx: 0, startedAt: 0, drillAt: -1, drill: false, msg: '' }
   };
 
-  /* ---- Studio sound effects (v17.1.6.0, Henry: "That'll make me a bit
+  /* ---- Studio sound effects (v17.1.6.1, Henry: "That'll make me a bit
      more happier") — WebAudio synthesized, no files, offline. Default on,
      toggle persisted; only ever starts after a user tap (autoplay policy /
      iPhone Safari unlock). Respects shared volume/mute, eco, quiet hours,

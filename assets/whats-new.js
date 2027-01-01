@@ -1,10 +1,16 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.6.0';
+  const CURRENT_VERSION = '17.1.6.1';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.6.1',date:'Jan 1, 2027',title:'Next Hatch Predictor',items:[
+      'New module, Henry: Next Hatch Predictor in OrnOps under Live Predictions (summary on the launcher, or search Next hatch predictor). Egg 1, Egg 2 and Egg 3 each get a most-likely hatch window with earliest and latest bounds and a confidence grade \u2014 clearly labelled Prediction, not an observation.',
+      'Windows use laid 18/19/20 Dec, incubation from 20 Dec, the 1\u20133 Jan hatch window and today\u2019s facts: hatching seen 8:30 am, beak ~9:06, crack 9:12, chick not confirmed out at 5:18 pm. Egg 1 most likely Fri 1 Jan 2:30 pm \u2013 Sat 2 Jan 8:30 am, Egg 2 Sat 2 Jan 2:30 am \u2013 8:30 pm, Egg 3 Sat 2 Jan 2:30 pm \u2013 Sun 3 Jan 8:30 am (Melbourne). Which numbered egg is cracking is still unknown.',
+      'Tap signs per egg \u2014 pip seen, crack, chick out, shell removed \u2014 and the windows recalculate; taps are remembered on this device and never written into the observation register. Signs that confirm a hatch and the reasoning are on the card.',
+      'Afternoon logs in the register (40 total): tentative egg-roll ~3:13 pm, itching and a feather at 3:17, blackbird from the backyard tree 3:23, camera online with Dusk away ~3:35, no Dusk 3:43, Dusk back ~3:45, in nest 4:27, Kestrel and kookaburra heard 4:30, blind scare ~4:54, back 5:00, no Dusk 5:18. Battery log records the ~3:34 pm Blink swap. Chick still not confirmed out. Roadmap: next feature is 17.1.7.0 Fluid interactions.'
+    ]},
     {ver:'17.1.6.0',date:'Jan 1, 2027',title:'Display modes',items:[
       'Four display modes suite-wide, Henry: Midnight, Aurora, Daylight and true-black OLED. Tap the Display pill in the floating toolbar or use the command palette (Display mode).',
       'Optional Auto by Melbourne time: Daylight 7am\u20136pm, Aurora 6\u201310pm, Midnight 10pm\u20135am, OLED 5\u20137am for pre-dawn nest checks. Per-app override if you want one app different. Atmospheric effects adapt to each mode; eco and reduced motion respected.',
