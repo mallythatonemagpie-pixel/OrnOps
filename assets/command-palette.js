@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.2.0 — Command palette (additive, guarded)
+/* OrnOps x WeatherOps v17.2.3.0 — Command palette (additive, guarded)
    Ctrl/Cmd+K (or the visible Search button in the launcher, OrnOps and
    WeatherOps) opens a command palette: fuzzy search across the real
    navigation routes/tools/actions of the current app plus cross-app
@@ -31,7 +31,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteCommandPalette) return;
 
-  var VERSION = '17.2.2.0';
+  var VERSION = '17.2.3.0';
   var DYNAV_KEY = 'suitehub_dynav_v1';
   var MAX_RESULTS = 48;
 
@@ -485,6 +485,17 @@
           keywords: 'incubation intelligence dusk kestrel eggs hatch incubation',
           section: 'Actions',
           activate: function () { try { return !!win.SuiteIncubation.openPanel(); } catch (e) { return false; } }
+        });
+      }
+    } catch (e) {}
+    try {
+      if (APP !== 'vr' && win.SuiteHatchWatch && win.SuiteHatchWatch.openPanel) {
+        entries.push({
+          key: 'action:hatch-watch', label: 'Hatch Watch',
+          group: 'Actions', hint: 'Hatch Watch',
+          keywords: 'hatch watch dusk kestrel eggs hatch incubation',
+          section: 'Actions',
+          activate: function () { try { return !!win.SuiteHatchWatch.openPanel(); } catch (e) { return false; } }
         });
       }
     } catch (e) {}

@@ -1,3 +1,8 @@
+# OrnOps × WeatherOps v17.2.3.0 — Hatch Watch
+
+1 January 2027, based on v17.2.2.0. Roadmap Phase 3. New additive assets/hatch-watch.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Estimated hatch window generalised per clutch (estimate labelling), evidence timeline from genuine records, Egg 1/2/3 cards with unknown assignments, Henry hatch notes persisted suitehub_hatch_watch_v1. Register 43, chick not confirmed out. Next 17.2.4.0 Brood Intelligence.
+---
+
 # OrnOps × WeatherOps v17.2.2.0 — Incubation Intelligence
 
 1 January 2027, based on v17.2.1.2. Roadmap Phase 3. New additive assets/incubation-intelligence.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Attendance sessions/recess stats (n=, median/range/mean) and egg-rolling/night counts from genuine register only, uncertain gaps never interpolated, retrospective 20 Dec–1 Jan. Register 43, chick not confirmed out. Next 17.2.3.0 Hatch Watch.
