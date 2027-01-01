@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.2.1.2';
+  const CURRENT_VERSION = '17.2.2.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.2.2.0',date:'Jan 1, 2027',title:'Incubation Intelligence',items:[
+      'Incubation Intelligence, Henry: attendance sessions, recess lengths and egg-rolling from your genuine register, every stat labelled n=.',
+      'Uncertain intervals stay uncertain — gaps shown as gaps, never fake precision. Retrospective 20 Dec–1 Jan included.',
+      'Register stays at 43, chick not confirmed out. Next: 17.2.3.0 Hatch Watch.'
+    ]},
     {ver:'17.2.1.2',date:'Jan 1, 2027',title:'Deck, nest below + Dusk on abort',items:[
       'Battery Swap Studio scene, Henry: back deck now under the nest, nest clearly below the Blink camera at every angle.',
       'When abort triggers, Dusk flies into view labelled “Dusk returns!” — walk away, next recess.',
