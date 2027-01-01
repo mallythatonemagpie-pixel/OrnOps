@@ -1,10 +1,16 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.5.1';
+  const CURRENT_VERSION = '17.1.5.2';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.5.2',date:'Jan 1, 2027',title:'Blink Outdoor 2K+ exact-match Studio',items:[
+      'Your exact camera now, Henry: the Battery Swap Studio matches your Blink Outdoor 2K+. Two AA 1.5V lithium cells only (Energizer Ultimate Lithium L91 recommended), NOT four and NOT rechargeable. The generic illustration label is gone.',
+      'Exact procedure in the 3D rehearsal and practice mode: watch 2\u20133 minutes, slide the camera off its ball-joint mount, flat opening tool into the notch at the bottom of the back cover and gently pry/twist it off, note +/\u2212 polarity, old pair out, fresh L91 pair in matching +/\u2212 and seated flat, back cover snapped firmly until it clicks (that click is the weather seal), slide back onto the mount, walk away and check the Blink app \u2014 online within about 30 seconds to 1 minute.',
+      'Sound effects too, as Henry asked mid-build: synthesized in the browser, no files \u2014 slide-off whoosh, opening-tool pop, snap-click, battery clunks, polarity chime, app beep, success fanfare, gentle abort ticking and timer ticks. Toggle in the Studio, respects mute, volume, eco and quiet hours.',
+      'Checklist, go/no-go (still NO-GO mid-hatch), 60s/120s committed timer, recess tracker, battery log, practice grades and the random Dusk-returns abort drill all unchanged. Roadmap: next feature is still 17.1.6.0 Display modes.'
+    ]},
     {ver:'17.1.5.1',date:'Jan 1, 2027',title:'Battery Swap Studio',items:[
       'Battery Swap Studio, as Henry asked \u2014 the plan grew a full 3D rehearsal stage in OrnOps. Drag (or arrow-key) to rotate the nest camera above the staghorn nest, hit Exploded view or scrub the slider and the battery door swings open, old AA-style cells slide out and new ones slide in with +/\u2212 polarity glow, door closes, LED blinks. It is labelled an illustration: generic cells, not your exact camera model.',
       'Animated rehearsal: Play walks the whole swap step by step \u2014 watch 2\u20133 minutes, approach quietly, open, old out, new in, close + LED, walk away \u2014 synced to the readiness checklist, with tap-any-step chips, a scrub bar, pause, and the abort path (Dusk returns / 120 seconds) as its own flashing step. Reduced-motion and eco mode get still frames with captions.',
