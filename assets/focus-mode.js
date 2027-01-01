@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.8.0 — Focus mode (Phase 2 Aurora)
+/* OrnOps x WeatherOps v17.1.9.0 — Focus mode (Phase 2 Aurora)
    Nest / Sky / Study presets hide distractions (kept cards by keyword,
    genuine alerts always visible), optional session timer + session note,
    persisted suitehub_focus_v1. Esc exits; Shift+F toggles. Scroll, route
@@ -6,7 +6,7 @@
 (function(){
 'use strict';
 if(typeof window!=='undefined'&&window.SuiteFocus)return;
-var VERSION='17.1.8.0',KEY='suitehub_focus_v1';
+var VERSION='17.1.9.0',KEY='suitehub_focus_v1';
 var PRESETS=['nest','sky','study'];
 var LABELS={nest:'Nest Focus',sky:'Sky Focus',study:'Study Focus'};
 var KEEP={

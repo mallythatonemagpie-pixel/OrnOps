@@ -1,0 +1,21 @@
+/* OrnOps x WeatherOps v17.1.9.0 — Interface assurance (additive, guarded)
+   Suite-wide focus ring, overflow guard, reduced-motion stillness,
+   diagnostics pill/panel. Display modes respected. */
+html,body{overflow-x:clip}
+:focus-visible{outline:2px solid #34d399!important;outline-offset:2px}
+html[data-display-mode="daylight"] :focus-visible{outline-color:#047857!important}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.assurance-toggle{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(148,233,199,.35);background:rgba(10,22,20,.82);color:#d7f5e6;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+html[data-display-mode="daylight"] .assurance-toggle{background:rgba(255,255,255,.92);color:#10231a;border-color:rgba(16,80,55,.45)}
+.assurance-panel{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--suite-ft-bottom,14px) + 56px);z-index:4904;width:min(360px,calc(100vw - 28px));max-height:min(72dvh,640px);overflow:auto;box-sizing:border-box;padding:14px;border-radius:16px;color:#e6f6ee;background:rgba(8,20,18,.97);border:1px solid rgba(148,233,199,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-display-mode="daylight"] .assurance-panel{background:#fff;color:#10231a}
+.assurance-panel h2{margin:0 0 4px;font-size:15px}.assurance-panel p{margin:0 0 10px;opacity:.88;font-size:12.5px}
+.assurance-summary{font-weight:700}
+.assurance-row{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid rgba(148,233,199,.16)}
+.assurance-row>span{flex:0 0 22px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;background:rgba(52,211,153,.25)}
+.assurance-row.warn>span{background:rgba(251,191,36,.3)}
+.assurance-row strong{display:block;font-size:13px}.assurance-row small{display:block;opacity:.82;font-size:12px}
+.assurance-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.assurance-actions button{min-height:44px;border-radius:10px;cursor:pointer;border:1px solid rgba(148,233,199,.35);background:rgba(127,127,127,.12);color:inherit;font:600 13px system-ui,sans-serif;padding:0 12px}
+.assurance-note{margin-top:10px!important}
