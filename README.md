@@ -1,3 +1,8 @@
+# OrnOps × WeatherOps v17.2.2.0 — Incubation Intelligence
+
+1 January 2027, based on v17.2.1.2. Roadmap Phase 3. New additive assets/incubation-intelligence.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Attendance sessions/recess stats (n=, median/range/mean) and egg-rolling/night counts from genuine register only, uncertain gaps never interpolated, retrospective 20 Dec–1 Jan. Register 43, chick not confirmed out. Next 17.2.3.0 Hatch Watch.
+---
+
 # OrnOps × WeatherOps v17.2.1.2 — Deck, nest below + Dusk on abort
 
 Patch · 1 January 2027. Based on v17.2.1.1 (live verified). Henry 21:02: "have the nest below and add dusk around in view when it says abort" + deck in scene.
