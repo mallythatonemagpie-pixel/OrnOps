@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script id="v170029-error-log">/* v17.1.9.0 Tester Lab 2.0: early error capture (capped ring buffer, this tab session only). */
+<!doctype html><html lang="en"><head><script id="v170029-error-log">/* v17.2.0.0 Tester Lab 2.0: early error capture (capped ring buffer, this tab session only). */
 (function(){'use strict';try{if(window.__suiteErr29)return;var KEY='suitehub_errlog29_v1',CAP=30,list=[];
 try{var raw=sessionStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(Array.isArray(p))list=p.slice(-CAP);}}catch(e){}
 var store={list:list,cap:CAP,key:KEY};store.push=function(entry){try{list.push(entry);while(list.length>CAP)list.shift();
@@ -12,16 +12,16 @@ window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;
 store.push({t:new Date().toISOString(),kind:'rejection',msg:String((r&&r.message)||r||'Unhandled rejection').slice(0,300),src:''});});
 }catch(e){}})();
 </script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#07131e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Horizon XR"><link rel="apple-touch-icon" sizes="180x180" href="../ornops/apple-touch-icon.png"><title>Horizon XR · OrnOps × WeatherOps · v17.1.9.0 · Atmospheric effects</title><style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#07131e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Horizon XR"><link rel="apple-touch-icon" sizes="180x180" href="../ornops/apple-touch-icon.png"><title>Horizon XR · OrnOps × WeatherOps · v17.2.0.0 · Atmospheric effects</title><style>
 *{box-sizing:border-box}body{margin:0;background:#07131e;color:#e5f5f3;font:16px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(18px,4vw,48px)}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:#83dfd0}h1{font-size:clamp(36px,7vw,70px);margin:24px 0 4px;letter-spacing:-.06em}p{color:#a6bfc7;line-height:1.55}#preview{width:100%;height:auto;aspect-ratio:16/9;border:1px solid #355a69;border-radius:16px;background:#13232c;display:block}button{font:inherit;font-weight:700;background:#7de1c9;color:#07231f;border:0;border-radius:10px;padding:14px 22px;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}.secondary{background:#17343d;color:#c9edeb}#status{min-height:1.5em;color:#b9dfda}small{color:#a8b9c3}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 </style>
-<style id="v16091-vr-safearea">html,body{min-height:100vh;min-height:100dvh;overflow-x:clip}main{padding-top:max(18px,env(safe-area-inset-top));padding-right:max(18px,env(safe-area-inset-right));padding-bottom:max(24px,env(safe-area-inset-bottom));padding-left:max(18px,env(safe-area-inset-left))}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}</style><link rel="stylesheet" href="../assets/horizon.css?v=17.1.9.0">
-<link rel="stylesheet" href="../assets/nav2.css?v=17.1.9.0">
-<link rel="stylesheet" href="../assets/tactile.css?v=17.1.9.0">
-<link rel="stylesheet" href="../assets/tester-lab.css?v=17.1.9.0">
-<link rel="stylesheet" href="../assets/aurora.css?v=17.1.9.0"><link rel="stylesheet" href="../assets/adaptive-dash.css?v=17.1.9.0"><link rel="stylesheet" href="../assets/command-palette.css?v=17.1.9.0"><link rel="stylesheet" href="../assets/iphone12.css?v=17.1.9.0"><link rel="stylesheet" href="../assets/floating-toolbar.css?v=17.1.9.0">
-<link rel="stylesheet" href="../assets/dynamic-widgets.css?v=17.1.9.0">
-<link rel="icon" type="image/svg+xml" href="../ornops/icon.svg"></head><body><main><nav><a href="../index.html">Suite home</a><a href="../ornops/index.html">OrnOps</a><a href="../weatherops/index.html">WeatherOps</a></nav><h1>Horizon XR</h1><p>Immersive weather &amp; wildlife operations centre · Suite v17.1.9.0 · Command palette</p><canvas id="preview" width="1000" height="562" aria-label="Preview of the VR operations centre"></canvas><div class="row"><button id="enter" disabled>Enter immersive VR</button><button id="scene" class="secondary">Change simulation</button><button id="refresh" class="secondary">Refresh data</button><button id="pause17019" class="secondary" aria-pressed="false">Pause scenery</button><button id="fx1609" class="secondary">Toggle particles</button><button id="quality1609" class="secondary">Cycle graphics quality</button></div><p id="status" role="status">Checking WebXR and graphics support…</p><p>Use your Quest controllers to point and select; hand tracking is requested when supported. Look around to explore all four stations, atmospheric terrain, forest and floating particles. Quality and effect controls are available in the central station. The room is stationary with natural headset tracking, and animated scenery can be paused from the control station. Exit using the in-room control or headset system menu.</p><small>Weather data: Open-Meteo regional model, not official warnings. Atmospheric scenes are conceptual simulations, not live radar or observations. Notebook summaries are read-only and stay in this browser. No camera or location permission is requested.</small>
+<style id="v16091-vr-safearea">html,body{min-height:100vh;min-height:100dvh;overflow-x:clip}main{padding-top:max(18px,env(safe-area-inset-top));padding-right:max(18px,env(safe-area-inset-right));padding-bottom:max(24px,env(safe-area-inset-bottom));padding-left:max(18px,env(safe-area-inset-left))}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}</style><link rel="stylesheet" href="../assets/horizon.css?v=17.2.0.0">
+<link rel="stylesheet" href="../assets/nav2.css?v=17.2.0.0">
+<link rel="stylesheet" href="../assets/tactile.css?v=17.2.0.0">
+<link rel="stylesheet" href="../assets/tester-lab.css?v=17.2.0.0">
+<link rel="stylesheet" href="../assets/aurora.css?v=17.2.0.0"><link rel="stylesheet" href="../assets/adaptive-dash.css?v=17.2.0.0"><link rel="stylesheet" href="../assets/command-palette.css?v=17.2.0.0"><link rel="stylesheet" href="../assets/iphone12.css?v=17.2.0.0"><link rel="stylesheet" href="../assets/floating-toolbar.css?v=17.2.0.0">
+<link rel="stylesheet" href="../assets/dynamic-widgets.css?v=17.2.0.0">
+<link rel="icon" type="image/svg+xml" href="../ornops/icon.svg"></head><body><main><nav><a href="../index.html">Suite home</a><a href="../ornops/index.html">OrnOps</a><a href="../weatherops/index.html">WeatherOps</a></nav><h1>Horizon XR</h1><p>Immersive weather &amp; wildlife operations centre · Suite v17.2.0.0 · Command palette</p><canvas id="preview" width="1000" height="562" aria-label="Preview of the VR operations centre"></canvas><div class="row"><button id="enter" disabled>Enter immersive VR</button><button id="scene" class="secondary">Change simulation</button><button id="refresh" class="secondary">Refresh data</button><button id="pause17019" class="secondary" aria-pressed="false">Pause scenery</button><button id="fx1609" class="secondary">Toggle particles</button><button id="quality1609" class="secondary">Cycle graphics quality</button></div><p id="status" role="status">Checking WebXR and graphics support…</p><p>Use your Quest controllers to point and select; hand tracking is requested when supported. Look around to explore all four stations, atmospheric terrain, forest and floating particles. Quality and effect controls are available in the central station. The room is stationary with natural headset tracking, and animated scenery can be paused from the control station. Exit using the in-room control or headset system menu.</p><small>Weather data: Open-Meteo regional model, not official warnings. Atmospheric scenes are conceptual simulations, not live radar or observations. Notebook summaries are read-only and stay in this browser. No camera or location permission is requested.</small>
 <style id="v1610-vr-hud-css">
 .vr161-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
 .vr161-card{background:rgba(10,24,30,.78);border:1px solid rgba(125,225,201,.24);border-radius:16px;padding:14px 16px;backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04)}
@@ -76,7 +76,7 @@ store.push({t:new Date().toISOString(),kind:'rejection',msg:String((r&&r.message
 <section class="vr161-card" id="vrAudio1610" aria-label="Spatial Audio Controls">
   <div class="vr161-audio-head">
     <div>
-      <div class="vr161-lbl" style="margin:0">Spatial Audio Engine · v17.1.9.0</div>
+      <div class="vr161-lbl" style="margin:0">Spatial Audio Engine · v17.2.0.0</div>
       <div class="vr161-sub" id="vr161AudioStatus" style="margin-top:2px">OFF (no autoplay) · Pure procedural Web Audio</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -89,7 +89,7 @@ store.push({t:new Date().toISOString(),kind:'rejection',msg:String((r&&r.message
   <div class="vr161-sl-row"><span>Crickets</span><input type="range" min="0" max="1" step="0.05" value="0.15" data-sa="crickets"><span id="saVal-crickets">15%</span></div>
   <div class="vr161-sl-row"><span>Dawn Chime</span><input type="range" min="0" max="1" step="0.05" value="0" data-sa="dawn"><span id="saVal-dawn">0%</span></div>
 </section>
-<script src="spatial-audio.js?v=17.1.9.0"></script>
+<script src="spatial-audio.js?v=17.2.0.0"></script>
 <script id="v1610-vr-hud-js">
 (function(){
   'use strict';
@@ -231,7 +231,7 @@ body.sky-night{background:linear-gradient(180deg,#040911 0%,#07131e 55%,#050b10 
   </div>
   <div class="vr162-info" id="vr162StationCard"></div>
 </section>
-<script src="../assets/env-intel.js?v=17.1.9.0"></script>
+<script src="../assets/env-intel.js?v=17.2.0.0"></script>
 <script id="v1620-vr-obs-js">
 (function(){
   'use strict';
@@ -302,16 +302,16 @@ body.sky-night{background:linear-gradient(180deg,#040911 0%,#07131e 55%,#050b10 
 })();
 </script>
 
-</main><script src="xr.js?v=17.1.9.0"></script><script src="../assets/perf.js?v=17.1.9.0"></script><script src="../assets/motion.js?v=17.1.9.0"></script>
-<script src="../assets/high-refresh.js?v=17.1.9.0"></script>
-<script src="../assets/tester-env.js?v=17.1.9.0"></script>
-<script src="../assets/nav2.js?v=17.1.9.0"></script>
-<script src="../assets/pwa2.js?v=17.1.9.0"></script>
-<script src="../assets/tactile.js?v=17.1.9.0"></script>
-<script src="../assets/tester-lab.js?v=17.1.9.0"></script>
-<script src="../assets/aurora.js?v=17.1.9.0"></script>
-<script src="../assets/dynamic-nav.js?v=17.1.9.0"></script>
-<script src="../assets/adaptive-dash.js?v=17.1.9.0"></script>
-<script src="../assets/command-palette.js?v=17.1.9.0"></script><script src="../assets/img-guard.js?v=17.1.9.0"></script>
-<script src="../assets/floating-toolbar.js?v=17.1.9.0"></script>
-<script src="../assets/dynamic-widgets.js?v=17.1.9.0"></script></body></html>
+</main><script src="xr.js?v=17.2.0.0"></script><script src="../assets/perf.js?v=17.2.0.0"></script><script src="../assets/motion.js?v=17.2.0.0"></script>
+<script src="../assets/high-refresh.js?v=17.2.0.0"></script>
+<script src="../assets/tester-env.js?v=17.2.0.0"></script>
+<script src="../assets/nav2.js?v=17.2.0.0"></script>
+<script src="../assets/pwa2.js?v=17.2.0.0"></script>
+<script src="../assets/tactile.js?v=17.2.0.0"></script>
+<script src="../assets/tester-lab.js?v=17.2.0.0"></script>
+<script src="../assets/aurora.js?v=17.2.0.0"></script>
+<script src="../assets/dynamic-nav.js?v=17.2.0.0"></script>
+<script src="../assets/adaptive-dash.js?v=17.2.0.0"></script>
+<script src="../assets/command-palette.js?v=17.2.0.0"></script><script src="../assets/img-guard.js?v=17.2.0.0"></script>
+<script src="../assets/floating-toolbar.js?v=17.2.0.0"></script>
+<script src="../assets/dynamic-widgets.js?v=17.2.0.0"></script></body></html>
