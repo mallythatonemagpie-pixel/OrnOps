@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.2.4.0';
+  const CURRENT_VERSION = '17.2.5.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.2.5.0',date:'Jan 1, 2027',title:'Feeding Analytics',items:[
+      'Feeding Analytics, Henry: two-tap visit log with Dusk/Kestrel/uncertain and food tally.',
+      'Intervals and per-adult stats labelled; uncertain excluded per-adult, counted in totals.',
+      'Weather correlation-not-causation labelling. Register stays at 43. Next: 17.2.6.0 Behaviour Laboratory.'
+    ]},
     {ver:'17.2.4.0',date:'Jan 1, 2027',title:'Brood Intelligence',items:[
       'Brood Intelligence, Henry: Egg/Chick 1/2/3 cards, names when you choose them, firsts log.',
       'Observed milestones split from typical reference; chick not confirmed out, no false attribution.',
