@@ -1,0 +1,30 @@
+/* OrnOps x WeatherOps v17.1.8.0 — Focus mode (additive, guarded)
+   One thing on screen: distractions hidden/dimmed, alerts always visible,
+   toolbar collapses to Focus. Reduced-motion/eco: no transitions. */
+.focus-toggle{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(148,233,199,.35);background:rgba(10,22,20,.82);color:#d7f5e6;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+html[data-display-mode="daylight"] .focus-toggle{background:rgba(255,255,255,.92);color:#10231a;border-color:rgba(16,80,55,.45)}
+body.focus-on .focus-toggle{background:rgba(52,211,153,.35);border-color:#34d399}
+.focus-toggle:focus-visible,.focus-panel button:focus-visible,.focus-panel textarea:focus-visible,.focus-panel select:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+.focus-panel{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--suite-ft-bottom,14px) + 56px);z-index:4903;width:min(340px,calc(100vw - 28px));box-sizing:border-box;padding:14px;border-radius:16px;color:#e6f6ee;background:rgba(8,20,18,.97);border:1px solid rgba(148,233,199,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-display-mode="daylight"] .focus-panel{background:#fff;color:#10231a}
+.focus-panel h2{margin:0 0 4px;font-size:15px}.focus-panel p{margin:0 0 10px;opacity:.85;font-size:12.5px}
+.focus-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px}
+.focus-grid button,.focus-actions button{min-height:44px;border-radius:10px;cursor:pointer;border:1px solid rgba(148,233,199,.35);background:rgba(127,127,127,.12);color:inherit;font:600 13px system-ui,sans-serif;padding:0 10px}
+.focus-grid button[aria-pressed="true"]{background:rgba(52,211,153,.3);border-color:#34d399}
+.focus-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.focus-panel label{display:block;font-size:12.5px;margin:8px 0 4px;opacity:.9}
+.focus-panel select,.focus-panel textarea{width:100%;box-sizing:border-box;min-height:44px;border-radius:10px;border:1px solid rgba(148,233,199,.35);background:rgba(127,127,127,.12);color:inherit;font:400 16px system-ui,sans-serif;padding:8px}
+.focus-panel textarea{min-height:64px;resize:vertical}
+.focus-note{font-size:12px;opacity:.85;margin-top:8px}
+.focus-timer{font:700 22px/1.2 system-ui,sans-serif;letter-spacing:.02em;margin:4px 0}
+/* Focus on: quiet everything except the kept cards + genuine alerts */
+body.focus-on .atmo-fx-layer,body.focus-on .atmo-fx-glow,body.focus-on canvas.atmo-fx-canvas{opacity:0!important;visibility:hidden}
+body.focus-on .suite-floating-toolbar>*:not(.focus-toggle){display:none!important}
+body.focus-on nav,body.focus-on aside,body.focus-on .sidebar,body.focus-on [class*="sidebar"]{opacity:.25}
+body.focus-on nav:hover,body.focus-on aside:hover,body.focus-on .sidebar:hover{opacity:1}
+body.focus-on .focus-dim{display:none!important}
+body.focus-on.focus-show-all .focus-dim{display:revert!important;opacity:.45}
+body.focus-on [role="alert"],body.focus-on .severe-weather,body.focus-on [class*="warning-banner"]{display:revert!important;opacity:1!important;visibility:visible!important}
+body.focus-on main{max-width:920px;margin-left:auto;margin-right:auto}
+@media (prefers-reduced-motion:reduce){body.focus-on *{transition:none!important;animation:none!important}}
+@media (max-width:340px){.focus-toggle{padding:0 10px;font-size:12px}.focus-grid{grid-template-columns:1fr}}
