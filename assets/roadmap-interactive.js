@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.6.1 — Interactive roadmap engine.
+/* OrnOps x WeatherOps v17.2.6.2 — Interactive roadmap engine.
    Separate page (roadmap/index.html), laid out like OrnOps/Aurora.
    AUTO-UPDATING: done/current/next status is derived live from the suite
    version — fetched from ../release.json, falling back to the declared
@@ -6,7 +6,7 @@
    progress bars and next-release card advance by themselves. The
    "What's new" feed is read live from assets/whats-new.js.
    Data lives in assets/roadmap-data.js (single file to update).
-   v17.2.6.1: Henry asked for MORE animations and tapping — animated
+   v17.2.6.2: Henry asked for MORE animations and tapping — animated
    timeline + count-ups, spring accordions, ripples/press glow, swipe
    chips, scroll-reveal, hatch egg pulse, pin/star favourites,
    filter FLIP/fade, confetti-lite. Reduced-motion/eco disables all. */
@@ -45,7 +45,7 @@
     return 0;
   }
   /* A roadmap release counts as shipped once the suite version reaches it;
-     a patch of it (17.1.4.3) means 17.2.6.1 is the current release. */
+     a patch of it (17.1.4.3) means 17.2.6.2 is the current release. */
   function statusFor(ver, current, nextVer) {
     var a = parseV(ver), b = parseV(current);
     if (a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === 0 && b[3] > 0) return 'current';
@@ -61,7 +61,7 @@
     } catch (e) {}
   }
 
-  /* ---- v17.2.6.1 motion layer ---- */
+  /* ---- v17.2.6.2 motion layer ---- */
   function ecoMode() {
     try { return localStorage.getItem('suitehub_eco_v1') === '1'; } catch (e) { return false; }
   }
@@ -220,7 +220,7 @@
     D.phases.forEach(function (p) {
       var rels = D.releases.filter(function (r) { return r.phase === p.n; });
       var done = rels.filter(function (r) { return r._status === 'done' || r._status === 'current'; }).length;
-      /* Phase 2 also has shipped Aurora releases before 17.2.6.1 */
+      /* Phase 2 also has shipped Aurora releases before 17.2.6.2 */
       var preDone = p.n === 2 ? D.completed.filter(function (c) { return /^17\.1\./.test(c.v); }).length : 0;
       var preTotal = p.n === 2 ? preDone : 0;
       p._rels = rels; p._done = done; p._total = rels.length;
