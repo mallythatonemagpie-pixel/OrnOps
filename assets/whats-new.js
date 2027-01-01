@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.2.6.0';
+  const CURRENT_VERSION = '17.2.6.1';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.2.6.1',date:'Jan 1, 2027',title:'Egg Development Studio Ultra',items:[
+      'Egg Development Studio Ultra, Henry: 3D-ish candled egg with crack animation.',
+      'Day-by-day stages, Egg 1/2/3 genuine dates, predictions labelled.',
+      'Ultra graphics, selection-none, reduced-motion respected. Register 43. Next: 17.2.6.2 Pair & Feed Ultra.'
+    ]},
     {ver:'17.2.6.0',date:'Jan 1, 2027',title:'Behaviour Laboratory',items:[
       'Behaviour Laboratory, Henry: blackbird ethogram with plain-English definitions.',
       'Daily pattern bins from genuine records, Henry tags and custom behaviours.',
