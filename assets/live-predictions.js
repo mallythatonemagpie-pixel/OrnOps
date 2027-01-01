@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.6.0 — Live Predictions (additive, guarded)
+/* OrnOps x WeatherOps v17.2.6.1 — Live Predictions (additive, guarded)
    Henry's ask: "Add a live predictions for what dusk and kesterl may be
    doing and the eggs seperate so egg 1 egg 2 egg 3" — developed
    professionally at his follow-up request.
@@ -31,7 +31,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteLivePredictions) return;
 
-  var VERSION = '17.2.6.0';
+  var VERSION = '17.2.6.1';
   var WX_KEY = 'wo_last_wx_v1516';
 
   var EGGS = [
