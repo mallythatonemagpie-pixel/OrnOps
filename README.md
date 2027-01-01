@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.2.6.1 — Egg Development Studio Ultra
+
+1 January 2027, based on v17.2.6.0. Roadmap Phase 3. New additive assets/egg-studio-ultra.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Egg Development Studio Ultra, Henry: 3D-ish candled egg with crack animation. Day-by-day stages, Egg 1/2/3 genuine dates, predictions labelled. Register 43, chick not confirmed out. Next 17.2.6.2 Pair & Feed Ultra.
+
+---
+
 # OrnOps × WeatherOps v17.2.6.0 — Behaviour Laboratory
 
 1 January 2027, based on v17.2.5.0. Roadmap Phase 3. New additive assets/behaviour-laboratory.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Behaviour Laboratory, Henry: blackbird ethogram with plain-English definitions. Daily pattern bins from genuine records, Henry tags and custom behaviours. Register 43, chick not confirmed out. Next 17.2.7.0 Acoustic Intelligence.
