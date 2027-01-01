@@ -1,6 +1,6 @@
-/* OrnOps x WeatherOps v17.1.4.1 — Floating toolbar (additive, guarded)
+/* OrnOps x WeatherOps v17.1.5.0 — Floating toolbar (additive, guarded)
    Gathers the independently-fixed floating controls (Quick Log FAB,
-   Search/command-palette button, Widgets customise pill, Density toggle) into one flex column
+   Search/command-palette button, Widgets customise pill, Atmosphere pill, Density toggle) into one flex column
    so they stack with real gaps and can never overlap, at any width,
    label length, tap-target height or safe-area inset. Moving a node
    with appendChild preserves its listeners and state. The container's
@@ -12,7 +12,7 @@
   if (window.__suiteFloatingToolbar) return;
   window.__suiteFloatingToolbar = true;
 
-  var ORDER = ['#ppQuickFab17018', '.cmdk-btn', '.dw-edit-toggle', '.adapt-density-toggle'];
+  var ORDER = ['#ppQuickFab17018', '.cmdk-btn', '.dw-edit-toggle', '.atmo-fx-toggle', '.adapt-density-toggle'];
   var bar = null;
 
   function visible(el) {
