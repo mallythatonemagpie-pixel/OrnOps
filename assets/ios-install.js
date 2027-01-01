@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.5.2 — iPhone install hint (additive, guarded)
+/* OrnOps x WeatherOps v17.1.5.3 — iPhone install hint (additive, guarded)
    iOS Safari has no automatic install prompt (no beforeinstallprompt), so
    installing on iPhone is manual: Share -> Add to Home Screen. This layer
    shows one honest, dismissible hint explaining exactly that, ONLY when
@@ -18,7 +18,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteIOSInstall) return;
 
-  var VERSION = '17.1.5.2';
+  var VERSION = '17.1.5.3';
   var KEY = 'suitehub_ios_install_hint_v1';
   var SNOOZE_MS = 30 * 24 * 60 * 60 * 1000;
   var doc = document, win = window;
