@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps TESTER LAB v17.2.1.1 — Dusk & Kestrel Profiles */
+/* OrnOps x WeatherOps TESTER LAB v17.2.1.2 — Dusk & Kestrel Profiles */
 (function(){
   'use strict';
   const EGG1_DATE = '2026-12-18';
