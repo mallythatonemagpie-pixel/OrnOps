@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.5.0 — Tactile experience (additive, guarded)
+/* OrnOps x WeatherOps v17.1.5.1 — Tactile experience (additive, guarded)
    Haptic feedback, sound settings and interaction consistency.
 
    Haptics: launcher / OrnOps / WeatherOps already ship the shared
@@ -525,7 +525,7 @@
   });
 
   window.SuiteTactile = {
-    version: '17.1.5.0',
+    version: '17.1.5.1',
     haptic: haptic,
     hapticsEnabled: hapticsEnabled,
     setHapticsEnabled: setHapticsEnabled,

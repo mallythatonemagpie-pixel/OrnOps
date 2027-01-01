@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.5.0';
+  const CURRENT_VERSION = '17.1.5.1';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.5.1',date:'Jan 1, 2027',title:'Battery Swap Studio',items:[
+      'Battery Swap Studio, as Henry asked \u2014 the plan grew a full 3D rehearsal stage in OrnOps. Drag (or arrow-key) to rotate the nest camera above the staghorn nest, hit Exploded view or scrub the slider and the battery door swings open, old AA-style cells slide out and new ones slide in with +/\u2212 polarity glow, door closes, LED blinks. It is labelled an illustration: generic cells, not your exact camera model.',
+      'Animated rehearsal: Play walks the whole swap step by step \u2014 watch 2\u20133 minutes, approach quietly, open, old out, new in, close + LED, walk away \u2014 synced to the readiness checklist, with tap-any-step chips, a scrub bar, pause, and the abort path (Dusk returns / 120 seconds) as its own flashing step. Reduced-motion and eco mode get still frames with captions.',
+      'Practice mode: a timed tap-through ground rehearsal scored against the 60-second target with grades, your best time remembered, confetti on a clean run \u2014 and a random Dusk-returns abort drill where hitting Abort is the only right move. Checklist, go/no-go, committed timer, recess tracker and battery log all unchanged. Dusk back in the nest at 1:45 pm is in the register too (recess at least ~12 minutes). Roadmap: next feature is still 17.1.6.0 Display modes.'
+    ]},
     {ver:'17.1.5.0',date:'Jan 1, 2027',title:'Atmospheric effects',items:[
       'Atmospheric effects: one configurable ambient layer across the launcher, OrnOps and WeatherOps \u2014 floating particles and a soft aurora gradient drifting behind the app, never over your data and never stealing taps. Tap the new Atmosphere pill in the floating toolbar (or search Atmospheric effects) for Off, Soft or Full, remembered on this device. Horizon XR stays quiet.',
       'Weather-reactive tint: when a fresh Buninyong reading is cached, the glow warms on hot days, cools on cold ones, turns misty when humid and drifts faster when gusty. Decoration only, labelled as such \u2014 not weather data, and no new network calls. The cursor aura and existing floating dots are unchanged.',
