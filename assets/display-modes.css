@@ -1,0 +1,30 @@
+/* OrnOps x WeatherOps v17.1.6.0 — Display modes (additive, guarded)
+   Midnight / Aurora / Daylight / OLED black. Overrides Aurora tokens via
+   html[data-display-mode]; existing themes/aura untouched. 44px targets. */
+html[data-display-mode="midnight"]{--aurora-bg:#050a18;--aurora-surface:#0a1428;--aurora-surface-2:#0e1b36;--aurora-ink:#e8f0ff;--aurora-muted:#a9bce0;--aurora-border:rgba(131,200,255,.28);--aurora-border-strong:rgba(131,200,255,.5)}
+html[data-display-mode="midnight"] body{background:#050a18;color:#e8f0ff}
+html[data-display-mode="aurora"]{--aurora-bg:#071416;--aurora-surface:#102326;--aurora-surface-2:#142b2e;--aurora-ink:#eefaf5;--aurora-muted:#a9c8bf}
+html[data-display-mode="aurora"] body{background:#071416;color:#eefaf5}
+html[data-display-mode="daylight"]{color-scheme:light;--aurora-bg:#f2f7f3;--aurora-surface:#ffffff;--aurora-surface-2:#e7f0e9;--aurora-ink:#10231a;--aurora-muted:#3d5a4c;--aurora-border:rgba(16,80,55,.35);--aurora-border-strong:rgba(16,80,55,.6);--aurora-mint:#0b7a55;--aurora-teal:#0b7a72;--aurora-sky:#145da8;--aurora-violet:#5b3ea8;--aurora-amber:#8a5a00;--aurora-shadow-card:0 8px 22px rgba(16,50,35,.14)}
+html[data-display-mode="daylight"] body{background:#f2f7f3;color:#10231a}
+html[data-display-mode="daylight"] .atmo-fx-glow{opacity:.22}
+html[data-display-mode="daylight"] .atmo-fx-toggle,html[data-display-mode="daylight"] .disp-mode-toggle{background:rgba(255,255,255,.92);color:#10231a;border-color:rgba(16,80,55,.45)}
+html[data-display-mode="oled"]{--aurora-bg:#000;--aurora-surface:#000;--aurora-surface-2:#050505;--aurora-ink:#f4fff9;--aurora-muted:#b7d8c9;--aurora-border:rgba(118,233,192,.4);--aurora-shadow-card:none;--aurora-shadow-glow:none}
+html[data-display-mode="oled"] body{background:#000;color:#f4fff9}
+html[data-display-mode="oled"] .atmo-fx-glow{opacity:.18}
+html[data-display-mode="midnight"] .atmo-fx-glow{opacity:.4}
+@media (prefers-reduced-motion:reduce){html[data-display-mode] body{transition:none!important}}
+.disp-mode-toggle{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(148,233,199,.35);background:rgba(10,22,20,.82);color:#d7f5e6;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+.disp-mode-toggle:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+.disp-mode-panel{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--suite-ft-bottom,14px) + 56px);z-index:4901;width:min(330px,calc(100vw - 28px));box-sizing:border-box;padding:14px;border-radius:16px;color:#e6f6ee;background:rgba(8,20,18,.96);border:1px solid rgba(148,233,199,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-display-mode="daylight"] .disp-mode-panel{background:#fff;color:#10231a;border-color:rgba(16,80,55,.4)}
+.disp-mode-panel h2{margin:0 0 4px;font-size:15px}
+.disp-mode-panel p{margin:0 0 10px;opacity:.85;font-size:12.5px}
+.disp-mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+.disp-mode-grid button{min-height:44px;border-radius:10px;cursor:pointer;border:1px solid rgba(148,233,199,.35);background:rgba(127,127,127,.12);color:inherit;font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.disp-mode-grid button[aria-pressed="true"]{background:rgba(52,211,153,.3);border-color:#34d399}
+.disp-mode-grid button:focus-visible,.disp-mode-check input:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+.disp-mode-check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.disp-mode-check input{width:20px;height:20px;accent-color:#34d399}
+.disp-mode-note{font-size:12px;opacity:.8;margin-top:8px}
+@media (max-width:340px){.disp-mode-toggle{padding:0 10px;font-size:12px}}

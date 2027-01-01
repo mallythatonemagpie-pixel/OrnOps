@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.5.3 — Battery Swap Plan (additive, guarded)
+/* OrnOps x WeatherOps v17.1.6.0 — Battery Swap Plan (additive, guarded)
    Henry: "Introduce a batteries swapping plan". Nest camera sits ABOVE the
    staghorn nest, so a swap means reaching over a hatching chick: this panel
    is the plan — readiness checklist, go/no-go helper, committed timer
@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   if (window.SuiteBatterySwap) return;
-  var VERSION = '17.1.5.3';
+  var VERSION = '17.1.6.0';
   var KEY = 'suitehub_battery_swap_v1';
   var TARGET_S = 60, ABORT_S = 120;
 
@@ -211,7 +211,7 @@
     return h;
   }
 
-  /* ---- Battery Swap Studio (v17.1.5.3) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
+  /* ---- Battery Swap Studio (v17.1.6.0) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
      Pure CSS 3D + inline SVG, no libraries, offline-safe. The camera and
      Henry's camera confirmed Blink Outdoor 2K+: TWO AA 1.5V lithium (L91), slide off ball-joint mount, flat tool in back-cover notch, snap-click weather seal. */
   var STEPS = [
@@ -260,7 +260,7 @@
     practice: { active: false, idx: 0, startedAt: 0, drillAt: -1, drill: false, msg: '' }
   };
 
-  /* ---- Studio sound effects (v17.1.5.3, Henry: "That'll make me a bit
+  /* ---- Studio sound effects (v17.1.6.0, Henry: "That'll make me a bit
      more happier") — WebAudio synthesized, no files, offline. Default on,
      toggle persisted; only ever starts after a user tap (autoplay policy /
      iPhone Safari unlock). Respects shared volume/mute, eco, quiet hours,
