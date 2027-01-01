@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.8.0';
+  const CURRENT_VERSION = '17.1.9.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.9.0',date:'Jan 1, 2027',title:'Interface assurance',items:[
+      'Phase 2 closes, Henry: Interface assurance. Tap the Assurance pill or search Interface assurance for a live audit of the screen you are on — accessible names, image alt, tap targets, overflow, dialogs, motion settings and register integrity.',
+      'Suite-wide fixes underneath: a clear keyboard focus ring everywhere, no sideways scrolling, and reduced-motion stillness. Copy report button if you want the results as text.',
+      'Register stays at 43 and the chick is still not confirmed out. Next: 17.2.0.0 Individual Intelligence 3.0.0.0 — Dusk and Kestrel profiles built from your genuine records.'
+    ]},
     {ver:'17.1.8.0',date:'Jan 1, 2027',title:'Focus mode',items:[
       'Focus mode, Henry: one thing on screen, everything else quiet. Tap the Focus pill, search Focus mode, or press Shift+F. Esc always exits.',
       'Three presets \u2014 Nest Focus for hatch watch (hatch, predictions, battery, observations), Sky Focus for radar and weather, Study Focus for notes and reference. Other cards tuck away, the toolbar collapses to Focus, and genuine alerts always stay visible.',
