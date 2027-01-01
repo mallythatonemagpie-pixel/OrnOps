@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.1.9.0 — Interface assurance
+
+Private feature release · 1 January 2027. Based on v17.1.8.0 (Focus mode, preserved). Henry asked for some updates; roadmap release 17.1.9.0 Interface assurance, closing Phase 2 Project Aurora, in strict sequence.
+
+New additive `assets/interface-assurance.js` + `assets/interface-assurance.css`, wired into launcher, OrnOps, WeatherOps and roadmap (Horizon XR quiet), cached by all three service workers, collected into the floating toolbar as a "✓ Assurance" pill, and reachable from the command palette ("Interface assurance"). Suite-wide fixes: visible `:focus-visible` ring (Daylight variant), horizontal-overflow guard, and reduced-motion stillness. Live on-device audit (`window.SuiteAssurance.audit()`): accessible names, image alt, 44px tap targets (inline text links exempt), horizontal overflow, dialog labelling, reduced-motion/eco state, display-mode contrast tokens, and observation-register integrity (unique IDs, tester records flagged) — read-only, never writes observation/weather data; copyable report. Phase 2 acceptance summary with honest limits in the panel: headless/jsdom checks plus this on-device audit, no physical iPhone/S23 Ultra/Quest pass claimed. Register stays at 43, chick still not confirmed out, Dusk back 17:51.
+
+Roadmap data: `declaredVersion` 17.1.9.0, completed entry added; Phase 2 complete, next feature 17.2.0.0 Individual Intelligence 3.0.0.0 (Phase 3 OrnOps Wildlife Intelligence). Version markers aligned v17.1.9.0 everywhere declared (history preserved); What's New prepended.
+
+---
+
 # OrnOps × WeatherOps v17.1.8.0 — Focus mode (Phase 2, Project Aurora)
 
 Private feature release · 1 January 2027. Based on v17.1.7.0 (Fluid interactions, preserved). Second of the couple of updates Henry asked for while out bouncing; roadmap release 17.1.8.0 Focus mode, in strict sequence.
