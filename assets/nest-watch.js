@@ -1,11 +1,11 @@
-/* OrnOps x WeatherOps v17.2.3.0 — Nest Watch 2.0.0.0
+/* OrnOps x WeatherOps v17.2.4.0 — Nest Watch 2.0.0.0
    Whole Nest #1 story on one screen: stage banner, counts with coverage
    honesty, attendance, today's timeline, condition log (Henry's notes),
    multi-nest readiness. Genuine register only; chick not confirmed out. */
 (function(){
 'use strict';
 if(typeof window!=='undefined'&&window.SuiteNestWatch)return;
-var VERSION='17.2.3.0',KEY='suitehub_nest_watch_v1';
+var VERSION='17.2.4.0',KEY='suitehub_nest_watch_v1';
 function kind(){var p='';try{p=location.pathname||'';}catch(e){}
  if(/\/ornops(\/|$)/i.test(p))return'ornops';if(/\/weatherops(\/|$)/i.test(p))return'weatherops';
  if(/\/vr(\/|$)/i.test(p))return'vr';if(/\/roadmap(\/|$)/i.test(p))return'roadmap';return'launcher';}
