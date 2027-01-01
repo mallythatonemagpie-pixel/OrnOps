@@ -1,0 +1,29 @@
+/* OrnOps x WeatherOps v17.1.7.0 — Fluid interactions (additive, guarded)
+   Spring press, card/drawer/palette motion, scroll reveal. Transform/opacity
+   only; reduced-motion/eco/off = still. Display-mode token aware. */
+:root{--fluid-spring:cubic-bezier(.22,1.36,.36,1);--fluid-ease:cubic-bezier(.22,.61,.21,1)}
+html[data-fluid="soft"] body,html[data-fluid="full"] body{animation:fluid-page-in .45s var(--fluid-ease) both}
+@keyframes fluid-page-in{from{opacity:.55}to{opacity:1}}
+html[data-fluid="full"] main,html[data-fluid="full"] .page,html[data-fluid="full"] .view{animation:fluid-rise .5s var(--fluid-ease) both}
+@keyframes fluid-rise{from{opacity:.6;transform:translateY(8px)}to{opacity:1;transform:none}}
+html[data-fluid="soft"] button,html[data-fluid="full"] button,html[data-fluid="soft"] a,html[data-fluid="full"] a,html[data-fluid="soft"] [role="button"],html[data-fluid="full"] [role="button"]{transition:transform .18s var(--fluid-spring),opacity .18s ease,background-color .18s ease,border-color .18s ease}
+html[data-fluid="soft"] button:active,html[data-fluid="full"] button:active,html[data-fluid="soft"] [role="button"]:active,html[data-fluid="full"] [role="button"]:active{transform:scale(.965)}
+html[data-fluid="soft"] .card,html[data-fluid="full"] .card,html[data-fluid="soft"] section,html[data-fluid="full"] section{transition:transform .35s var(--fluid-ease),opacity .35s ease,box-shadow .35s ease}
+@media (hover:hover){html[data-fluid="full"] .card:hover{transform:translateY(-2px)}}
+.fluid-reveal{opacity:0;transform:translateY(14px) scale(.995)}
+.fluid-reveal.fluid-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s var(--fluid-ease)}
+html[data-fluid="off"] .fluid-reveal{opacity:1;transform:none}
+[class*="drawer"],[class*="palette"],[role="dialog"],[class*="sheet"],[class*="panel"]{transition:transform .32s var(--fluid-spring),opacity .25s ease}
+html[data-fluid="off"] *,html[data-fluid="off"] *::before,html[data-fluid="off"] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+.fluid-toggle{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(148,233,199,.35);background:rgba(10,22,20,.82);color:#d7f5e6;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+html[data-display-mode="daylight"] .fluid-toggle{background:rgba(255,255,255,.92);color:#10231a;border-color:rgba(16,80,55,.45)}
+.fluid-toggle:focus-visible,.fluid-panel button:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+.fluid-panel{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--suite-ft-bottom,14px) + 56px);z-index:4902;width:min(330px,calc(100vw - 28px));box-sizing:border-box;padding:14px;border-radius:16px;color:#e6f6ee;background:rgba(8,20,18,.96);border:1px solid rgba(148,233,199,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-display-mode="daylight"] .fluid-panel{background:#fff;color:#10231a}
+.fluid-panel h2{margin:0 0 4px;font-size:15px}.fluid-panel p{margin:0 0 10px;opacity:.85;font-size:12.5px}
+.fluid-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.fluid-grid button{min-height:44px;border-radius:10px;cursor:pointer;border:1px solid rgba(148,233,199,.35);background:rgba(127,127,127,.12);color:inherit;font:600 13px system-ui,sans-serif}
+.fluid-grid button[aria-pressed="true"]{background:rgba(52,211,153,.3);border-color:#34d399}
+.fluid-note{font-size:12px;opacity:.8;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.fluid-reveal{opacity:1!important;transform:none!important}html[data-fluid] *,html[data-fluid] *::before,html[data-fluid] *::after{animation:none!important;transition:none!important}}
+@media (max-width:340px){.fluid-toggle{padding:0 10px;font-size:12px}}
