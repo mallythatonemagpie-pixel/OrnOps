@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.2.1.0 — Nest Watch 2.0.0.0
+
+Private feature release · 1 January 2027. Based on v17.2.0.0 (Individual Intelligence, preserved). Henry approved; roadmap release 17.2.1.0 Nest Watch 2.0.0.0, Phase 3, in strict sequence.
+
+New additive `assets/nest-watch.js` + `assets/nest-watch.css`, wired into launcher, OrnOps, WeatherOps and roadmap (Horizon XR quiet), cached by all three service workers, floating-toolbar "🪺 Nest" pill, command palette ("Nest Watch overview"), summary card on launcher/OrnOps. Stage banner state machine (pre-laying → laying → incubation → hatching → nestling expected → fledging → second-brood watch, mocked-date testable), today/week/season counts and attendance reconciled with the genuine register (tester excluded), latest timeline, coverage honesty ("no observations logged" ≠ "nothing happened"), nest condition log persisted `suitehub_nest_watch_v1` (Henry's notes only; known fern/shade/battery/blind facts shown until he adds his own), multi-nest readiness (Nest #2 placeholder, no redesign needed). Chick not confirmed out; predictions labelled, never observations. Register stays at 43. 44px targets, 16px input, display modes/reduced-motion respected.
+
+Roadmap data: `declaredVersion` 17.2.1.0, completed entry added; next feature 17.2.2.0 Incubation Intelligence. Version markers aligned v17.2.1.0 everywhere declared (history preserved); What's New prepended.
+
+---
+
 # OrnOps × WeatherOps v17.2.0.0 — Individual Intelligence 3.0.0.0
 
 Private feature release · 1 January 2027. Based on v17.1.9.0 (Interface assurance, Phase 2 closed, preserved). Henry asked for some updates; roadmap release 17.2.0.0 Individual Intelligence 3.0.0.0 opens Phase 3 OrnOps Wildlife Intelligence, in strict sequence.
