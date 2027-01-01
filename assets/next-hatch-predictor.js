@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.6.2 — Next Hatch Predictor (additive, guarded)
+/* OrnOps x WeatherOps v17.2.6.3 — Next Hatch Predictor (additive, guarded)
    Henry's ask: "Is there a module where it predicts when the next hatch
    will be?" — approved "Go ahead".
 
@@ -30,7 +30,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteNextHatch) return;
 
-  var VERSION = '17.2.6.2';
+  var VERSION = '17.2.6.3';
   var KEY = 'suitehub_next_hatch_v1';
   var HOUR = 3600000;
 
