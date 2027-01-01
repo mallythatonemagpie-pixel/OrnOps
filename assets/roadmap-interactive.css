@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.8.0 — Interactive roadmap (separate page).
+/* OrnOps x WeatherOps v17.1.9.0 — Interactive roadmap (separate page).
    Laid out like OrnOps / Project Aurora: dark glass cards, mint accents,
    amber hatch accent, phone-first (iPhone 12 390px), safe areas, 44px
    tap targets, reduced-motion + eco safe. */
@@ -195,7 +195,7 @@ button,input,select{font:inherit;color:inherit}
 }
 body.rm-eco .rm-dots,body.rm-eco .rm-aura{display:none}
 
-/* ===== v17.1.8.0 — More animations & tapping (Henry) =====
+/* ===== v17.1.9.0 — More animations & tapping (Henry) =====
    Transform/opacity-first motion; accordion height is the one layout
    animation (single element, WAAPI, spring easing). Everything here
    is disabled by prefers-reduced-motion and eco mode. */
