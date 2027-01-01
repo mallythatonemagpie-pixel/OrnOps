@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.7.0 — Performance layer (additive, guarded)
+/* OrnOps x WeatherOps v17.2.8.0 — Performance layer (additive, guarded)
    Shared helpers for the v28 performance pass: eco / reduced-motion /
    hidden-tab checks, particle caps, debounce/throttle, identical-write
    storage dedupe, and pausing CSS animations while the tab is hidden.
@@ -140,7 +140,7 @@
 
   function state() {
     return {
-      version: '17.2.7.0',
+      version: '17.2.8.0',
       eco: ecoOn(),
       reducedMotion: reducedMotion(),
       hidden: hidden(),
@@ -151,7 +151,7 @@
   }
 
   window.SuitePerf = {
-    version: '17.2.7.0',
+    version: '17.2.8.0',
     ecoOn: ecoOn,
     reducedMotion: reducedMotion,
     hidden: hidden,

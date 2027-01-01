@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.7.0 — Interactive roadmap DATA (single source).
+/* OrnOps x WeatherOps v17.2.8.0 — Interactive roadmap DATA (single source).
    Generated faithfully from HUGE-ROADMAP-2027.md (88 releases, Phases 2-12).
    TO UPDATE PER RELEASE: edit this file only — add the shipped release to
    `completed`, adjust `declaredVersion`; done/current/next status is derived
@@ -6,7 +6,7 @@
    so the timeline auto-advances as versions ship. Every version is
    four-part x.y.z.w, sequential, no jumping. */
 window.SuiteRoadmapData = {
- "declaredVersion": "17.2.7.0",
+ "declaredVersion": "17.2.8.0",
  "sourceDoc": "HUGE-ROADMAP-2027.md",
  "updated": "1 January 2027",
  "phases": [
