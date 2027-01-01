@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.5.1 — Battery Swap Plan (additive, guarded)
+/* OrnOps x WeatherOps v17.1.5.2 — Battery Swap Plan (additive, guarded)
    Henry: "Introduce a batteries swapping plan". Nest camera sits ABOVE the
    staghorn nest, so a swap means reaching over a hatching chick: this panel
    is the plan — readiness checklist, go/no-go helper, committed timer
@@ -9,13 +9,13 @@
 (function () {
   'use strict';
   if (window.SuiteBatterySwap) return;
-  var VERSION = '17.1.5.1';
+  var VERSION = '17.1.5.2';
   var KEY = 'suitehub_battery_swap_v1';
   var TARGET_S = 60, ABORT_S = 120;
 
   var CHECKS = [
-    { id: 'batteries', label: 'Fresh batteries in hand, ready to go' },
-    { id: 'practised', label: 'Practised the swap on the ground first' },
+    { id: 'batteries', label: 'Fresh pair in hand: 2× AA 1.5V lithium (Energizer Ultimate Lithium L91) — NOT rechargeable — plus a flat opening tool' },
+    { id: 'practised', label: 'Practised the Blink Outdoor 2K+ swap on the ground first (slide off mount, notch, snap-click)' },
     { id: 'chick-out', label: 'Chick fully out and dry — NOT mid-hatch' },
     { id: 'gone', label: 'Watched 2–3 minutes: Dusk properly gone, not on a nearby branch' },
     { id: 'quiet', label: 'Quiet approach planned, no touching the fern or nest' },
@@ -132,7 +132,7 @@
     var verdictCls = d.verdict === 'GO' ? 'go' : (d.verdict === 'WAIT' ? 'wait' : 'nogo');
     var h = '';
     h += '<div class="bsp-head"><div><h3>🔋 Battery Swap Studio</h3>' +
-      '<p class="bsp-sub">Nest camera sits above the nest — rehearse the swap in 3D, protect the chick.</p></div>' +
+      '<p class="bsp-sub">Blink Outdoor 2K+ above the nest — 2× AA 1.5V lithium (L91). Rehearse the exact swap in 3D, protect the chick.</p></div>' +
       '<span class="bsp-verdict bsp-' + verdictCls + '" role="status" aria-label="Go no-go verdict: ' + d.verdict + '">' + d.verdict + '</span></div>';
     if (!full) {
       h += '<p class="bsp-line">Last battery change: <strong>' + esc(lastBatt.date) + '</strong>. ' +
@@ -140,7 +140,7 @@
         esc(lastRecess.back ? lastRecess.back.slice(11) : 'still out') +
         (lastRecess.approx ? ' (approx)' : '') + ', ' + fmtDur(recessMins(lastRecess)) + '.</p>' +
         '<p class="bsp-line">Target under 60 seconds at the camera, hard abort at 120. Never mid-hatch.</p>' +
-        '<p class="bsp-line">🎬 New: 3D Battery Swap Studio in OrnOps — drag the camera, exploded view, animated rehearsal and timed practice mode' +
+        '<p class="bsp-line">🎬 Blink Outdoor 2K+ exact-match Studio in OrnOps — 2× AA lithium L91, slide-off mount, back-cover notch, snap-click seal, app check' +
         (state.practiceBest ? ' (your best: ' + state.practiceBest.toFixed(1) + 's)' : '') + '.</p>' +
         '<a class="bsp-btn bsp-btn-primary" href="./ornops/#batterySwapPanel">Open the full plan in OrnOps</a>';
       return h;
@@ -203,52 +203,58 @@
       '<li>No touching the fern or nest. In, swap, out — under 60 seconds.</li>' +
       '<li>Not done by 120 seconds: put it back as it was and walk away.</li>' +
       '<li>Dusk returns or alarms: stop immediately, leave, try next recess.</li>' +
+      '<li>Blink Outdoor 2K+: TWO AA 1.5V lithium cells only (L91 recommended), never rechargeables.</li>' +
+      '<li>Snap the back cover firmly until it clicks — that click is the weather seal.</li>' +
       '<li>Goal: she returns to a nest that looks like nobody was ever there.</li></ul></section>';
     h += '</div>';
     return h;
   }
 
-  /* ---- Battery Swap Studio (v17.1.5.1): 3D scene, rehearsal, practice ----
+  /* ---- Battery Swap Studio (v17.1.5.2) Blink Outdoor 2K+ exact match: 3D scene, rehearsal, practice ----
      Pure CSS 3D + inline SVG, no libraries, offline-safe. The camera and
-     AA-style cells are a generic illustration, NOT Henry's exact model. */
+     Henry's camera confirmed Blink Outdoor 2K+: TWO AA 1.5V lithium (L91), slide off ball-joint mount, flat tool in back-cover notch, snap-click weather seal. */
   var STEPS = [
     { id: 'watch', chip: '1 Watch', check: 'gone',
-      caption: 'Step 1 — Watch 2–3 minutes. Dusk properly gone, not on a nearby branch. Chick fully out and dry — never mid-hatch.',
-      scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1 } },
-    { id: 'approach', chip: '2 Approach', check: 'quiet',
-      caption: 'Step 2 — Approach quietly. Fresh batteries already in hand. No touching the fern or nest.',
-      scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1.07 } },
-    { id: 'open', chip: '3 Open door', check: 'practised',
-      caption: 'Step 3 — Open the battery door. Committed timer starts: target under 60 seconds.',
-      scene: { door: 1, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1.07 } },
-    { id: 'old-out', chip: '4 Old out', check: 'practised',
-      caption: 'Step 4 — Old cells slide out. Pocket them, nothing dropped into the fern.',
-      scene: { door: 1, oldOut: 1, newIn: 0, led: false, alarm: false, zoom: 1.07 } },
-    { id: 'new-in', chip: '5 New in +/−', check: 'batteries',
-      caption: 'Step 5 — New cells in, + to + and − to −. Polarity glow shows the match.',
-      scene: { door: 1, oldOut: 1, newIn: 1, led: false, alarm: false, zoom: 1.07 } },
-    { id: 'close', chip: '6 Close + LED', check: 'practised',
-      caption: 'Step 6 — Door closed, LED blinks: camera alive again.',
-      scene: { door: 0, oldOut: 1, newIn: 1, led: true, alarm: false, zoom: 1.07 } },
-    { id: 'away', chip: '7 Walk away', check: 'abort',
-      caption: 'Step 7 — Walk away quietly. She returns to a nest that looks like nobody was ever there.',
-      scene: { door: 0, oldOut: 1, newIn: 1, led: true, alarm: false, zoom: 1 } },
+      caption: 'Step 1 — Watch 2–3 minutes. Dusk properly gone, not on a nearby branch. Chick fully out and dry — never mid-hatch. Fresh pair of AA lithium L91 cells and flat opening tool in hand.',
+      scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1, offMount: 0, tool: 0, app: false } },
+    { id: 'slide-off', chip: '2 Slide off mount', check: 'quiet',
+      caption: 'Step 2 — Approach quietly, no touching the fern. Slide the Blink Outdoor 2K+ off its ball-joint mount. Committed timer starts: target under 60 seconds.',
+      scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1.07, offMount: 1, tool: 0, app: false } },
+    { id: 'notch', chip: '3 Tool in notch', check: 'practised',
+      caption: 'Step 3 — Flat opening tool into the notch at the bottom of the back cover. Gently pry and twist until the cover pops off. No forcing, no sharp edges.',
+      scene: { door: 1, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1.07, offMount: 1, tool: 1, app: false } },
+    { id: 'old-out', chip: '4 Old pair out', check: 'practised',
+      caption: 'Step 4 — Note the +/− polarity marks, then lift the old pair of AA cells out. Pocket them, nothing dropped into the fern.',
+      scene: { door: 1, oldOut: 1, newIn: 0, led: false, alarm: false, zoom: 1.07, offMount: 1, tool: 0, app: false } },
+    { id: 'new-in', chip: '5 New pair in +/−', check: 'batteries',
+      caption: 'Step 5 — Fresh pair in: 2× AA 1.5V lithium (Energizer Ultimate Lithium L91), NOT rechargeable. Match + to + and − to −, both cells seated flat.',
+      scene: { door: 1, oldOut: 1, newIn: 1, led: false, alarm: false, zoom: 1.07, offMount: 1, tool: 0, app: false } },
+    { id: 'snap', chip: '6 Snap-click seal', check: 'practised',
+      caption: 'Step 6 — Back cover on and pressed firmly until it clicks. That snap-click is the weather seal — no click, no seal.',
+      scene: { door: 0, oldOut: 1, newIn: 1, led: true, alarm: false, zoom: 1.07, offMount: 1, tool: 0, app: false } },
+    { id: 'remount', chip: '7 Slide back on', check: 'quiet',
+      caption: 'Step 7 — Slide the camera back onto the ball-joint mount until seated, aim unchanged at the nest.',
+      scene: { door: 0, oldOut: 1, newIn: 1, led: true, alarm: false, zoom: 1.03, offMount: 0, tool: 0, app: false } },
+    { id: 'app-check', chip: '8 Blink app check', check: 'abort',
+      caption: 'Step 8 — Walk away quietly, then check the Blink app: camera back online within about 30 seconds to 1 minute.',
+      scene: { door: 0, oldOut: 1, newIn: 1, led: true, alarm: false, zoom: 1, offMount: 0, tool: 0, app: true } },
     { id: 'abort', chip: '⚠ Abort path', check: 'abort',
-      caption: 'Abort path — Dusk returns, alarms, or 120 seconds hits: stop, put it back as it was, walk away. Next recess.',
-      scene: { door: 0.4, oldOut: 0.4, newIn: 0, led: false, alarm: true, zoom: 1 } }
+      caption: 'Abort path — Dusk returns, alarms, or 120 seconds hits: stop, cover back on / camera back as it was, walk away. Next recess.',
+      scene: { door: 0.4, oldOut: 0.4, newIn: 0, led: false, alarm: true, zoom: 1, offMount: 0.4, tool: 0, app: false } }
   ];
   var PRACTICE = [
     { id: 'watch', label: '👀 Watch 2–3 min', step: 0 },
-    { id: 'approach', label: '🤫 Approach', step: 1 },
-    { id: 'open', label: '🚪 Open door', step: 2 },
-    { id: 'old-out', label: '🪫 Old cells out', step: 3 },
-    { id: 'new-in', label: '🔋 New in +/−', step: 4 },
-    { id: 'close', label: '✅ Close + LED', step: 5 },
-    { id: 'away', label: '🚶 Walk away', step: 6 }
+    { id: 'slide-off', label: '📷 Slide off mount', step: 1 },
+    { id: 'notch', label: '🪛 Tool in notch', step: 2 },
+    { id: 'old-out', label: '🪫 Old pair out', step: 3 },
+    { id: 'new-in', label: '🔋 New L91 pair +/−', step: 4 },
+    { id: 'snap', label: '🔒 Snap-click seal', step: 5 },
+    { id: 'remount', label: '🎯 Slide back on', step: 6 },
+    { id: 'app-check', label: '📱 Blink app check', step: 7 }
   ];
   var studio = {
     rotX: -12, rotY: -18, explode: 0, auto: false, step: 0, playing: false,
-    scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1 },
+    scene: { door: 0, oldOut: 0, newIn: 0, led: false, alarm: false, zoom: 1, offMount: 0, tool: 0, app: false },
     playTimer: 0, autoTimer: 0, practiceTimer: 0,
     practice: { active: false, idx: 0, startedAt: 0, drillAt: -1, drill: false, msg: '' }
   };
@@ -257,14 +263,14 @@
     var pol = i % 2 === 0 ? '+' : '−';
     return '<div class="bsp-cell bsp-cell-' + kind + '" data-bsp-cell="' + kind + i + '" aria-hidden="true">' +
       '<span class="bsp-cell-cap"></span><span class="bsp-cell-label">' +
-      (kind === 'old' ? 'OLD' : 'NEW') + ' AA</span><span class="bsp-cell-pol">' + pol + '</span></div>';
+      (kind === 'old' ? 'OLD' : 'NEW') + ' AA L91</span><span class="bsp-cell-pol">' + pol + '</span></div>';
   }
   function studioHTML() {
     var h = '<section class="bsp-studio" aria-label="Battery Swap Studio: 3D rehearsal">' +
       '<div class="bsp-studio-head"><h4>🎬 Battery Swap Studio</h4>' +
-      '<span class="bsp-illus">Illustration — generic AA-style cells, not your exact camera</span></div>' +
+      '<span class="bsp-illus">Blink Outdoor 2K+ · 2× AA 1.5V lithium (L91)</span></div>' +
       '<div class="bsp-stage" data-bsp-stage tabindex="0" role="application" ' +
-      'aria-label="3D battery scene above the staghorn nest. Drag or use arrow keys to rotate. Press E for exploded view, P to play or pause the rehearsal.">' +
+      'aria-label="3D Blink Outdoor 2K+ battery scene above the staghorn nest. Drag or use arrow keys to rotate. Press E for exploded view, P to play or pause the rehearsal.">' +
       '<div class="bsp-scene" data-bsp-scene>' +
       '<div class="bsp-nest" aria-hidden="true"><svg viewBox="0 0 260 150">' +
       '<g fill="none" stroke="#2f7d5b" stroke-width="7" stroke-linecap="round" opacity=".85">' +
@@ -279,11 +285,14 @@
       '<div class="bsp-cam" aria-hidden="true">' +
       '<div class="bsp-cam-face bsp-cam-top"></div><div class="bsp-cam-face bsp-cam-side"></div>' +
       '<div class="bsp-cam-face bsp-cam-front"><span class="bsp-lens"></span>' +
-      '<span class="bsp-led" data-bsp-led></span><span class="bsp-cam-brand">NEST CAM</span>' +
+      '<span class="bsp-led" data-bsp-led></span><span class="bsp-cam-brand">blink Outdoor 2K+</span>' +
       '<span class="bsp-bay"></span></div>' +
-      '<div class="bsp-door" data-bsp-door><span>BATTERY</span></div>' +
-      [0, 1, 2, 3].map(function (i) { return cellHTML('old', i); }).join('') +
-      [0, 1, 2, 3].map(function (i) { return cellHTML('new', i); }).join('') +
+      '<div class="bsp-door" data-bsp-door><span>BACK COVER</span><span class="bsp-notch" aria-hidden="true"></span></div>' +
+      '<div class="bsp-mount" data-bsp-mount aria-hidden="true"><span class="bsp-ball"></span><span class="bsp-mount-label">ball-joint mount</span></div>' +
+      '<div class="bsp-tool" data-bsp-tool aria-hidden="true">opening tool</div>' +
+      '<div class="bsp-app" data-bsp-app hidden>📱 Blink app: camera online ✓</div>' +
+      [0, 1].map(function (i) { return cellHTML('old', i); }).join('') +
+      [0, 1].map(function (i) { return cellHTML('new', i); }).join('') +
       '</div></div>' +
       '<div class="bsp-alarm" data-bsp-alarm hidden>⚠ DUSK RETURNS — ABORT, WALK AWAY</div>' +
       '<p class="bsp-caption" data-bsp-caption aria-live="polite"></p></div>' +
@@ -333,10 +342,15 @@
     if (alarm) alarm.hidden = !s.alarm;
     var stage = q('[data-bsp-stage]');
     if (stage) stage.classList.toggle('bsp-stage-alarm', !!s.alarm);
-    for (var i = 0; i < 4; i++) {
+    var cam = q('.bsp-cam');
+    if (cam) cam.style.transform = 'translate3d(' + ((s.offMount || 0) * 34) + 'px,' + ((s.offMount || 0) * -16) + 'px,' + ((s.offMount || 0) * 26) + 'px)';
+    var tool = q('[data-bsp-tool]');
+    if (tool) { tool.style.opacity = s.tool ? '1' : '0'; tool.style.transform = 'translate3d(' + ((s.tool || 0) * -18) + 'px,0,60px) rotateZ(-24deg)'; }
+    var appEl = q('[data-bsp-app]');
+    if (appEl) appEl.hidden = !s.app;
+    for (var i = 0; i < 2; i++) {
       var oldC = q('[data-bsp-cell="old' + i + '"]'), newC = q('[data-bsp-cell="new' + i + '"]');
-      var row = Math.floor(i / 2), col = i % 2;
-      var baseX = 18 + col * 4, baseY = -26 + row * 27;
+      var baseX = 18, baseY = -14 + i * 27;
       if (oldC) {
         oldC.style.transform = 'translate3d(' + (baseX + s.oldOut * 138) + 'px,' +
           (baseY - s.oldOut * (10 + i * 7)) + 'px,' + (46 + s.oldOut * 30) + 'px) rotateZ(' + (s.oldOut * -14) + 'deg)';
@@ -380,7 +394,7 @@
   function setExplode(t) {
     studio.explode = Math.max(0, Math.min(1, t));
     studio.scene = { door: studio.explode, oldOut: studio.explode,
-      newIn: studio.explode * 0.45, led: false, alarm: false, zoom: 1 };
+      newIn: studio.explode * 0.45, led: false, alarm: false, zoom: 1, offMount: studio.explode, tool: studio.explode, app: false };
     applyScene();
   }
   function stopPlay() {
@@ -461,7 +475,7 @@
     if (!pr.active) return;
     if (pr.drill) {
       endPractice('✗ Dusk had returned — that tap would have flushed her. Drill failed: Abort first, always. Run it again.', false);
-      setStep(7, true); return;
+      setStep(8, true); return;
     }
     if (i !== pr.idx) {
       pr.msg = 'Wrong step — next is “' + PRACTICE[pr.idx].label + '”. Clock is still running!';
@@ -495,7 +509,7 @@
     var secs = (Date.now() - pr.startedAt) / 1000;
     if (pr.drill) {
       state.practiceRuns = (state.practiceRuns || 0) + 1; save(state);
-      setStep(7, true);
+      setStep(8, true);
       endPractice('✅ Perfect abort at ' + secs.toFixed(1) + 's. That is exactly right: walk away, try next recess. Dusk keeps her nest.', true);
     } else {
       endPractice('Aborted at ' + secs.toFixed(1) + 's with no alarm. Safe, but the swap did not happen — run it again.', false);
@@ -683,6 +697,7 @@
   window.SuiteBatterySwap = {
     version: VERSION, decide: decide, checks: CHECKS,
     targetSeconds: TARGET_S, abortSeconds: ABORT_S,
+    camera: { model: 'Blink Outdoor 2K+', cells: 2, cellType: 'AA 1.5V lithium (Energizer Ultimate Lithium L91)', rechargeable: false },
     getState: function () { return JSON.parse(JSON.stringify(state)); },
     refresh: render,
     studio: { steps: STEPS, practice: PRACTICE, setStep: setStep, setExplode: setExplode,

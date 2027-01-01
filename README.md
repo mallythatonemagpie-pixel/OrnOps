@@ -1,3 +1,11 @@
+# OrnOps × WeatherOps v17.1.5.2 — Blink Outdoor 2K+ exact-match Battery Swap Studio (Phase 2, Project Aurora)
+
+Private patch · 1 January 2027. Based on v17.1.5.1 (Battery Swap Studio, preserved). Henry confirmed the nest camera: "Link 2K plus… Outdoor 2K" — Blink Outdoor 2K+. Verified specs (Blink: how to replace Blink Outdoor camera batteries): TWO AA 1.5V lithium metal non-rechargeable cells (Energizer Ultimate Lithium L91 recommended) — not four cells, not rechargeable.
+
+Studio corrected to exact match: 2 old + 2 new L91 cells only, Blink Outdoor 2K+ labels, generic/not-your-camera label removed. Rehearsal (9 steps incl. abort) and practice mode (8 taps) now follow the real procedure: watch 2–3 min → slide camera off ball-joint mount → flat opening tool in notch at bottom of back cover, gently pry/twist cover off → note polarity, old pair out → fresh L91 pair in matching +/−, seated flat → back cover snapped firmly until click (weather seal) → slide back onto mount → walk away, Blink app online check within ~30 s–1 min → abort path. Scene gains ball-joint mount, opening-tool and Blink-app-online elements; camera slides off/on the mount in 3D. Checklist (fresh L91 pair + opening tool), go/no-go defaulting NO-GO mid-hatch, 60 s/120 s committed timer, recess tracker, battery log, practice grades/best and random Dusk-returns abort drill preserved. Roadmap data: `declaredVersion` 17.1.5.2, completed entry added; next feature remains 17.1.6.0 Display modes. Version markers aligned v17.1.5.2 everywhere declared (history preserved); What's New prepended. No aviation features.
+
+---
+
 # OrnOps × WeatherOps v17.1.5.1 — Battery Swap Studio (Phase 2, Project Aurora)
 
 Private patch · 1 January 2027. Based on v17.1.5.0 (Atmospheric effects, preserved untouched). Henry: improve the battery swap plan with "a full 3D model of the batteries", an animation of what to do, "just do what's best… get creative… make me get blown away" — he would not choose, so Tim picked: a 3D rehearsal studio inside the existing Battery Swap Plan.

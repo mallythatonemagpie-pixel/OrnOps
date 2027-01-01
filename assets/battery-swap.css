@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.5.1 — Battery Swap Plan (Aurora glass, phone-first) */
+/* OrnOps x WeatherOps v17.1.5.2 — Battery Swap Plan (Aurora glass, phone-first) */
 .bsp-panel{margin:14px 0;padding:16px;border-radius:18px;color:#e8f5ee;
   background:linear-gradient(160deg,rgba(16,42,36,.92),rgba(10,26,30,.94));
   border:1px solid rgba(110,231,183,.28);box-shadow:0 12px 32px rgba(0,0,0,.35);
@@ -53,7 +53,7 @@
 .bsp-summary .bsp-btn{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.bsp-ring-fg{transition:none}}
 .bsp-still .bsp-ring-fg{transition:none}
-/* ---- Battery Swap Studio v17.1.5.1 ---- */
+/* ---- Battery Swap Studio v17.1.5.2 ---- */
 .bsp-studio{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid rgba(110,231,183,.22);
   border-radius:14px;padding:14px;min-width:0}
 .bsp-studio-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
@@ -136,3 +136,14 @@
   .bsp-confetti{display:none}}
 .bsp-still .bsp-scene,.bsp-still .bsp-door,.bsp-still .bsp-cell{transition:none}
 .bsp-still .bsp-led-on,.bsp-still .bsp-alarm,.bsp-still .bsp-abort-live{animation:none}
+
+/* ---- Blink Outdoor 2K+ exact-match additions v17.1.5.2 ---- */
+.bsp-cam{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.bsp-notch{position:absolute;left:50%;bottom:3px;width:22px;height:5px;margin-left:-11px;border-radius:3px;background:rgba(0,0,0,.65);border:1px solid rgba(252,211,77,.8)}
+.bsp-mount{position:absolute;left:50%;top:172px;width:90px;margin-left:-45px;text-align:center;transform:translateZ(-30px);pointer-events:none}
+.bsp-ball{display:block;width:26px;height:26px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d1fae5,#2a6357 70%);border:2px solid rgba(167,243,208,.7)}
+.bsp-mount-label{font-size:.66rem;color:#a7f3d0;opacity:.85}
+.bsp-tool{position:absolute;right:34px;top:150px;z-index:6;padding:5px 9px;border-radius:6px;background:linear-gradient(180deg,#e2e8f0,#94a3b8);color:#0f172a;font-size:.66rem;font-weight:800;opacity:0;transition:opacity .5s,transform .9s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.bsp-app{position:absolute;top:44px;left:50%;transform:translateX(-50%);z-index:8;white-space:nowrap;background:rgba(6,60,44,.94);color:#a7f3d0;border:1px solid #34d399;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.82rem}
+@media(prefers-reduced-motion:reduce){.bsp-cam,.bsp-tool{transition:none}}
+.bsp-still .bsp-cam,.bsp-still .bsp-tool{transition:none}
