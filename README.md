@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.2.0.0 — Individual Intelligence 3.0.0.0
+
+Private feature release · 1 January 2027. Based on v17.1.9.0 (Interface assurance, Phase 2 closed, preserved). Henry asked for some updates; roadmap release 17.2.0.0 Individual Intelligence 3.0.0.0 opens Phase 3 OrnOps Wildlife Intelligence, in strict sequence.
+
+New additive `assets/individual-intelligence.js` + `assets/individual-intelligence.css`, wired into launcher, OrnOps, WeatherOps and roadmap (Horizon XR quiet), cached by all three service workers, collected into the floating toolbar as a "🪶 Profiles" pill, reachable from the command palette ("Dusk and Kestrel profiles"), plus a summary card on launcher/OrnOps. Dusk and Kestrel profile tabs (role, what Henry has actually observed, record counts on/off nest and nearby, first/latest record, auto-built recent timeline) and a Pair + Eggs tab (relationship map, Egg 1/2/3 laid dates) — every count and timeline entry auto-built from the genuine observation register with tester records excluded, no hand-typed duplicates. Uncertain identities stay uncertain: which numbered egg showed the beak/crack is unknown, chick still not confirmed out, and no illustrative artwork is presented as a photo of Dusk or Kestrel. Read-only; register stays at 43, Dusk back 17:51 on 1 Jan 2027. 44px targets, aria-pressed tabs, display modes and reduced-motion respected.
+
+Roadmap data: `declaredVersion` 17.2.0.0, completed entry added; next feature 17.2.1.0 Nest Watch 2.0.0.0. Version markers aligned v17.2.0.0 everywhere declared (history preserved); What's New prepended.
+
+---
+
 # OrnOps × WeatherOps v17.1.9.0 — Interface assurance
 
 Private feature release · 1 January 2027. Based on v17.1.8.0 (Focus mode, preserved). Henry asked for some updates; roadmap release 17.1.9.0 Interface assurance, closing Phase 2 Project Aurora, in strict sequence.
