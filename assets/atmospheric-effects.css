@@ -1,0 +1,40 @@
+/* OrnOps x WeatherOps v17.1.5.0 — Atmospheric effects (additive, guarded)
+   Ambient layer behind the UI: floating particles + soft aurora gradient
+   drift, weather-reactive tint from the cached Buninyong reading.
+   Decoration only, never data. pointer-events:none everywhere; the only
+   interactive element is the settings pill/panel (44px targets). */
+.atmo-fx-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.atmo-fx-glow{position:absolute;inset:-20%;pointer-events:none;opacity:.55;
+  background:
+    radial-gradient(42% 34% at 18% 12%,var(--atmo-c1,rgba(52,211,153,.20)),transparent 70%),
+    radial-gradient(46% 38% at 84% 8%,var(--atmo-c2,rgba(56,189,248,.16)),transparent 70%),
+    radial-gradient(52% 42% at 55% 96%,var(--atmo-c3,rgba(167,139,250,.14)),transparent 72%);
+  animation:atmo-drift 46s ease-in-out infinite alternate;will-change:transform,opacity}
+.atmo-fx-layer[data-intensity="full"] .atmo-fx-glow{opacity:.85}
+.atmo-fx-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes atmo-drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+.atmo-fx-layer[data-still="1"] .atmo-fx-glow{animation:none}
+@media (prefers-reduced-motion:reduce){.atmo-fx-glow{animation:none!important}}
+/* Settings pill: collected into the floating toolbar when present. */
+.atmo-fx-toggle{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(148,233,199,.35);background:rgba(10,22,20,.82);color:#d7f5e6;
+  font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+.atmo-fx-toggle:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+.atmo-fx-panel{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));
+  bottom:calc(var(--suite-ft-bottom,14px) + 56px);z-index:4900;width:min(320px,calc(100vw - 28px));
+  box-sizing:border-box;padding:14px;border-radius:16px;color:#e6f6ee;
+  background:rgba(8,20,18,.94);border:1px solid rgba(148,233,199,.30);
+  box-shadow:0 18px 44px rgba(0,0,0,.45);font:400 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.atmo-fx-panel h2{margin:0 0 4px;font-size:15px}
+.atmo-fx-panel p{margin:0 0 10px;color:#a9cbbd;font-size:12.5px}
+.atmo-fx-seg{display:flex;gap:6px;margin:0 0 10px}
+.atmo-fx-seg button{flex:1;min-height:44px;border-radius:10px;cursor:pointer;
+  border:1px solid rgba(148,233,199,.30);background:rgba(255,255,255,.05);color:#d7f5e6;
+  font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.atmo-fx-seg button[aria-pressed="true"]{background:rgba(52,211,153,.28);border-color:#34d399}
+.atmo-fx-seg button:focus-visible,.atmo-fx-check input:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+.atmo-fx-check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.atmo-fx-check input{width:20px;height:20px;accent-color:#34d399}
+.atmo-fx-note{font-size:12px;color:#8fb3a4;margin-top:8px}
+@media (max-width:340px){.atmo-fx-toggle{padding:0 10px;font-size:12px}}

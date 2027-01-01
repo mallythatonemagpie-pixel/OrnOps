@@ -1,3 +1,15 @@
+# OrnOps × WeatherOps v17.1.5.0 — Atmospheric effects (Phase 2, Project Aurora)
+
+Private feature release · 1 January 2027. Based on v17.1.4.1 (Battery Swap Plan, preserved untouched). Henry: "Yep / Just do it" — roadmap release 17.1.5.0 Atmospheric effects, with today's afternoon nest logs folded in.
+
+New additive `assets/atmospheric-effects.js` + `assets/atmospheric-effects.css`, wired into launcher, OrnOps and WeatherOps (Horizon XR and roadmap quiet), cached by all three service workers, collected into the floating toolbar as an "✦ Atmosphere" pill, and reachable from the command palette ("Atmospheric effects"). One configurable ambient layer behind the UI (z-index 0, `pointer-events:none`, never obscures data or steals taps): floating particles on a capped canvas plus a soft aurora gradient drift. Intensity Off / Soft / Full (default Soft) and a weather-tint toggle persist in `suitehub_atmo_fx_v1`; the settings panel is a 44px-target dialog (Esc / outside-tap closes, focus moves in). Weather-reactive tint reads only the existing cached Buninyong snapshot (`wo_last_wx_v1516`, fresh under 1 hour; no new network or keys, graceful offline): warm at ≥30 °C, cool at ≤8 °C, misty at ≥85% humidity, faster drift when gusts ≥40 km/h — labelled decoration only, not data (`window.SuiteAtmosphericEffects.tintFor` is pure/testable). The existing cursor aura, atmosphere canvas and floating dots are unchanged and duplicated nowhere.
+
+Kind to the phone: particle counts scale by viewport area with hard caps (phone Soft ≤24, Full ≤42; desktop ≤48/≤90), DPR capped at 1.5, layer stills (zero particles, static gradient) under `prefers-reduced-motion` or eco mode (`suitehub_eco_v1`), animation pauses when the tab is hidden, and low-battery (≤20%, not charging, where the Battery API reports it) drops to still. Safe-area aware panel, iPhone 12 phone-first.
+
+Henry's genuine 1 Jan 2027 afternoon observations seeded idempotently into the register (insert-only-missing, existing records untouched, chicks null, chick not confirmed out, tentative/likely wording preserved): `obs-20270101-1053-egg-rolling`, `obs-20270101-1314-dusk-in-nest`, `obs-20270101-1324-kestrel-tentative-trampoline`, `obs-20270101-1325-kestrel-tentative-bushes`, `obs-20270101-1331-blackbird-call`, `obs-20270101-1333-call-and-shed`, `obs-20270101-1334-two-blackbirds-shed`, `obs-20270101-1336-dusk-off-nest-pair-likely` — register total 14 → 22. Roadmap data updated: `declaredVersion` 17.1.5.0, completed entries through 17.1.5.0 Atmospheric effects, hatch track gains the 10:53–13:36 afternoon; next feature 17.1.6.0 Display modes. Version markers aligned to v17.1.5.0 everywhere declared (history preserved); What's New prepended. No aviation features.
+
+---
+
 # OrnOps × WeatherOps v17.1.4.1 — Battery Swap Plan (Phase 2, Project Aurora)
 
 Private patch · 1 January 2027. Based on v17.1.4.0 (Dynamic widgets, preserved untouched). Henry: "Introduce a batteries swapping plan" — after Dusk's ~10:30–10:40 recess (approx) he asked about changing the nest camera batteries; the camera is above the nest, so the swap was deferred mid-hatch and planned instead.
