@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.2.2.0';
+  const CURRENT_VERSION = '17.2.3.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.2.3.0',date:'Jan 1, 2027',title:'Hatch Watch',items:[
+      'Hatch Watch, Henry: permanent hatch instrument — estimated window, evidence timeline and Egg 1/2/3 cards.',
+      '08:30 first seen, ~09:06 beak, ~09:12 crack anchors; unknown egg assignments stay unknown, chick not confirmed out.',
+      'Add your own hatch evidence notes. Register stays at 43. Next: 17.2.4.0 Brood Intelligence.'
+    ]},
     {ver:'17.2.2.0',date:'Jan 1, 2027',title:'Incubation Intelligence',items:[
       'Incubation Intelligence, Henry: attendance sessions, recess lengths and egg-rolling from your genuine register, every stat labelled n=.',
       'Uncertain intervals stay uncertain — gaps shown as gaps, never fake precision. Retrospective 20 Dec–1 Jan included.',
