@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.5.3 — Procedural Spatial Audio Engine (Default OFF) */
+/* OrnOps x WeatherOps v17.1.6.0 — Procedural Spatial Audio Engine (Default OFF) */
 (function(){
   'use strict';
   let ctx = null, master = null, panner = null, active = false, muted = false;
