@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.6.0 — Atmospheric effects (Phase 2 Aurora)
+/* OrnOps x WeatherOps v17.1.6.1 — Atmospheric effects (Phase 2 Aurora)
    One configurable ambient layer across launcher / OrnOps / WeatherOps:
    floating particles, soft aurora gradient drift, and a weather-reactive
    tint read from the existing cached Buninyong snapshot
@@ -23,7 +23,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteAtmosphericEffects) return;
 
-  var VERSION = '17.1.6.0';
+  var VERSION = '17.1.6.1';
   var KEY = 'suitehub_atmo_fx_v1';
   var ECO_KEY = 'suitehub_eco_v1';
   var WX_KEY = 'wo_last_wx_v1516';

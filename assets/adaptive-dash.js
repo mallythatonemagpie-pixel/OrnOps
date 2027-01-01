@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.6.0 — Adaptive dashboards (additive, guarded)
+/* OrnOps x WeatherOps v17.1.6.1 — Adaptive dashboards (additive, guarded)
    Dashboard card grids adapt their columns/spans to the space actually
    available: each known grid is measured with ResizeObserver (falling
    back to matchMedia/resize, then to the viewport media queries in
@@ -29,7 +29,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteAdaptiveDash) return;
 
-  var VERSION = '17.1.6.0';
+  var VERSION = '17.1.6.1';
   var KEY = 'suitehub_adapt_dash_v1';
   var MODES = ['auto', 'comfortable', 'compact'];
 
