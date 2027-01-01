@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.5.3';
+  const CURRENT_VERSION = '17.1.6.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.1.6.0',date:'Jan 1, 2027',title:'Display modes',items:[
+      'Four display modes suite-wide, Henry: Midnight, Aurora, Daylight and true-black OLED. Tap the Display pill in the floating toolbar or use the command palette (Display mode).',
+      'Optional Auto by Melbourne time: Daylight 7am\u20136pm, Aurora 6\u201310pm, Midnight 10pm\u20135am, OLED 5\u20137am for pre-dawn nest checks. Per-app override if you want one app different. Atmospheric effects adapt to each mode; eco and reduced motion respected.',
+      'Afternoon logs in the register: blackbird heard 2:02 pm, Dusk in nest 3:02 pm on CCTV, and Dusk itched herself. Chick still not confirmed out. Roadmap: next feature is 17.1.7.0 Fluid interactions.'
+    ]},
     {ver:'17.1.5.3',date:'Jan 1, 2027',title:'Step back from the nest',items:[
       'Battery Swap Studio, Henry\u2019s mounting note folded in: the Blink Outdoor 2K+ sits on its mount above the nest, so slide it off carefully, step back away from the nest to swap the batteries \u2014 never fumble over the nest \u2014 then remount at the same angle as before. Checklist and safety rules say it too.',
       'Blackbird heard at 1:59 pm on 1 Jan is in the observation register (which bird not identified; chick still not confirmed out). Sound effects, exact Blink procedure, go/no-go NO-GO mid-hatch and practice mode unchanged. Roadmap: next feature is still 17.1.6.0 Display modes.'
