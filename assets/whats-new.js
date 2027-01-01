@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.2.6.3';
+  const CURRENT_VERSION = '17.2.7.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.2.7.0',date:'Jan 1, 2027',title:"Acoustic Intelligence",items:[
+      "Acoustic Intelligence, Henry: log calls by ear or import a clip (metadata only, audio stays on your device).",
+      "Spectrogram with labelled time/frequency axes and a 2 kHz test tone; microphone asks permission and denial is handled gracefully.",
+      "Dawn chorus first-song log. No cloud upload, no automatic species ID. Register 43. Next: 17.2.8.0 Seasonal Intelligence."
+    ]},
     {ver:'17.2.6.3',date:'Jan 1, 2027',title:'Nest #1 Pair Profiles Ultra',items:[
       'Nest #1 Pair Profiles Ultra, Henry: animated Dusk/Kestrel and relationship map.',
       'Timelines auto-built from genuine register.',
