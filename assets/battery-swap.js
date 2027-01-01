@@ -259,6 +259,121 @@
     practice: { active: false, idx: 0, startedAt: 0, drillAt: -1, drill: false, msg: '' }
   };
 
+  /* ---- Studio sound effects (v17.1.5.2, Henry: "That'll make me a bit
+     more happier") — WebAudio synthesized, no files, offline. Default on,
+     toggle persisted; only ever starts after a user tap (autoplay policy /
+     iPhone Safari unlock). Respects shared volume/mute, eco, quiet hours,
+     reduced motion and tab visibility. ---- */
+  var SOUND_KEY = 'suitehub_battery_swap_sound_v1';
+  var audioCtx = null, soundUnlocked = false, lastSfx = '';
+  function soundOn() {
+    try { return localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) { return true; }
+  }
+  function sfxVolume() {
+    try {
+      var raw = localStorage.getItem('suitehub_sfx_volume_v1');
+      var v = Number(raw);
+      if (raw !== null && isFinite(v) && v >= 0 && v <= 1) return v;
+    } catch (e) {}
+    return 0.85;
+  }
+  function quietHoursNow() {
+    try {
+      var sfxQuiet = localStorage.getItem('suitehub_sfx_quiet_mute_v1') === '1';
+      var hapQuiet = localStorage.getItem('suitehub_haptics_quiet_mute_v1') === '1';
+      if (!sfxQuiet && !hapQuiet) return false;
+      var hr = Number(new Intl.DateTimeFormat('en-AU', {
+        timeZone: 'Australia/Melbourne', hour: '2-digit', hour12: false
+      }).format(new Date()));
+      return hr >= 22 || hr < 7;
+    } catch (e) { return false; }
+  }
+  function sfxAllowed() {
+    if (!soundOn()) return false;
+    try {
+      if (localStorage.getItem('suitehub_sfx_mute_v1') === '1') return false;
+      if (localStorage.getItem('weatherops_sfx_v15') === '0') return false;
+      if (localStorage.getItem('suitehub_eco_v1') === '1') return false;
+    } catch (e) {}
+    if (reducedMotion()) return false;
+    if (quietHoursNow()) return false;
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return false;
+    return sfxVolume() > 0;
+  }
+  function unlockAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') {
+        var p = audioCtx.resume();
+        if (p && p.catch) p.catch(function () {});
+      }
+      soundUnlocked = true;
+      return true;
+    } catch (e) { return false; }
+  }
+  function tone(freq, dur, type, gain, delay, slideTo) {
+    var t0 = audioCtx.currentTime + (delay || 0);
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    var peak = Math.max(0.001, Math.min(0.22, gain * sfxVolume()));
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.03);
+  }
+  function noiseBurst(dur, freq, gain, delay, slideTo) {
+    var t0 = audioCtx.currentTime + (delay || 0);
+    var len = Math.max(1, Math.floor(audioCtx.sampleRate * dur));
+    var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var src = audioCtx.createBufferSource(); src.buffer = buf;
+    var filter = audioCtx.createBiquadFilter(); filter.type = 'bandpass'; filter.Q.value = 1.1;
+    filter.frequency.setValueAtTime(freq, t0);
+    if (slideTo) filter.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    var g = audioCtx.createGain();
+    g.gain.setValueAtTime(Math.max(0.001, Math.min(0.22, gain * sfxVolume())), t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(filter); filter.connect(g); g.connect(audioCtx.destination);
+    src.start(t0);
+  }
+  function sfx(name) {
+    lastSfx = name;
+    if (!sfxAllowed() || !soundUnlocked || !audioCtx) return false;
+    try {
+      if (audioCtx.state === 'suspended') { unlockAudio(); }
+      switch (name) {
+        case 'watch': tone(520, 0.12, 'sine', 0.07); tone(660, 0.14, 'sine', 0.06, 0.09); break;
+        case 'slide-off': noiseBurst(0.28, 500, 0.12, 0, 1600); tone(190, 0.06, 'square', 0.05, 0.24); break;
+        case 'notch': tone(320, 0.14, 'sine', 0.13, 0, 95); noiseBurst(0.07, 2200, 0.10); break;
+        case 'old-out': tone(145, 0.16, 'triangle', 0.16, 0, 90); noiseBurst(0.09, 700, 0.08); break;
+        case 'new-in': tone(175, 0.15, 'triangle', 0.15, 0, 110); tone(880, 0.16, 'sine', 0.08, 0.10); tone(1318, 0.20, 'sine', 0.07, 0.19); break;
+        case 'snap': noiseBurst(0.05, 3200, 0.16); tone(230, 0.10, 'triangle', 0.14, 0.02, 150); break;
+        case 'remount': noiseBurst(0.26, 1600, 0.11, 0, 520); tone(210, 0.06, 'square', 0.05, 0.22); break;
+        case 'app-check': tone(1046, 0.12, 'sine', 0.09); tone(1318, 0.18, 'sine', 0.08, 0.11); break;
+        case 'abort': [0, 0.16, 0.32].forEach(function (d) { tone(720, 0.06, 'triangle', 0.06, d); }); break;
+        case 'tap': tone(560, 0.07, 'sine', 0.07); break;
+        case 'wrong': tone(165, 0.20, 'sawtooth', 0.06, 0, 130); break;
+        case 'fanfare': [523, 659, 784, 1046].forEach(function (f, i) { tone(f, 0.24, 'triangle', 0.11, i * 0.11); }); noiseBurst(0.35, 2600, 0.05, 0.1, 4200); break;
+        case 'confirm': tone(659, 0.13, 'sine', 0.09); tone(880, 0.18, 'sine', 0.08, 0.09); break;
+        case 'explode': noiseBurst(0.32, 400, 0.12, 0, 2000); tone(300, 0.14, 'sine', 0.08, 0.05, 90); break;
+        case 'timer-30': tone(740, 0.08, 'sine', 0.07); break;
+        case 'timer-60': tone(740, 0.08, 'sine', 0.07); tone(740, 0.08, 'sine', 0.07, 0.13); break;
+        case 'timer-120': [0, 0.15, 0.30, 0.45].forEach(function (d) { tone(700, 0.06, 'triangle', 0.06, d); }); break;
+        default: tone(520, 0.08, 'sine', 0.06);
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  var STEP_SFX = { watch: 'watch', 'slide-off': 'slide-off', notch: 'notch',
+    'old-out': 'old-out', 'new-in': 'new-in', snap: 'snap', remount: 'remount',
+    'app-check': 'app-check', abort: 'abort' };
+
   function cellHTML(kind, i) {
     var pol = i % 2 === 0 ? '+' : '−';
     return '<div class="bsp-cell bsp-cell-' + kind + '" data-bsp-cell="' + kind + i + '" aria-hidden="true">' +
@@ -300,7 +415,9 @@
       '<button type="button" class="bsp-btn bsp-btn-primary" data-bsp-studio="play">▶ Play rehearsal</button>' +
       '<button type="button" class="bsp-btn" data-bsp-studio="auto" aria-pressed="false">⟳ Auto-rotate</button>' +
       '<button type="button" class="bsp-btn" data-bsp-studio="explode">💥 Exploded view</button>' +
-      '<button type="button" class="bsp-btn" data-bsp-studio="reset-view">Reset view</button></div>' +
+      '<button type="button" class="bsp-btn" data-bsp-studio="reset-view">Reset view</button>' +
+      '<button type="button" class="bsp-btn" data-bsp-studio="sound" aria-pressed="' + soundOn() + '">' +
+      (soundOn() ? '🔊 Sound on' : '🔇 Sound off') + '</button></div>' +
       '<label class="bsp-field bsp-scrub">Exploded amount' +
       '<input type="range" min="0" max="100" value="0" data-bsp-explode aria-label="Exploded view amount"></label>' +
       '<label class="bsp-field bsp-scrub">Rehearsal step' +
@@ -388,7 +505,7 @@
     studio.step = Math.max(0, Math.min(STEPS.length - 1, i));
     studio.scene = JSON.parse(JSON.stringify(STEPS[studio.step].scene));
     studio.explode = studio.scene.door;
-    if (!silent) haptic(STEPS[studio.step].id === 'abort' ? 'alert' : 'tap');
+    if (!silent) { haptic(STEPS[studio.step].id === 'abort' ? 'alert' : 'tap'); sfx(STEP_SFX[STEPS[studio.step].id] || 'tap'); }
     applyScene();
   }
   function setExplode(t) {
@@ -457,7 +574,7 @@
     studio.practice.msg = msg;
     if (studio.practiceTimer) { clearInterval(studio.practiceTimer); studio.practiceTimer = 0; }
     haptic(success ? 'confirm' : 'alert');
-    if (success) confetti();
+    if (success) { confetti(); sfx('fanfare'); } else sfx('wrong');
     applyScene();
   }
   function startPractice() {
@@ -478,10 +595,10 @@
       setStep(8, true); return;
     }
     if (i !== pr.idx) {
-      pr.msg = 'Wrong step — next is “' + PRACTICE[pr.idx].label + '”. Clock is still running!';
+      sfx('wrong'); pr.msg = 'Wrong step — next is “' + PRACTICE[pr.idx].label + '”. Clock is still running!';
       haptic('alert'); applyScene(); return;
     }
-    pr.idx++; haptic('tap');
+    pr.idx++; haptic('tap'); sfx(STEP_SFX[PRACTICE[i].id] || 'tap');
     setStep(PRACTICE[i].step, true);
     if (pr.idx >= PRACTICE.length) {
       var secs = (Date.now() - pr.startedAt) / 1000;
@@ -497,7 +614,7 @@
     if (pr.idx === pr.drillAt) {
       pr.drill = true;
       pr.msg = '⚠ DUSK RETURNS! Alarm calls — hit ABORT now, not the next step!';
-      studio.scene.alarm = true; haptic('alert');
+      studio.scene.alarm = true; haptic('alert'); sfx('abort');
     } else {
       pr.msg = 'Good. Next: ' + PRACTICE[pr.idx].label;
     }
@@ -517,6 +634,7 @@
   }
   function wireStudio() {
     if (!panel || !fullMode) return;
+    panel.addEventListener('pointerdown', unlockAudio);
     var stage = q('[data-bsp-stage]');
     if (stage) {
       var drag = null;
@@ -547,10 +665,18 @@
     }
     panel.querySelectorAll('[data-bsp-studio]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        unlockAudio();
         var a = btn.getAttribute('data-bsp-studio');
+        if (a === 'sound') {
+          try { localStorage.setItem(SOUND_KEY, soundOn() ? '0' : '1'); } catch (e) {}
+          btn.setAttribute('aria-pressed', String(soundOn()));
+          btn.textContent = soundOn() ? '🔊 Sound on' : '🔇 Sound off';
+          if (soundOn()) sfx('confirm');
+          return;
+        }
         if (a === 'play') togglePlay();
         else if (a === 'auto') { setAuto(!studio.auto); haptic('tap'); }
-        else if (a === 'explode') { stopPlay(); setExplode(studio.explode > 0.5 ? 0 : 1); haptic('tap'); }
+        else if (a === 'explode') { stopPlay(); setExplode(studio.explode > 0.5 ? 0 : 1); haptic('tap'); sfx('explode'); }
         else if (a === 'reset-view') { studio.rotX = -12; studio.rotY = -18; setStep(0); }
         else if (a === 'practice-start') startPractice();
         else if (a === 'practice-abort') practiceAbort();
@@ -605,7 +731,7 @@
     if (label) label.textContent = Math.floor(elapsed) + 's';
     [30, 60, 120].forEach(function (mark) {
       if (elapsed >= mark && !timer.fired[mark]) {
-        timer.fired[mark] = true; haptic(mark >= 120 ? 'alert' : 'tap');
+        timer.fired[mark] = true; haptic(mark >= 120 ? 'alert' : 'tap'); sfx('timer-' + mark);
         if (note) note.textContent = mark === 30 ? '30s — halfway to target'
           : mark === 60 ? '60s — target passed, wrap up now' : '120s — ABORT. Walk away.';
         if (mark === 120) setTimerMsg('120 seconds. Abort now: put it back as it was and walk away. Next recess.');
@@ -702,7 +828,8 @@
     refresh: render,
     studio: { steps: STEPS, practice: PRACTICE, setStep: setStep, setExplode: setExplode,
       sceneState: function () { return JSON.parse(JSON.stringify(studio.scene)); },
-      stepIndex: function () { return studio.step; } }
+      stepIndex: function () { return studio.step; }, sfx: sfx, soundOn: soundOn,
+      sfxAllowed: sfxAllowed, unlockAudio: unlockAudio, lastSfx: function () { return lastSfx; } }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
