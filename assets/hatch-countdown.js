@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.1.5.3 — Estimated hatch countdown (additive, guarded)
+/* OrnOps x WeatherOps v17.1.6.0 — Estimated hatch countdown (additive, guarded)
    Nest #1 (staghorn fern, back deck): Dusk & Kestrel, 3 eggs, incubation
    from 20 Dec 2026, estimated hatch window 1-3 Jan 2027, Melbourne time.
 
@@ -23,7 +23,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteHatchCountdown) return;
 
-  var VERSION = '17.1.5.3';
+  var VERSION = '17.1.6.0';
   /* Melbourne midnights in UTC (AEDT, UTC+11, throughout the window). */
   var WINDOW_OPEN_MS = Date.parse('2026-12-31T13:00:00Z');  /* 1 Jan 2027 00:00 Melbourne */
   var WINDOW_CLOSE_MS = Date.parse('2027-01-03T13:00:00Z'); /* 4 Jan 2027 00:00 Melbourne */
