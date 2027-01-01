@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.2.5.0 — Feeding Analytics
+
+1 January 2027, based on v17.2.4.0. Roadmap Phase 3. New additive assets/feeding-analytics.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Feeding Analytics, Henry: two-tap visit log with Dusk/Kestrel/uncertain and food tally. Intervals and per-adult stats labelled; uncertain excluded per-adult, counted in totals. Register 43, chick not confirmed out. Next 17.2.6.0 Behaviour Laboratory.
+
+---
+
 # OrnOps × WeatherOps v17.2.4.0 — Brood Intelligence
 
 1 January 2027, based on v17.2.3.0. Roadmap Phase 3. New additive assets/brood-intelligence.js/css, wired launcher/OrnOps/WeatherOps/roadmap (VR quiet), all 3 SW caches, pill + palette + summary card. Brood Intelligence, Henry: Egg/Chick 1/2/3 cards, names when you choose them, firsts log. Observed milestones split from typical reference; chick not confirmed out, no false attribution. Register 43, chick not confirmed out. Next 17.2.5.0 Feeding Analytics.
