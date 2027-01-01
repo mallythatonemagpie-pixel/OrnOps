@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.4.0 — 120 Hz Smooth Display & Refresh-Rate Controller */
+/* OrnOps x WeatherOps v17.2.5.0 — 120 Hz Smooth Display & Refresh-Rate Controller */
 (function(){
   'use strict';
   const MODE_KEY = 'suitehub_hz_mode_v1'; // 'auto' | '60' | 'eco'
