@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.2.1.0';
+  const CURRENT_VERSION = '17.2.1.1';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.2.1.1',date:'Jan 1, 2027',title:'Battery Studio ultra graphics + selection fix',items:[
+      'Bug fixed, Henry: dragging the Battery Swap Studio no longer pops up the browser text-selection menu. Reading text still selects normally.',
+      'Ultra graphics touch-up: richer light, glass reflections, contact shadows and metallic AA L91 cells on the Blink Outdoor 2K+ scene — still offline, phone-friendly.',
+      'Exact two-cell procedure unchanged, register stays at 43, chick not confirmed out. Next: 17.2.2.0 Incubation Intelligence.'
+    ]},
     {ver:'17.2.1.0',date:'Jan 1, 2027',title:'Nest Watch 2.0.0.0',items:[
       'Nest Watch 2.0.0.0, Henry: the whole Nest #1 story on one screen. Tap the Nest pill or search Nest Watch overview.',
       'Stage banner first (hatching window, chick not confirmed out), today / this week / season counts, attendance, latest timeline — all from your genuine register, with coverage honesty.',
