@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.2.1.1 — Battery Studio ultra graphics + selection fix
+
+Patch · 1 January 2027. Based on v17.2.1.0 (Nest Watch, live verified). Henry screenshot 20:55: browser text-selection popup over Battery Swap Studio when tapping/dragging, plus "touch up the batterys modules make ultra graphics".
+
+Fix in `assets/battery-swap.css`: `user-select:none` / `-webkit-user-select:none` / `-webkit-touch-callout:none` on the studio stage and all interactive controls/pills/toolbars, `touch-action:none` on the drag stage, manipulation on buttons; reading paragraphs/list text remains selectable. Ultra graphics: layered radial light, glass sheen (hidden on ≤420px phones and reduced-motion/eco for performance), contact shadow, drop shadows, richer gradients/reflections on Blink camera body, lens, door, metallic AA L91 cells, mount ball and opening tool, nest shadow — pure CSS, offline, exact Blink Outdoor 2K+ two-cell procedure unchanged. Register stays at 43, chick not confirmed out.
+
+Roadmap data: `declaredVersion` 17.2.1.1, completed entry added; next feature 17.2.2.0 Incubation Intelligence. Version aligned everywhere declared; What's New prepended.
+
+---
+
 # OrnOps × WeatherOps v17.2.1.0 — Nest Watch 2.0.0.0
 
 Private feature release · 1 January 2027. Based on v17.2.0.0 (Individual Intelligence, preserved). Henry approved; roadmap release 17.2.1.0 Nest Watch 2.0.0.0, Phase 3, in strict sequence.

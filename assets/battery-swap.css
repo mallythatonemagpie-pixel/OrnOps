@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.1.0 — Battery Swap Plan (Aurora glass, phone-first) */
+/* OrnOps x WeatherOps v17.2.1.1 — Battery Swap Plan (Aurora glass, phone-first) */
 .bsp-panel{margin:14px 0;padding:16px;border-radius:18px;color:#e8f5ee;
   background:linear-gradient(160deg,rgba(16,42,36,.92),rgba(10,26,30,.94));
   border:1px solid rgba(110,231,183,.28);box-shadow:0 12px 32px rgba(0,0,0,.35);
@@ -53,7 +53,7 @@
 .bsp-summary .bsp-btn{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.bsp-ring-fg{transition:none}}
 .bsp-still .bsp-ring-fg{transition:none}
-/* ---- Battery Swap Studio v17.2.1.0 ---- */
+/* ---- Battery Swap Studio v17.2.1.1 ---- */
 .bsp-studio{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid rgba(110,231,183,.22);
   border-radius:14px;padding:14px;min-width:0}
 .bsp-studio-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
@@ -137,7 +137,7 @@
 .bsp-still .bsp-scene,.bsp-still .bsp-door,.bsp-still .bsp-cell{transition:none}
 .bsp-still .bsp-led-on,.bsp-still .bsp-alarm,.bsp-still .bsp-abort-live{animation:none}
 
-/* ---- Blink Outdoor 2K+ exact-match additions v17.2.1.0 ---- */
+/* ---- Blink Outdoor 2K+ exact-match additions v17.2.1.1 ---- */
 .bsp-cam{transition:transform .9s cubic-bezier(.22,1,.36,1)}
 .bsp-notch{position:absolute;left:50%;bottom:3px;width:22px;height:5px;margin-left:-11px;border-radius:3px;background:rgba(0,0,0,.65);border:1px solid rgba(252,211,77,.8)}
 .bsp-mount{position:absolute;left:50%;top:172px;width:90px;margin-left:-45px;text-align:center;transform:translateZ(-30px);pointer-events:none}
@@ -147,3 +147,51 @@
 .bsp-app{position:absolute;top:44px;left:50%;transform:translateX(-50%);z-index:8;white-space:nowrap;background:rgba(6,60,44,.94);color:#a7f3d0;border:1px solid #34d399;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.82rem}
 @media(prefers-reduced-motion:reduce){.bsp-cam,.bsp-tool{transition:none}}
 .bsp-still .bsp-cam,.bsp-still .bsp-tool{transition:none}
+
+/* ---- v17.2.1.1 selection-popup fix + Ultra graphics ---- */
+/* Dragging/tapping the studio must never summon the browser
+   text-selection / callout popup (Henry screenshot 1 Jan 20:55). */
+.bsp-stage,.bsp-stage *,.bsp-studio-controls,.bsp-chips,.bsp-chip,
+.bsp-targets,.bsp-target,.bsp-btn,.bsp-verdict,.bsp-ring-centre,
+.nw-toggle,.nw-panel button,.indiv-toggle,.indiv-panel button,
+[class$="-toggle"],[class*="-pill"]{
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.bsp-stage{touch-action:none}
+.bsp-chip,.bsp-target,.bsp-btn{touch-action:manipulation}
+/* Reading content stays selectable. */
+.bsp-panel p,.bsp-panel li,.bsp-caption{user-select:text;-webkit-user-select:text}
+.bsp-caption{pointer-events:none}
+/* Ultra: layered light, glass, reflections, contact shadows. */
+.bsp-stage{background:
+  radial-gradient(60% 42% at 50% 12%,rgba(190,255,225,.34),transparent 70%),
+  radial-gradient(120% 90% at 50% 0%,rgba(52,211,153,.26),rgba(6,24,20,.94) 62%),
+  linear-gradient(180deg,#0e3a34,#05161a)}
+.bsp-stage::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.10) 45%,transparent 60%);
+  mix-blend-mode:screen}
+.bsp-stage::after{content:"";position:absolute;left:8%;right:8%;bottom:26px;height:34px;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 50%,rgba(0,0,0,.62),transparent 72%);filter:blur(3px)}
+.bsp-cam{filter:drop-shadow(0 22px 22px rgba(0,0,0,.55))}
+.bsp-cam-front{background:linear-gradient(150deg,#2c6a5c,#123c35 55%,#0a2823);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -14px 24px rgba(0,0,0,.45)}
+.bsp-cam-top{background:linear-gradient(180deg,#3a8572,#1d5046)}
+.bsp-cam-side{background:linear-gradient(90deg,#0e3029,#27685a)}
+.bsp-lens{background:radial-gradient(circle at 34% 28%,#fff 0 6%,#bfe9ff 12%,#2b6cb0 38%,#081c30 74%);
+  box-shadow:0 0 0 2px rgba(167,243,208,.7),0 6px 14px rgba(0,0,0,.5),inset 0 0 16px rgba(0,0,0,.75)}
+.bsp-door{background:linear-gradient(150deg,#33806d,#17463c 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 16px rgba(0,0,0,.4)}
+.bsp-cell{box-shadow:0 6px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -6px 9px rgba(0,0,0,.28)}
+.bsp-cell-new{background:linear-gradient(180deg,#d9fbe9,#5eead4 38%,#10b981 62%,#065f46)}
+.bsp-cell-old{background:linear-gradient(180deg,#efe3c2,#b8a678 55%,#6f5f3d)}
+.bsp-cell-cap{background:linear-gradient(180deg,#fff,#94a3b8)}
+.bsp-nest{filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))}
+.bsp-ball{background:radial-gradient(circle at 32% 26%,#fff,#6ee7b7 42%,#14532d 88%);
+  box-shadow:0 8px 14px rgba(0,0,0,.5)}
+.bsp-tool{background:linear-gradient(180deg,#fff,#cbd5e1 55%,#7c8aa0);
+  box-shadow:0 6px 12px rgba(0,0,0,.45)}
+.bsp-caption{background:linear-gradient(180deg,rgba(8,34,28,.92),rgba(4,20,17,.94));
+  box-shadow:0 10px 24px rgba(0,0,0,.4)}
+@media(max-width:420px){.bsp-stage::before{display:none}} /* phone perf cap */
+@media(prefers-reduced-motion:reduce){.bsp-stage::before{display:none}}
+.bsp-still .bsp-stage::before{display:none}
