@@ -1,3 +1,13 @@
+# OrnOps × WeatherOps v17.1.8.0 — Focus mode (Phase 2, Project Aurora)
+
+Private feature release · 1 January 2027. Based on v17.1.7.0 (Fluid interactions, preserved). Second of the couple of updates Henry asked for while out bouncing; roadmap release 17.1.8.0 Focus mode, in strict sequence.
+
+New additive `assets/focus-mode.js` + `assets/focus-mode.css`, wired into launcher, OrnOps, WeatherOps and roadmap (Horizon XR quiet), cached by all three service workers, collected into the floating toolbar as a "◎ Focus" pill, and reachable from the command palette ("Focus mode") or Shift+F; Esc always exits. Presets: Nest Focus (hatch/Dusk/Kestrel/predictions/battery/observations/quick-log cards kept), Sky Focus (radar/satellite/weather/cloud cards kept), Study Focus (notes/reference/research/roadmap cards kept) — kept cards matched by keyword, everything else tucked away (`.focus-dim`, with a "Show tucked cards (dimmed)" override), atmospheric layer hidden, floating toolbar collapses to the Focus pill, sidebars dimmed until hover, main column centred at 920px. Genuine alerts (`role="alert"`, severe-weather/warning banners) always stay visible. Optional session timer (0/15/25/45 min) with live countdown on the pill and panel, gentle tactile tick at the end (no forced exit), and a session note textarea — all persisted in `suitehub_focus_v1` {on, preset, timerMins, startedAt, note, showAll}; focus state survives reload. Enter/exit preserves scroll, route and note text (no navigation). Reduced-motion/eco: no transitions; display modes respected (Daylight pill/panel restyled). 44px targets, 16px form fields (no iOS zoom), safe-area aware, aria-pressed state. No aviation features; no observations invented — register stays at 43, chick still not confirmed out.
+
+Roadmap data: `declaredVersion` 17.1.8.0, completed entry added; next feature 17.1.9.0 Interface assurance (closes Phase 2). Version markers aligned v17.1.8.0 everywhere declared (history preserved); What's New prepended.
+
+---
+
 # OrnOps × WeatherOps v17.1.7.0 — Fluid interactions (Phase 2, Project Aurora)
 
 Private feature release · 1 January 2027. Based on v17.1.6.1 (Next Hatch Predictor, preserved). Henry asked Tim to work on a couple of project updates while out bouncing; roadmap release 17.1.7.0 Fluid interactions, built first in sequence.
