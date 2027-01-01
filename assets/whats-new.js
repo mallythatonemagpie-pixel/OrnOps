@@ -1,10 +1,15 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.1.9.0';
+  const CURRENT_VERSION = '17.2.0.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.2.0.0',date:'Jan 1, 2027',title:'Individual Intelligence 3.0.0.0',items:[
+      'Phase 3 opens, Henry: Individual Intelligence. Tap the Profiles pill or search Dusk and Kestrel profiles for their own profile pages.',
+      'Counts and timelines are auto-built from your genuine register (43 records, tester excluded) — Dusk on/off nest, Kestrel nearby, latest records, no duplicates to drift.',
+      'Pair + Eggs tab keeps it honest: which egg is cracking is still unknown and the chick is not confirmed out. Next: 17.2.1.0 Nest Watch 2.0.0.0.'
+    ]},
     {ver:'17.1.9.0',date:'Jan 1, 2027',title:'Interface assurance',items:[
       'Phase 2 closes, Henry: Interface assurance. Tap the Assurance pill or search Interface assurance for a live audit of the screen you are on — accessible names, image alt, tap targets, overflow, dialogs, motion settings and register integrity.',
       'Suite-wide fixes underneath: a clear keyboard focus ring everywhere, no sideways scrolling, and reduced-motion stillness. Copy report button if you want the results as text.',
