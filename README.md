@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.3.1.0 — Regional Intelligence
+
+2 January 2027, based on v17.3.0.0. Regional Intelligence, Henry: Ballarat, Buninyong and Central Victoria as a first-class region. Local places, elevation and frost-hollow context. Register 49. Next: 17.3.2.0 Radar Intelligence.
+
+---
+
 # OrnOps × WeatherOps v17.3.0.0 — Weather Command Centre
 
 2 January 2027, based on v17.2.9.0. Weather Command Centre, Henry: Phase 4 opens. Current conditions, forecast, warnings links and source health at a glance. Cached weather only, nothing invented; BOM for warnings. Register 49. Next: 17.3.1.0 Regional Intelligence.
