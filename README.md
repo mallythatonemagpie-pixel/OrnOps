@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.3.3.0 — Satellite Intelligence
+
+2 January 2027, based on v17.3.2.1. Satellite Intelligence, Henry: VIIRS / IR / MODIS layers, terminator and image-age honesty. Register 51 preserved, chick not yet out, Cloudflare install worker kept. Next: 17.3.4.0 Numerical Weather Prediction.
+
+---
+
 # OrnOps × WeatherOps v17.3.2.1 — Install Fix
 
 2 January 2027, based on v17.3.2.0. Real PNG icons served via Cloudflare Pages worker (text-deployable), manifests hardened for Chrome install. Dusk back 3:36pm logged, register 51, chick not yet out. Next: 17.3.3.0.
