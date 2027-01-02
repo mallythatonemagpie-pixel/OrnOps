@@ -1,10 +1,11 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.3.2.0';
+  const CURRENT_VERSION = '17.3.2.1';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.3.2.1',date:'Jan 2, 2027',title:"Install Fix",items:["Chrome install fixed, Henry: real PNG icons now served, so Install should replace Create shortcut.","Dusk back 3:36pm logged, register 51, chick not yet out. Next: 17.3.3.0."]},
     {ver:'17.3.2.0',date:'Jan 2, 2027',title:"Radar Intelligence",items:["Radar Intelligence, Henry: permitted radar layers and precipitation playback, honest timestamps.","Register 50 with Dusk out 3:32pm logged, chick not yet out. Next: 17.3.3.0."]},
     {ver:'17.3.1.0',date:'Jan 2, 2027',title:"Regional Intelligence",items:["Regional Intelligence, Henry: Ballarat, Buninyong and Central Victoria as a first-class region.","Local places, elevation and frost-hollow context. Register 49. Next: 17.3.2.0 Radar Intelligence."]},
     {ver:'17.3.0.0',date:'Jan 2, 2027',title:"Weather Command Centre",items:["Weather Command Centre, Henry: Phase 4 opens. Current conditions, forecast, warnings links and source health at a glance.","Cached weather only, nothing invented; BOM for warnings. Register 49. Next: 17.3.1.0 Regional Intelligence."]},
