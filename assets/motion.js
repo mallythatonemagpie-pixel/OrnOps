@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.8.0 — Purposeful Motion Layer (Progressive Enhancement) */
+/* OrnOps x WeatherOps v17.2.8.1 — Purposeful Motion Layer (Progressive Enhancement) */
 (function(){
   'use strict';
   const ECO_KEY = 'suitehub_eco_v1';
