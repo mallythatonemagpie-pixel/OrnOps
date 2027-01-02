@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.8.1 — Project Aurora (additive, guarded)
+/* OrnOps x WeatherOps v17.2.9.0 — Project Aurora (additive, guarded)
    Shared design-system layer: design tokens + aurora gradient identity +
    consistent card/button/chip styling hooks (assets/aurora.css), wired
    into launcher / OrnOps / WeatherOps / Horizon XR.
@@ -24,7 +24,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteAurora) return;
 
-  var VERSION = '17.2.8.1';
+  var VERSION = '17.2.9.0';
   var KEY = 'suitehub_aurora_v1';
   var ECO_KEY = 'suitehub_eco_v1';
   var DEFAULTS = { enabled: true, gradient: true, cards: true, dots: true };

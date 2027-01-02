@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.2.9.0 — Wildlife Assurance
+
+2 January 2027, based on v17.2.8.1. Wildlife Assurance, Henry: register counts, dates, duplicates and evidence gaps checked across OrnOps. Phase 3 closes. Register 49, chick not yet out, camera gap kept as a gap. Next: 17.3.0.0 Phase 4 WeatherOps.
+
+---
+
 # OrnOps × WeatherOps v17.2.8.1 — Hatch Day Two Logged
 
 2 January 2027, based on v17.2.8.0. 2 Jan observations seeded, Henry: camera gap, Dusk 2:24pm, battery swap about 2:52pm, beak in left egg 2:56pm, Dusk back 3:09pm. Register 49, chick not yet out. Next: 17.2.9.0 Wildlife assurance.
