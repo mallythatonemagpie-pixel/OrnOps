@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — Dynamic widgets (additive, guarded)
+/* OrnOps x WeatherOps v17.3.8.0 — Dynamic widgets (additive, guarded)
    Henry arranges his own dashboards. Every adaptive-dashboard grid
    (assets/adaptive-dash.js, 17.1.2.0) becomes a set of widgets — its
    direct children — that can be reordered, resized (S/M/L spans on the

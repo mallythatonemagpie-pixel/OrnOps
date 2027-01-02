@@ -1,10 +1,11 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.3.7.0';
+  const CURRENT_VERSION = '17.3.8.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.3.8.0',date:'Jan 2, 2027',title:"Environmental Monitoring",items:["Environmental Monitoring, Henry: Air quality, UV, humidity and the wider environment around the nest.","Register 52 preserved, chick not confirmed out, install worker kept. Next: 17.3.9.0 Meteorological assurance."]},
     {ver:'17.3.7.0',date:'Jan 2, 2027',title:"Wind Intelligence",items:["Wind Intelligence, Henry: Direction, gusts and flow — gust factor, cool-change shifts, nest exposure.","Huge bug check: history labels fixed, scripts checked, register 52, chick not out, install kept. Next: 17.3.8.0 Environmental Monitoring."]},
     {ver:'17.3.6.0',date:'Jan 2, 2027',title:"Severe Weather Laboratory",items:["Severe Weather Laboratory, Henry: CAPE, CIN, shear and heat intelligence — learning, not warning.","Huge bug check: history labels fixed, scripts checked, register 52, chick not out, install kept. Next: 17.3.7.0 Wind Intelligence."]},
     {ver:'17.3.5.0',date:'Jan 2, 2027',title:"Atmospheric Soundings",items:["Atmospheric Soundings, Henry: Skew-T diagrams and vertical profiles, Henry's upper-air laboratory.","Dusk settled photo 4:43pm logged, register 52, chick not yet out, install fix kept. Next: 17.3.6.0 next Phase 4 release."]},

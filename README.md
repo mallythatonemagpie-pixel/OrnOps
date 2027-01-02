@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.3.8.0 — Environmental Monitoring
+
+2 January 2027, based on v17.3.7.0. Air quality, UV, humidity and the wider environment around the nest. Register 52, chick not confirmed out, install worker kept. Next: 17.3.9.0 Meteorological assurance.
+
+---
+
 # OrnOps × WeatherOps v17.3.7.0 — Wind Intelligence
 
 2 January 2027, based on v17.3.6.0. Direction, gusts and flow — gust factor, cool-change shifts, nest exposure. Huge bug check, history labels fixed. Register 52, chick not out, install worker kept. Next: 17.3.8.0 Environmental Monitoring.

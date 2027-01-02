@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — Tester Lab 2.0 (additive, guarded)
+/* OrnOps x WeatherOps v17.3.8.0 — Tester Lab 2.0 (additive, guarded)
    Experimental feature controls, read-only diagnostics and separate TEST
    records, built on the existing Tester Lab (assets/tester-env.js) and the
    v17.0.0.27 data-assurance separation rules. Every toggle drives a real
