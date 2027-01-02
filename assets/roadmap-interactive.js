@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — Interactive roadmap engine.
+/* OrnOps x WeatherOps v17.3.8.0 — Interactive roadmap engine.
    Separate page (roadmap/index.html), laid out like OrnOps/Aurora.
    AUTO-UPDATING: done/current/next status is derived live from the suite
    version — fetched from ../release.json, falling back to the declared
@@ -6,7 +6,7 @@
    progress bars and next-release card advance by themselves. The
    "What's new" feed is read live from assets/whats-new.js.
    Data lives in assets/roadmap-data.js (single file to update).
-   v17.3.7.0: Henry asked for MORE animations and tapping — animated
+   v17.3.8.0: Henry asked for MORE animations and tapping — animated
    timeline + count-ups, spring accordions, ripples/press glow, swipe
    chips, scroll-reveal, hatch egg pulse, pin/star favourites,
    filter FLIP/fade, confetti-lite. Reduced-motion/eco disables all. */
@@ -61,7 +61,7 @@
     } catch (e) {}
   }
 
-  /* ---- v17.3.7.0 motion layer ---- */
+  /* ---- v17.3.8.0 motion layer ---- */
   function ecoMode() {
     try { return localStorage.getItem('suitehub_eco_v1') === '1'; } catch (e) { return false; }
   }

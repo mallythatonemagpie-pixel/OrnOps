@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — Data assurance (additive, guarded)
+/* OrnOps x WeatherOps v17.3.8.0 — Data assurance (additive, guarded)
    Backup, restoration and observation integrity checks for the OrnOps
    notebook (Dusk & Kestrel nest records).
 

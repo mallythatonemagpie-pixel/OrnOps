@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — Battery Swap Plan (Aurora glass, phone-first) */
+/* OrnOps x WeatherOps v17.3.8.0 — Battery Swap Plan (Aurora glass, phone-first) */
 .bsp-panel{margin:14px 0;padding:16px;border-radius:18px;color:#e8f5ee;
   background:linear-gradient(160deg,rgba(16,42,36,.92),rgba(10,26,30,.94));
   border:1px solid rgba(110,231,183,.28);box-shadow:0 12px 32px rgba(0,0,0,.35);
@@ -53,7 +53,7 @@
 .bsp-summary .bsp-btn{margin-top:6px}
 @media(prefers-reduced-motion:reduce){.bsp-ring-fg{transition:none}}
 .bsp-still .bsp-ring-fg{transition:none}
-/* ---- Battery Swap Studio v17.3.7.0 ---- */
+/* ---- Battery Swap Studio v17.3.8.0 ---- */
 .bsp-studio{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid rgba(110,231,183,.22);
   border-radius:14px;padding:14px;min-width:0}
 .bsp-studio-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
@@ -137,7 +137,7 @@
 .bsp-still .bsp-scene,.bsp-still .bsp-door,.bsp-still .bsp-cell{transition:none}
 .bsp-still .bsp-led-on,.bsp-still .bsp-alarm,.bsp-still .bsp-abort-live{animation:none}
 
-/* ---- Blink Outdoor 2K+ exact-match additions v17.3.7.0 ---- */
+/* ---- Blink Outdoor 2K+ exact-match additions v17.3.8.0 ---- */
 .bsp-cam{transition:transform .9s cubic-bezier(.22,1,.36,1)}
 .bsp-notch{position:absolute;left:50%;bottom:3px;width:22px;height:5px;margin-left:-11px;border-radius:3px;background:rgba(0,0,0,.65);border:1px solid rgba(252,211,77,.8)}
 .bsp-mount{position:absolute;left:50%;top:172px;width:90px;margin-left:-45px;text-align:center;transform:translateZ(-30px);pointer-events:none}
@@ -148,7 +148,7 @@
 @media(prefers-reduced-motion:reduce){.bsp-cam,.bsp-tool{transition:none}}
 .bsp-still .bsp-cam,.bsp-still .bsp-tool{transition:none}
 
-/* ---- v17.3.7.0 selection-popup fix + Ultra graphics ---- */
+/* ---- v17.3.8.0 selection-popup fix + Ultra graphics ---- */
 /* Dragging/tapping the studio must never summon the browser
    text-selection / callout popup (Henry screenshot 1 Jan 20:55). */
 .bsp-stage,.bsp-stage *,.bsp-studio-controls,.bsp-chips,.bsp-chip,
@@ -196,7 +196,7 @@
 @media(prefers-reduced-motion:reduce){.bsp-stage::before{display:none}}
 .bsp-still .bsp-stage::before{display:none}
 
-/* ---- v17.3.7.0 deck below nest + Dusk on abort (Henry 21:02) ---- */
+/* ---- v17.3.8.0 deck below nest + Dusk on abort (Henry 21:02) ---- */
 .bsp-stage{height:380px}
 @media(max-width:420px){.bsp-stage{height:392px}}
 .bsp-cam{top:42px} /* camera clearly above */
