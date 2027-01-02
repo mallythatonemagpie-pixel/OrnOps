@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.1.0 — Unified Web Audio SFX Engine */
+/* OrnOps x WeatherOps v17.3.2.0 — Unified Web Audio SFX Engine */
 (function(){
   'use strict';
   const SFX_KEY = 'weatherops_sfx_v15';
