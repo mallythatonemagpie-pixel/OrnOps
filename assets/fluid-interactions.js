@@ -1,11 +1,11 @@
-/* OrnOps x WeatherOps v17.3.2.0 — Fluid interactions (Phase 2 Aurora)
+/* OrnOps x WeatherOps v17.3.2.1 — Fluid interactions (Phase 2 Aurora)
    Levels Off/Soft/Full persisted suitehub_fluid_v1. Spring press, drawer/
    palette/dialog motion (CSS), scroll-reveal cards, frame-budget sampler.
    Reduced-motion or eco forces still. VR quiet. Guarded throughout. */
 (function(){
 'use strict';
 if(typeof window!=='undefined'&&window.SuiteFluid)return;
-var VERSION='17.3.2.0',KEY='suitehub_fluid_v1',ECO='suitehub_eco_v1';
+var VERSION='17.3.2.1',KEY='suitehub_fluid_v1',ECO='suitehub_eco_v1';
 var LEVELS=['off','soft','full'];
 function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function kind(){var p='';try{p=location.pathname||'';}catch(e){}
