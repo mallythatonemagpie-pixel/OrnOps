@@ -1,10 +1,11 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.3.0.0';
+  const CURRENT_VERSION = '17.3.1.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.3.1.0',date:'Jan 2, 2027',title:"Regional Intelligence",items:["Regional Intelligence, Henry: Ballarat, Buninyong and Central Victoria as a first-class region.","Local places, elevation and frost-hollow context. Register 49. Next: 17.3.2.0 Radar Intelligence."]},
     {ver:'17.3.0.0',date:'Jan 2, 2027',title:"Weather Command Centre",items:["Weather Command Centre, Henry: Phase 4 opens. Current conditions, forecast, warnings links and source health at a glance.","Cached weather only, nothing invented; BOM for warnings. Register 49. Next: 17.3.1.0 Regional Intelligence."]},
     {ver:'17.2.9.0',date:'Jan 2, 2027',title:"Wildlife Assurance",items:["Wildlife Assurance, Henry: register counts, dates, duplicates and evidence gaps checked across OrnOps. Phase 3 closes.","Register 49, chick not yet out, camera gap kept as a gap. Next: 17.3.0.0 Phase 4 WeatherOps."]},
     {ver:'17.2.8.1',date:'Jan 2, 2027',title:"Hatch Day Two Logged",items:["2 Jan observations seeded, Henry: camera gap, Dusk 2:24pm, battery swap about 2:52pm, beak in left egg 2:56pm, Dusk back 3:09pm.","Register 49, chick not yet out. Next: 17.2.9.0 Wildlife assurance."]},
