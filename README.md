@@ -1,4 +1,10 @@
-# OrnOps × WeatherOps v17.3.3.0 — Satellite Intelligence
+# OrnOps × WeatherOps v17.3.4.0 — Numerical Weather Prediction
+
+2 January 2027, based on v17.3.3.0. Numerical Weather Prediction, Henry: model comparison and forecast disagreement, uncertainty instead of one fake-certain line. Register 51 preserved, chick not yet out, Cloudflare install worker kept. Next: 17.3.5.0 Atmospheric Soundings.
+
+---
+
+# OrnOps × WeatherOps v17.3.4.0 — Satellite Intelligence
 
 2 January 2027, based on v17.3.2.1. Satellite Intelligence, Henry: VIIRS / IR / MODIS layers, terminator and image-age honesty. Register 51 preserved, chick not yet out, Cloudflare install worker kept. Next: 17.3.4.0 Numerical Weather Prediction.
 
@@ -6,13 +12,13 @@
 
 # OrnOps × WeatherOps v17.3.2.1 — Install Fix
 
-2 January 2027, based on v17.3.2.0. Real PNG icons served via Cloudflare Pages worker (text-deployable), manifests hardened for Chrome install. Dusk back 3:36pm logged, register 51, chick not yet out. Next: 17.3.3.0.
+2 January 2027, based on v17.3.2.0. Real PNG icons served via Cloudflare Pages worker (text-deployable), manifests hardened for Chrome install. Dusk back 3:36pm logged, register 51, chick not yet out. Next: 17.3.4.0.
 
 ---
 
 # OrnOps × WeatherOps v17.3.2.0 — Radar Intelligence
 
-2 January 2027, based on v17.3.1.0. Radar Intelligence, Henry: permitted radar layers and precipitation playback, honest timestamps. Register 50 with Dusk out 3:32pm logged, chick not yet out. Next: 17.3.3.0.
+2 January 2027, based on v17.3.1.0. Radar Intelligence, Henry: permitted radar layers and precipitation playback, honest timestamps. Register 50 with Dusk out 3:32pm logged, chick not yet out. Next: 17.3.4.0.
 
 ---
 
