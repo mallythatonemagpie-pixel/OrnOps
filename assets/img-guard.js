@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — broken-image guard.
+/* OrnOps x WeatherOps v17.3.8.0 — broken-image guard.
    Binary assets (PNG/WebP) may be absent on text-only deploys; never
    show a broken-image glyph. Failed images are hidden in place
    (layout kept) and marked data-img-missing. The launcher Dusk card
