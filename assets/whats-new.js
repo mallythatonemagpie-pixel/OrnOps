@@ -1,10 +1,11 @@
 /* OrnOps x WeatherOps v16.2.1 — Shared "What's New in This Update" Modal */
 (function(){
   'use strict';
-  const CURRENT_VERSION = '17.2.8.1';
+  const CURRENT_VERSION = '17.2.9.0';
   const SEEN_KEY = 'suitehub_seen_ver_v1';
 
   const RELEASES = [
+    {ver:'17.2.9.0',date:'Jan 2, 2027',title:"Wildlife Assurance",items:["Wildlife Assurance, Henry: register counts, dates, duplicates and evidence gaps checked across OrnOps. Phase 3 closes.","Register 49, chick not yet out, camera gap kept as a gap. Next: 17.3.0.0 Phase 4 WeatherOps."]},
     {ver:'17.2.8.1',date:'Jan 2, 2027',title:"Hatch Day Two Logged",items:["2 Jan observations seeded, Henry: camera gap, Dusk 2:24pm, battery swap about 2:52pm, beak in left egg 2:56pm, Dusk back 3:09pm.","Register 49, chick not yet out. Next: 17.2.9.0 Wildlife assurance."]},
     {ver:'17.2.8.0',date:'Jan 1, 2027',title:"Seasonal Intelligence",items:[
       "Seasonal Intelligence, Henry: 2026\u201327 baseline \u2014 first egg 18 Dec, clutch 3, hatch 1\u20133 Jan, fledge 13\u201317 Jan.",
