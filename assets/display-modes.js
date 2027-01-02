@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — Display modes (Phase 2 Aurora)
+/* OrnOps x WeatherOps v17.3.8.0 — Display modes (Phase 2 Aurora)
    Midnight / Aurora / Daylight / OLED black, suite-wide persisted in
    suitehub_display_mode_v1 {mode, auto, perApp:{}}. Optional auto by
    Melbourne time: Daylight 07:00-17:59, Aurora 18:00-21:59,

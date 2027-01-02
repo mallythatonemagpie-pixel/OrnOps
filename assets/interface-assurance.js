@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — Interface assurance (Phase 2 close)
+/* OrnOps x WeatherOps v17.3.8.0 — Interface assurance (Phase 2 close)
    Live accessibility/interface audit + diagnostics: accessible names,
    image alt, tap targets, horizontal overflow, focus visibility,
    reduced-motion/eco state, display mode, register integrity count.
@@ -6,7 +6,7 @@
 (function(){
 'use strict';
 if(typeof window!=='undefined'&&window.SuiteAssurance)return;
-var VERSION='17.3.7.0';
+var VERSION='17.3.8.0';
 function kind(){var p='';try{p=location.pathname||'';}catch(e){}
  if(/\/ornops(\/|$)/i.test(p))return'ornops';if(/\/weatherops(\/|$)/i.test(p))return'weatherops';
  if(/\/vr(\/|$)/i.test(p))return'vr';if(/\/roadmap(\/|$)/i.test(p))return'roadmap';return'launcher';}

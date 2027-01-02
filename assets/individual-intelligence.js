@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — Individual Intelligence 3.0.0.0
+/* OrnOps x WeatherOps v17.3.8.0 — Individual Intelligence 3.0.0.0
    Phase 3 OrnOps Wildlife Intelligence opens: Dusk & Kestrel profiles
    auto-built ONLY from genuine register records (tester excluded),
    relationship map, Egg 1/2/3 identity-uncertain cards. Chick not
@@ -7,7 +7,7 @@
 (function(){
 'use strict';
 if(typeof window!=='undefined'&&window.SuiteIndividuals)return;
-var VERSION='17.3.7.0';
+var VERSION='17.3.8.0';
 function kind(){var p='';try{p=location.pathname||'';}catch(e){}
  if(/\/ornops(\/|$)/i.test(p))return'ornops';if(/\/weatherops(\/|$)/i.test(p))return'weatherops';
  if(/\/vr(\/|$)/i.test(p))return'vr';if(/\/roadmap(\/|$)/i.test(p))return'roadmap';return'launcher';}
