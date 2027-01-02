@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "version": "17.3.2.0",
+  "version": "17.3.2.1",
   "name": "OrnOps × WeatherOps — Field Suite",
   "short_name": "Field Suite",
   "description": "Suite launcher for OrnOps Nest Watch, WeatherOps Project Atmosphere and Horizon XR.",
@@ -51,6 +51,12 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "./ornops/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
@@ -93,5 +99,6 @@
         }
       ]
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }

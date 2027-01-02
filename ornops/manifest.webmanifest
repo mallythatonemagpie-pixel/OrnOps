@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "version": "17.3.2.0",
+  "version": "17.3.2.1",
   "name": "OrnOps Tester Lab",
   "short_name": "OrnOps",
   "description": "Keep a seasonal field journal, review observations and explore the anatomy of a blackbird nest.",
@@ -51,6 +51,12 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
@@ -80,5 +86,6 @@
         }
       ]
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }
