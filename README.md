@@ -1,18 +1,24 @@
+# OrnOps × WeatherOps v17.3.6.0 — Severe Weather Laboratory
+
+2 January 2027, based on v17.3.5.0. CAPE, CIN, shear and heat intelligence — learning, not warning. Huge bug check, history labels fixed. Register 52, chick not out, install worker kept. Next: 17.3.7.0 Wind Intelligence.
+
+---
+
 # OrnOps × WeatherOps v17.3.5.0 — Atmospheric Soundings
 
 2 January 2027, based on v17.3.4.0. Atmospheric Soundings, Henry: Skew-T diagrams and vertical profiles, Henry's upper-air laboratory. Dusk settled photo 4:43pm logged, register 52, chick not yet out, Cloudflare install worker kept. Next: 17.3.6.0 next Phase 4 release.
 
 ---
 
-# OrnOps × WeatherOps v17.3.5.0 — Numerical Weather Prediction
+# OrnOps × WeatherOps v17.3.4.0 — Numerical Weather Prediction
 
 2 January 2027, based on v17.3.3.0. Numerical Weather Prediction, Henry: model comparison and forecast disagreement, uncertainty instead of one fake-certain line. Register 51 preserved, chick not yet out, Cloudflare install worker kept. Next: 17.3.5.0 Atmospheric Soundings.
 
 ---
 
-# OrnOps × WeatherOps v17.3.5.0 — Satellite Intelligence
+# OrnOps × WeatherOps v17.3.3.0 — Satellite Intelligence
 
-2 January 2027, based on v17.3.2.1. Satellite Intelligence, Henry: VIIRS / IR / MODIS layers, terminator and image-age honesty. Register 51 preserved, chick not yet out, Cloudflare install worker kept. Next: 17.3.5.0 Numerical Weather Prediction.
+2 January 2027, based on v17.3.2.1. Satellite Intelligence, Henry: VIIRS / IR / MODIS layers, terminator and image-age honesty. Register 51 preserved, chick not yet out, Cloudflare install worker kept. Next: 17.3.4.0 Numerical Weather Prediction.
 
 ---
 
