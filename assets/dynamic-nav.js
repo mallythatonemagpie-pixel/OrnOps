@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.8.0 — Dynamic sidebars (additive, guarded)
+/* OrnOps x WeatherOps v17.2.8.1 — Dynamic sidebars (additive, guarded)
    Searchable navigation, favourites and recently visited, layered over the
    existing sidebars without replacing them:
 
@@ -28,7 +28,7 @@
   'use strict';
   if (typeof window !== 'undefined' && window.SuiteDynamicNav) return;
 
-  var VERSION = '17.2.8.0';
+  var VERSION = '17.2.8.1';
   var KEY = 'suitehub_dynav_v1';
   var MAX_FAVS = 12, MAX_RECENTS = 6, SHOW_RECENTS = 5;
 
