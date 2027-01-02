@@ -6,7 +6,7 @@
    so the timeline auto-advances as versions ship. Every version is
    four-part x.y.z.w, sequential, no jumping. */
 window.SuiteRoadmapData = {
- "declaredVersion": "17.3.2.1",
+ "declaredVersion": "17.3.3.0",
  "sourceDoc": "HUGE-ROADMAP-2027.md",
  "updated": "1 January 2027",
  "phases": [
@@ -1744,7 +1744,11 @@ window.SuiteRoadmapData = {
   {"v": "17.2.6.0", "title": "Behaviour Laboratory"},
   {"v": "17.2.6.1", "title": "Egg Development Studio Ultra"},
   {"v": "17.2.6.2", "title": "Pair & Feed Ultra"},
-  {"v": "17.2.6.3", "title": "Nest #1 Pair Profiles Ultra"}
+  {"v": "17.2.6.3", "title": "Nest #1 Pair Profiles Ultra"},
+  {
+   "v": "17.3.3.0",
+   "title": "Satellite Intelligence"
+  }
  ],
  "hatch": {
   "events": [
