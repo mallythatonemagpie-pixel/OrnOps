@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — iPhone install hint (additive, guarded)
+/* OrnOps x WeatherOps v17.3.8.0 — iPhone install hint (additive, guarded)
    iOS Safari has no automatic install prompt (no beforeinstallprompt), so
    installing on iPhone is manual: Share -> Add to Home Screen. This layer
    shows one honest, dismissible hint explaining exactly that, ONLY when

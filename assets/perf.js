@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — Performance layer (additive, guarded)
+/* OrnOps x WeatherOps v17.3.8.0 — Performance layer (additive, guarded)
    Shared helpers for the v28 performance pass: eco / reduced-motion /
    hidden-tab checks, particle caps, debounce/throttle, identical-write
    storage dedupe, and pausing CSS animations while the tab is hidden.
