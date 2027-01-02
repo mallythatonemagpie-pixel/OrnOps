@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.3.2.0 — Radar Intelligence
+
+2 January 2027, based on v17.3.1.0. Radar Intelligence, Henry: permitted radar layers and precipitation playback, honest timestamps. Register 50 with Dusk out 3:32pm logged, chick not yet out. Next: 17.3.3.0.
+
+---
+
 # OrnOps × WeatherOps v17.3.1.0 — Regional Intelligence
 
 2 January 2027, based on v17.3.0.0. Regional Intelligence, Henry: Ballarat, Buninyong and Central Victoria as a first-class region. Local places, elevation and frost-hollow context. Register 49. Next: 17.3.2.0 Radar Intelligence.
