@@ -1,3 +1,9 @@
+# OrnOps × WeatherOps v17.3.7.0 — Wind Intelligence
+
+2 January 2027, based on v17.3.6.0. Direction, gusts and flow — gust factor, cool-change shifts, nest exposure. Huge bug check, history labels fixed. Register 52, chick not out, install worker kept. Next: 17.3.8.0 Environmental Monitoring.
+
+---
+
 # OrnOps × WeatherOps v17.3.6.0 — Severe Weather Laboratory
 
 2 January 2027, based on v17.3.5.0. CAPE, CIN, shear and heat intelligence — learning, not warning. Huge bug check, history labels fixed. Register 52, chick not out, install worker kept. Next: 17.3.7.0 Wind Intelligence.
