@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.3.7.0 — Research Analytics & Field Monograph */
+/* OrnOps x WeatherOps v17.3.8.0 — Research Analytics & Field Monograph */
 (function(){
   'use strict';
   const DIST_KEY = 'ornops_disturbance_v1516';
