@@ -1,4 +1,4 @@
-/* OrnOps x WeatherOps v17.2.8.1 — Interface assurance (Phase 2 close)
+/* OrnOps x WeatherOps v17.2.9.0 — Interface assurance (Phase 2 close)
    Live accessibility/interface audit + diagnostics: accessible names,
    image alt, tap targets, horizontal overflow, focus visibility,
    reduced-motion/eco state, display mode, register integrity count.
@@ -6,7 +6,7 @@
 (function(){
 'use strict';
 if(typeof window!=='undefined'&&window.SuiteAssurance)return;
-var VERSION='17.2.8.1';
+var VERSION='17.2.9.0';
 function kind(){var p='';try{p=location.pathname||'';}catch(e){}
  if(/\/ornops(\/|$)/i.test(p))return'ornops';if(/\/weatherops(\/|$)/i.test(p))return'weatherops';
  if(/\/vr(\/|$)/i.test(p))return'vr';if(/\/roadmap(\/|$)/i.test(p))return'roadmap';return'launcher';}
@@ -64,7 +64,7 @@ function render(){if(!panel)return;var r=last||audit();
  var box=panel.querySelector('[data-assurance-results]');if(!box)return;
  box.innerHTML='<p class="assurance-summary" role="status">'+r.pass+' pass · '+r.warn+' to check · '+r.app+'</p>'+
   r.checks.map(function(c){return '<div class="assurance-row '+(c.ok?'ok':'warn')+'"><span aria-hidden="true">'+(c.ok?'✓':'!')+'</span><div><strong>'+c.label+'</strong><small>'+c.detail+'</small></div></div>';}).join('')+
-  '<p class="assurance-note">Phase 2 (Project Aurora) closes with this release. Honest limits: headless/jsdom checks plus this on-device audit; no physical iPhone/S23/Quest pass claimed. Next: 17.2.8.1 Individual Intelligence 3.0.0.0.</p>';}
+  '<p class="assurance-note">Phase 2 (Project Aurora) closes with this release. Honest limits: headless/jsdom checks plus this on-device audit; no physical iPhone/S23/Quest pass claimed. Next: 17.2.9.0 Individual Intelligence 3.0.0.0.</p>';}
 function buildPanel(){try{
  panel=document.createElement('div');panel.className='assurance-panel';
  panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Interface assurance diagnostics');
