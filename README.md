@@ -1,6 +1,6 @@
 # OrnOps × WeatherOps v17.3.5.0 — Atmospheric Soundings
 
-2 January 2027, based on v17.3.4.0. Atmospheric Soundings, Henry: Skew-T diagrams and vertical profiles, Henry's upper-air laboratory. Register 51 preserved, chick not yet out, Cloudflare install worker kept. Next: 17.3.6.0 next Phase 4 release.
+2 January 2027, based on v17.3.4.0. Atmospheric Soundings, Henry: Skew-T diagrams and vertical profiles, Henry's upper-air laboratory. Dusk settled photo 4:43pm logged, register 52, chick not yet out, Cloudflare install worker kept. Next: 17.3.6.0 next Phase 4 release.
 
 ---
 
