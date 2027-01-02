@@ -6,7 +6,7 @@
    so the timeline auto-advances as versions ship. Every version is
    four-part x.y.z.w, sequential, no jumping. */
 window.SuiteRoadmapData = {
- "declaredVersion": "17.3.4.0",
+ "declaredVersion": "17.3.5.0",
  "sourceDoc": "HUGE-ROADMAP-2027.md",
  "updated": "1 January 2027",
  "phases": [
@@ -474,7 +474,7 @@ window.SuiteRoadmapData = {
    "risks": "Radar data licensing/availability can change — adapter layer isolates sources so a feed swap doesn't rewrite the UI."
   },
   {
-   "v": "17.3.4.0",
+   "v": "17.3.5.0",
    "title": "Satellite Intelligence",
    "phase": 4,
    "track": "Weather",
@@ -493,7 +493,7 @@ window.SuiteRoadmapData = {
    "risks": "Imagery latency: satellite is never \"live\" — age labels mandatory."
   },
   {
-   "v": "17.3.4.0",
+   "v": "17.3.5.0",
    "title": "Numerical Weather Prediction",
    "phase": 4,
    "track": "Weather",
@@ -1746,7 +1746,7 @@ window.SuiteRoadmapData = {
   {"v": "17.2.6.2", "title": "Pair & Feed Ultra"},
   {"v": "17.2.6.3", "title": "Nest #1 Pair Profiles Ultra"},
   {
-   "v": "17.3.4.0",
+   "v": "17.3.5.0",
    "title": "Satellite Intelligence"
   }
  ],
